@@ -255,13 +255,14 @@
 
     .promo__art {
       flex: 1;
-      min-height: 180px;
+      min-height: 260px;
       margin-top: auto;
-      padding: 22px;
+      padding: 18px;
       border-radius: var(--r-lg);
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: flex-start;
+      gap: 10px;
     }
     .promo__art--a {
       background:
@@ -277,14 +278,193 @@
         linear-gradient(160deg, #16171a 0%, #000000 100%);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
     }
-    .mock__ask { font-size: .95rem; font-weight: 600; }
-    .mock__do {
-      margin-top: 6px;
+
+    /* ===== 演示卡片里的“任务过程”界面 ===== */
+    .mock-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .mock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(0, 0, 0, .06);
+      font-size: .66rem;
+      line-height: 1.5;
+      color: #4a4a4f;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+    }
+    .mock-pill--ok { color: #1a7f37; }
+    .promo__art--b .mock-pill {
+      background: rgba(255, 255, 255, .09);
+      border-color: rgba(255, 255, 255, .14);
+      color: rgba(255, 255, 255, .78);
+      box-shadow: none;
+    }
+    .promo__art--b .mock-pill--ok { color: #8ef0b1; }
+    .mock-time {
       font-family: var(--mono);
-      font-size: .78rem;
+      font-size: .68rem;
       color: var(--ink-soft);
     }
-    .promo__art--b .mock__do { color: rgba(255, 255, 255, .62); }
+    .mock-prompt {
+      align-self: flex-start;
+      max-width: 100%;
+      padding: 9px 13px;
+      border-radius: 14px 14px 14px 5px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(0, 0, 0, .05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .04);
+      font-size: .9rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .promo__art--b .mock-prompt {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .12);
+      box-shadow: none;
+      color: #fff;
+    }
+    .mock-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mock-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .76);
+      border: 1px solid rgba(0, 0, 0, .045);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .025);
+      font-size: .76rem;
+      line-height: 1.35;
+      color: #3a3a3c;
+    }
+    .mock-idx {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(0, 113, 227, .1);
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: .62rem;
+      font-weight: 600;
+    }
+    .mock-step--done .mock-idx { background: #e6f6ec; color: #1a7f37; }
+    .mock-label { min-width: 0; }
+    .mock-k {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, .045);
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--ink);
+    }
+    .mock-v {
+      flex: none;
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+    .mock-v--ok { color: #1a7f37; }
+    .mock-v--plus { color: var(--blue); }
+    .mock-diff {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .8);
+      border: 1px solid rgba(0, 0, 0, .05);
+      font-family: var(--mono);
+      font-size: .7rem;
+      line-height: 1.55;
+    }
+    .mock-diff .del { color: #c93b3b; }
+    .mock-diff .add { color: #1a7f37; }
+    .mock-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .mock-flow span {
+      padding: 5px 10px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(0, 0, 0, .05);
+      font-size: .72rem;
+      color: #3a3a3c;
+    }
+    .mock-flow i { font-style: normal; font-size: .72rem; color: var(--ink-faint); }
+    .mock-result {
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(0, 0, 0, .05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .035);
+    }
+    .mock-result__head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--ink);
+    }
+    .mock-result__head::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34c759;
+      box-shadow: 0 0 0 3px rgba(52, 199, 89, .14);
+    }
+    .mock-result__body {
+      margin-top: 4px;
+      font-size: .76rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .mock-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 2px;
+      font-size: .68rem;
+      color: var(--ink-faint);
+    }
+    .promo__art--b .mock-step {
+      background: rgba(255, 255, 255, .07);
+      border-color: rgba(255, 255, 255, .09);
+      box-shadow: none;
+      color: rgba(255, 255, 255, .82);
+    }
+    .promo__art--b .mock-idx { background: rgba(108, 199, 255, .16); color: #8fd4ff; }
+    .promo__art--b .mock-step--done .mock-idx { background: rgba(127, 224, 160, .16); color: #8ef0b1; }
+    .promo__art--b .mock-k { background: rgba(255, 255, 255, .12); color: #fff; }
+    .promo__art--b .mock-v,
+    .promo__art--b .mock-foot { color: rgba(255, 255, 255, .55); }
 
     /* ===== 左右图文区块 ===== */
     .section { padding: clamp(80px, 11vw, 140px) 0; }
@@ -363,9 +543,8 @@
 
     .feature__art {
       display: flex;
-      align-items: flex-end;
-      aspect-ratio: 4 / 3;
-      padding: 24px;
+      align-items: stretch;
+      padding: 18px;
       border-radius: var(--r-xl);
       box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04);
     }
@@ -381,20 +560,18 @@
         radial-gradient(90% 100% at 85% 20%, #eef0f6 0%, rgba(238, 240, 246, 0) 52%),
         linear-gradient(160deg, #f7f8f5 0%, #eceff3 100%);
     }
-    .art-card {
+    .mock-panel {
       width: 100%;
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, .78);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .62);
       border: 1px solid rgba(0, 0, 0, .05);
       box-shadow: 0 14px 34px rgba(0, 0, 0, .05);
-    }
-    .art-card .a { font-size: .95rem; font-weight: 600; }
-    .art-card .b {
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: .78rem;
-      color: var(--ink-soft);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
 
     /* ===== 深色数据区块（星空） ===== */
@@ -613,7 +790,7 @@
       .feature { grid-template-columns: 1fr; gap: 28px; }
       .feature--reverse .feature__text { order: 0; }
       .feature--reverse .feature__art { order: 0; }
-      .feature__art { aspect-ratio: 16 / 10; }
+      .feature__art { padding: 14px; }
       .cards__grid { grid-template-columns: 1fr; }
       .docs-grid { grid-template-columns: repeat(2, 1fr); }
       .footer__cols { grid-template-columns: repeat(2, 1fr); }
@@ -688,8 +865,27 @@
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub</a>
         </div>
         <div class="promo__art promo__art--a" aria-hidden="true">
-          <p class="mock__ask">把 data 压缩成 zip</p>
-          <p class="mock__do">skill · zip_dir · 31 秒</p>
+          <div class="mock-top">
+            <span class="mock-pill">本地 · llama.cpp 4B</span>
+            <span class="mock-pill mock-pill--ok">免费 · 数据不出门</span>
+          </div>
+          <p class="mock-prompt">把 data 压缩成 zip</p>
+          <div class="mock-steps">
+            <div class="mock-step">
+              <span class="mock-idx">1</span>
+              <span class="mock-label">识别意图 <span class="mock-k">→ compress</span></span>
+            </div>
+            <div class="mock-step">
+              <span class="mock-idx">2</span>
+              <span class="mock-label">匹配技能 <span class="mock-k">zip_dir</span></span>
+            </div>
+            <div class="mock-step mock-step--done">
+              <span class="mock-idx">✓</span>
+              <span class="mock-label">执行脚本并校验输出</span>
+              <span class="mock-v">31 秒</span>
+            </div>
+          </div>
+          <div class="mock-foot"><span>1 步完成</span><span>·</span><span>不联网</span><span>·</span><span>不花钱</span></div>
         </div>
       </article>
 
@@ -702,8 +898,27 @@
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">看文档</a>
         </div>
         <div class="promo__art promo__art--b" aria-hidden="true">
-          <p class="mock__ask">订单金额加起来多少</p>
-          <p class="mock__do">skill · sum_field · 24 秒</p>
+          <div class="mock-top">
+            <span class="mock-pill">云端 · DeepSeek 接口</span>
+            <span class="mock-pill mock-pill--ok">累计花费可见</span>
+          </div>
+          <p class="mock-prompt">订单金额加起来多少</p>
+          <div class="mock-steps">
+            <div class="mock-step">
+              <span class="mock-idx">1</span>
+              <span class="mock-label">读取表格 <span class="mock-k">orders.csv</span></span>
+            </div>
+            <div class="mock-step">
+              <span class="mock-idx">2</span>
+              <span class="mock-label">调用工具 <span class="mock-k">sum_field</span></span>
+            </div>
+            <div class="mock-step mock-step--done">
+              <span class="mock-idx">✓</span>
+              <span class="mock-label">汇总并返回数字</span>
+              <span class="mock-v">24 秒</span>
+            </div>
+          </div>
+          <div class="mock-foot"><span>本地 / 云端一键切换</span><span>·</span><span>用量记在面板里</span></div>
         </div>
       </article>
     </div>
@@ -730,10 +945,21 @@
           </ul>
           <a class="link" href="#data">看实测数据</a>
         </div>
-        <div class="feature__art feature__art--a" role="img" aria-label="技能调用示例：find_duplicates 找出重复文件">
-          <div class="art-card">
-            <p class="a">「test 里有没有重复文件？」</p>
-            <p class="b">skill · find_duplicates · 43 秒</p>
+        <div class="feature__art feature__art--a" role="img" aria-label="技能调用示例：find_duplicates 扫描目录、计算哈希，43 秒找出重复文件">
+          <div class="mock-panel">
+            <div class="mock-top">
+              <span class="mock-pill">本地 · 1 步完成</span>
+              <span class="mock-time">43 秒</span>
+            </div>
+            <p class="mock-prompt">「test 里有没有重复文件？」</p>
+            <div class="mock-flow">
+              <span>扫描目录</span><i>→</i><span>计算哈希</span><i>→</i><span>比对分组</span>
+            </div>
+            <div class="mock-result">
+              <div class="mock-result__head">skill · find_duplicates</div>
+              <div class="mock-result__body">重复文件按组列出，结果直接返回；模型只负责挑技能，脚本负责干活。</div>
+            </div>
+            <div class="mock-foot"><span>验证过的做法</span><span>·</span><span>提前写成脚本</span></div>
           </div>
         </div>
       </article>
@@ -750,10 +976,40 @@
           </ul>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 看看</a>
         </div>
-        <div class="feature__art feature__art--b" role="img" aria-label="面板里每一步都可见：做了什么、返回什么、改了几行">
-          <div class="art-card">
-            <p class="a">每一步：做了什么 · 返回什么</p>
-            <p class="b">改文件 +3 / -2 行 · 用了多少 token</p>
+        <div class="feature__art feature__art--b" role="img" aria-label="面板里每一步都可见：读取、修改、回读验证、收尾，共 4 步 68 秒，改文件标出 +3 / -2 行">
+          <div class="mock-panel">
+            <div class="mock-top">
+              <span class="mock-pill">面板 · 每一步可见</span>
+              <span class="mock-time">4 步 · 68 秒</span>
+            </div>
+            <p class="mock-prompt">把 hello.txt 里的 hello 改成 HELLO</p>
+            <div class="mock-steps">
+              <div class="mock-step">
+                <span class="mock-idx">1</span>
+                <span class="mock-label">读取 <span class="mock-k">hello.txt</span></span>
+                <span class="mock-v">read_file</span>
+              </div>
+              <div class="mock-step">
+                <span class="mock-idx">2</span>
+                <span class="mock-label">修改内容</span>
+                <span class="mock-v mock-v--plus">+3 / −2</span>
+              </div>
+              <div class="mock-step mock-step--done">
+                <span class="mock-idx">3</span>
+                <span class="mock-label">回读验证</span>
+                <span class="mock-v mock-v--ok">✓ 通过</span>
+              </div>
+              <div class="mock-step mock-step--done">
+                <span class="mock-idx">4</span>
+                <span class="mock-label">收尾并回答</span>
+                <span class="mock-v">finish</span>
+              </div>
+            </div>
+            <div class="mock-diff">
+              <span class="del">− hello</span>
+              <span class="add">+ HELLO</span>
+            </div>
+            <div class="mock-foot"><span>思考实时可见 · 答完即弃</span><span>·</span><span>token 用量一眼看到</span></div>
           </div>
         </div>
       </article>
