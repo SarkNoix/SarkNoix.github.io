@@ -170,38 +170,85 @@
       margin-top: 30px;
     }
 
-    /* 纯色渐变舞台，左下角放一段真实任务示例 */
+    /* 渐变舞台：内嵌一个真实任务示例的面板窗口 */
     .hero__stage {
-      display: flex;
-      align-items: flex-end;
-      height: clamp(240px, 40vh, 420px);
       margin-top: clamp(44px, 8vh, 76px);
-      padding: clamp(20px, 3vw, 32px);
+      padding: clamp(16px, 2.6vw, 26px);
       border-radius: var(--r-xl);
+      text-align: left;
       background:
         radial-gradient(120% 120% at 15% 10%, #dfe6ff 0%, rgba(223, 230, 255, 0) 55%),
         radial-gradient(100% 100% at 85% 20%, #ffe3ee 0%, rgba(255, 227, 238, 0) 50%),
         linear-gradient(160deg, #f7f8fc 0%, #eef1f7 100%);
       box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04);
     }
-    .stage-card {
-      max-width: min(520px, 100%);
-      padding: 18px 22px;
-      border-radius: 16px;
-      text-align: left;
-      background: rgba(255, 255, 255, .74);
+    .hero-window {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .78);
       border: 1px solid rgba(0, 0, 0, .06);
       box-shadow: 0 18px 40px rgba(0, 0, 0, .06);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
+      overflow: hidden;
     }
-    .stage-card .q { font-size: .95rem; font-weight: 600; color: var(--ink); }
-    .stage-card .a {
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: .78rem;
+    .hero-window__bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, .55);
+      border-bottom: 1px solid rgba(0, 0, 0, .06);
+      font-size: .7rem;
       color: var(--ink-soft);
     }
+    .hero-dots { display: inline-flex; gap: 5px; flex: none; }
+    .hero-dots i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d2d2d7;
+    }
+    .hero-dots i:nth-child(1) { background: #ff5f57; }
+    .hero-dots i:nth-child(2) { background: #ffbd2e; }
+    .hero-dots i:nth-child(3) { background: #28c840; }
+    .hero-window__title {
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-window__badge {
+      margin-left: auto;
+      flex: none;
+      padding: 2px 9px;
+      border-radius: 980px;
+      background: rgba(0, 113, 227, .08);
+      color: var(--blue);
+      font-size: .66rem;
+      white-space: nowrap;
+    }
+    .hero-window__body {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 18px;
+      padding: 18px 20px 20px;
+      align-items: start;
+    }
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hero-side .mock-steps,
+    .hero-side .mock-result { width: 100%; align-self: stretch; }
+    .hero-side + .hero-side {
+      padding-left: 18px;
+      border-left: 1px solid rgba(0, 0, 0, .07);
+    }
+    .hero-side .mock-foot { margin-top: 0; }
 
     /* ===== 双卡片展示 ===== */
     .promo { padding: 0 0 clamp(80px, 11vw, 128px); }
@@ -799,7 +846,15 @@
     @media (max-width: 680px) {
       .nav__links { display: none; }
       .hero { padding-top: calc(var(--nav-h) + 60px); }
-      .hero__stage { height: clamp(200px, 32vh, 300px); }
+      .hero__stage { padding: 14px; }
+      .hero-window__body { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+      .hero-side + .hero-side {
+        padding-left: 0;
+        padding-top: 14px;
+        border-left: none;
+        border-top: 1px solid rgba(0, 0, 0, .07);
+      }
+      .hero-window__badge { display: none; }
       .stats__grid { grid-template-columns: 1fr; gap: 36px; }
       .docs-grid { grid-template-columns: 1fr; }
       .doc-tile { min-height: 0; }
@@ -844,10 +899,41 @@
         <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
 
-      <div class="hero__stage reveal" role="img" aria-label="一个真实任务示例：找出 data 目录里重复的文件，由 find_duplicates 技能在 43 秒内完成">
-        <div class="stage-card">
-          <p class="q">帮我找出 data 目录里重复的文件</p>
-          <p class="a">skill · find_duplicates · 43 秒 · 结果直接返回</p>
+      <div class="hero__stage reveal" role="img" aria-label="Nafx 面板任务示例：帮我找出 data 目录里重复的文件，模型识别意图并匹配 find_duplicates 技能，扫描目录、计算哈希、比对分组，43 秒返回结果">
+        <div class="hero-window">
+          <div class="hero-window__bar">
+            <span class="hero-dots"><i></i><i></i><i></i></span>
+            <span class="hero-window__title">Nafx 面板 · 127.0.0.1:8090</span>
+            <span class="hero-window__badge">本地 · 4B 模型</span>
+          </div>
+          <div class="hero-window__body">
+            <div class="hero-side">
+              <span class="mock-pill">你</span>
+              <p class="mock-prompt">帮我找出 data 目录里重复的文件</p>
+              <div class="mock-foot"><span>不用写命令</span><span>·</span><span>不用装 Python</span></div>
+            </div>
+            <div class="hero-side">
+              <div class="mock-steps">
+                <div class="mock-step">
+                  <span class="mock-idx">1</span>
+                  <span class="mock-label">识别意图 <span class="mock-k">→ 查重复</span></span>
+                </div>
+                <div class="mock-step">
+                  <span class="mock-idx">2</span>
+                  <span class="mock-label">匹配技能 <span class="mock-k">find_duplicates</span></span>
+                </div>
+                <div class="mock-step mock-step--done">
+                  <span class="mock-idx">✓</span>
+                  <span class="mock-label">扫描目录 · 计算哈希 · 比对分组</span>
+                  <span class="mock-v">43 秒</span>
+                </div>
+              </div>
+              <div class="mock-result">
+                <div class="mock-result__head">skill · find_duplicates</div>
+                <div class="mock-result__body">重复文件按组列出，结果直接返回 · 本地运行 0 元</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
