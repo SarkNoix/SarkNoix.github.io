@@ -1,97 +1,611 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SarkNoix · 星诺 — 独立开发者</title>
-<meta name="description" content="SarkNoix（星诺）的个人主页，Nafx-agent 作者。">
-<meta property="og:title" content="SarkNoix · 星诺">
-<meta property="og:description" content="独立开发者，Nafx-agent 作者。">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0c0d'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='%23d8a657' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nafx — 跑在自己电脑上的 AI 助手</title>
+<meta name="description" content="Nafx：纯 PowerShell 的本地 AI 助手。不用显卡、不用装 Python，四核 CPU + 8 GB 内存就能跑，数据不出门。">
 <style>
-:root{--bg:#0c0c0d;--fg:#e9e6e0;--dim:#8b8880;--line:#26262a;--accent:#d8a657}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Helvetica Neue",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em}
-.wrap{max-width:720px;margin:0 auto;padding:92px 28px 72px}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
-h1{font-size:clamp(34px,7vw,52px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
-h1 .cn{color:var(--dim);font-weight:400;font-size:.5em;letter-spacing:.08em;margin-left:.45em;vertical-align:.2em}
-.lede{margin:24px 0 0;color:#c8c4bc;max-width:52ch}
-nav{margin:36px 0 0;display:flex;flex-wrap:wrap;gap:24px}
-nav a{color:var(--fg);text-decoration:none;font-size:13px;letter-spacing:.05em;border-bottom:1px solid var(--line);padding-bottom:2px;transition:.18s}
-nav a:hover{color:var(--accent);border-color:var(--accent)}
-hr{border:0;border-top:1px solid var(--line);margin:64px 0 0}
-section{padding:46px 0 0}
-h2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:0 0 28px;display:flex;align-items:center;gap:14px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.item{display:grid;grid-template-columns:38px 1fr;gap:4px 12px;padding-bottom:28px}
-.item .no{font-size:12px;color:var(--accent);padding-top:5px}
-.item h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
-.item p{margin:7px 0 0;color:#a8a49c;font-size:14.5px;line-height:1.72}
-.meta{margin:11px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.meta span{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:2px 8px}
-.body{color:#a8a49c;margin:0 0 15px}
-.stack{color:var(--dim);font-size:13px;letter-spacing:.03em}
-footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#6c6a65;letter-spacing:.05em}
-@media(max-width:520px){.wrap{padding:64px 20px 56px}.item{grid-template-columns:26px 1fr}}
+/* ===== 基础变量与重置 ===== */
+:root{
+  --bg:#0c0c0d;
+  --bg-soft:#f2f1ed;
+  --ink:#17171a;
+  --ink-soft:#6b6862;
+  --line:rgba(0,0,0,.1);
+  --accent:#d8a657;
+  --accent-hover:#e6ba72;
+  --radius-lg:28px;
+  --radius-md:20px;
+  --nav-h:52px;
+  --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:#f5f5f7;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
+.wrap-wide{max-width:1320px;margin:0 auto;padding:0 22px;}
+
+/* ===== 顶部吸顶导航 ===== */
+.global-nav{
+  position:sticky;top:0;z-index:100;
+  height:var(--nav-h);
+  background:rgba(16,16,17,.78);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-inner{
+  max-width:1120px;height:100%;margin:0 auto;padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{
+  font-size:20px;font-weight:700;letter-spacing:-.02em;color:#f5f5f7;
+  display:flex;align-items:center;
+}
+.brand span{white-space:nowrap;}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{
+  display:inline-flex;font-size:13px;color:rgba(245,245,247,.78);
+  transition:color .2s ease;letter-spacing:.01em;
+}
+.nav-links a:hover{color:#fff;}
+.nav-cta{
+  display:inline-flex;align-items:center;
+  font-size:13px;font-weight:600;
+  padding:6px 16px;border-radius:980px;
+  background:var(--accent);color:#141416;
+  transition:background .2s ease,transform .2s ease;
+}
+.nav-cta:hover{background:var(--accent-hover);}
+.nav-cta:active{transform:scale(.97);}
+
+/* ===== 滚动显隐动画 ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s;}
+.reveal.d2{transition-delay:.16s;}
+.reveal.d3{transition-delay:.24s;}
+
+/* ===== Hero 主视觉 ===== */
+.hero{
+  padding:96px 0 88px;
+  text-align:center;
+  background:
+    radial-gradient(60% 50% at 50% 0%,rgba(216,166,87,.14),transparent 70%),
+    radial-gradient(40% 40% at 80% 30%,rgba(216,166,87,.06),transparent 70%),
+    #0c0c0d;
+}
+.eyebrow{
+  font-size:15px;font-weight:600;letter-spacing:.12em;
+  color:#e3bd7e;margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(40px,7vw,80px);
+  line-height:1.08;letter-spacing:-.035em;font-weight:700;
+  background:linear-gradient(180deg,#f7f3ea 30%,#b5ac99 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  max-width:640px;margin:22px auto 0;
+  font-size:clamp(17px,2.2vw,21px);line-height:1.6;color:rgba(245,245,247,.76);
+}
+.hero-actions{
+  margin-top:30px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:500;
+  padding:12px 26px;border-radius:980px;
+  transition:all .22s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--accent);color:#141416;font-weight:600;}
+.btn-primary:hover{background:var(--accent-hover);}
+.btn-ghost{color:#e2bd7c;border:1px solid rgba(216,166,87,.42);}
+.btn-ghost:hover{background:rgba(216,166,87,.1);}
+.btn:active{transform:scale(.97);}
+
+/* Hero 抽象视觉：纯 CSS 面板，无图标无图片 */
+.hero-visual{
+  position:relative;max-width:960px;margin:64px auto 0;height:400px;
+  border-radius:32px;overflow:hidden;
+  background:linear-gradient(140deg,#111112 0%,#16140f 45%,#1b160e 100%);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(10px);}
+.orb-a{width:420px;height:420px;left:-90px;top:-140px;background:radial-gradient(circle at 35% 35%,rgba(216,166,87,.5),rgba(216,166,87,.1) 55%,transparent 72%);opacity:.6;animation:float 9s ease-in-out infinite;}
+.orb-b{width:360px;height:360px;right:-70px;bottom:-140px;background:radial-gradient(circle at 60% 40%,rgba(122,100,68,.6),transparent 74%);opacity:.55;animation:float 11s ease-in-out infinite reverse;}
+.orb-c{width:240px;height:240px;left:44%;top:32%;background:radial-gradient(circle at 50% 50%,rgba(240,224,192,.28),rgba(240,224,192,0) 70%);opacity:.5;animation:float 13s ease-in-out infinite;}
+@keyframes float{
+  0%,100%{transform:translate3d(0,0,0) scale(1);}
+  50%{transform:translate3d(18px,-22px,0) scale(1.06);}
+}
+.hero-panel{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(76%,640px);
+  padding:26px 28px;
+  border-radius:var(--radius-md);
+  background:rgba(18,18,20,.72);
+  border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  text-align:left;
+}
+.hero-panel .panel-tag{
+  display:inline-block;font-size:12px;letter-spacing:.1em;
+  color:#e3bd7e;border:1px solid rgba(227,189,126,.4);
+  padding:3px 10px;border-radius:999px;margin-bottom:16px;
+}
+.hero-panel h2{font-size:clamp(18px,2.6vw,24px);font-weight:600;letter-spacing:-.01em;color:#fff;}
+.hero-panel p{margin-top:8px;font-size:14px;color:rgba(245,245,247,.72);line-height:1.7;}
+.panel-bars{margin-top:18px;display:flex;gap:10px;}
+.panel-bars i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,rgba(216,166,87,.75),rgba(216,166,87,.12));}
+.panel-bars i:nth-child(1){width:34%;}
+.panel-bars i:nth-child(2){width:22%;}
+.panel-bars i:nth-child(3){width:16%;}
+
+/* ===== 通用区块标题 ===== */
+.sec-head{max-width:720px;margin:0 auto 52px;text-align:center;}
+.sec-head .kicker{
+  font-size:14px;font-weight:600;letter-spacing:.1em;color:var(--accent);
+  margin-bottom:10px;
+}
+.sec-head h2{
+  font-size:clamp(30px,4.6vw,48px);line-height:1.15;letter-spacing:-.025em;font-weight:700;
+}
+.sec-head p{margin-top:14px;font-size:17px;color:var(--ink-soft);line-height:1.6;}
+
+/* ===== 聚光产品区（浅色） ===== */
+.spotlight{
+  background:var(--bg-soft);color:var(--ink);
+  padding:110px 0 100px;border-radius:40px 40px 0 0;
+}
+.spotlight .kicker{color:#9a6b22;}
+.spotlight .sec-head p{color:var(--ink-soft);}
+.spot-card{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  min-height:460px;display:flex;align-items:flex-end;
+  background:linear-gradient(135deg,#141416 0%,#1e1a13 52%,#3d2d16 100%);
+  box-shadow:0 30px 80px rgba(0,0,0,.16);
+}
+.spot-card::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(52% 60% at 78% 22%,rgba(216,166,87,.24),transparent 70%),
+    radial-gradient(40% 50% at 14% 84%,rgba(0,0,0,.45),transparent 72%);
+  pointer-events:none;
+}
+.spot-copy{
+  position:relative;z-index:1;padding:44px;
+  max-width:600px;
+}
+.spot-copy .tag{
+  display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;
+  color:#ecd0a0;background:rgba(216,166,87,.14);border:1px solid rgba(216,166,87,.45);
+  padding:4px 12px;border-radius:999px;margin-bottom:16px;
+}
+.spot-copy h3{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;line-height:1.15;color:#fff;}
+.spot-copy p{margin-top:14px;font-size:17px;color:rgba(255,255,255,.82);line-height:1.7;}
+.spot-links{margin-top:22px;display:flex;gap:22px;flex-wrap:wrap;}
+.spot-links a{font-size:16px;font-weight:500;color:#e8c584;border-bottom:1px solid rgba(232,197,132,.5);padding-bottom:2px;transition:opacity .2s;}
+.spot-links a:hover{opacity:.78;}
+
+/* ===== Bento 能力网格（深色） ===== */
+.bento{background:#0c0c0d;padding:110px 0;}
+.bento .sec-head p{color:rgba(245,245,247,.62);}
+.bento-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:18px;
+}
+.bcard{
+  position:relative;overflow:hidden;
+  border-radius:var(--radius-md);padding:30px;
+  background:#141416;border:1px solid rgba(255,255,255,.08);
+  min-height:260px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .35s ease,box-shadow .35s ease;
+}
+.bcard:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.55);}
+.bcard h3{font-size:24px;font-weight:600;letter-spacing:-.015em;color:#f5f5f7;}
+.bcard p{margin-top:10px;font-size:15px;color:rgba(245,245,247,.66);line-height:1.7;}
+.bcard .blink{display:inline-flex;margin-top:18px;font-size:15px;font-weight:500;color:var(--accent);}
+.bcard .blink:hover{text-decoration:underline;}
+.bcard.wide{grid-column:span 4;}
+.bcard.half{grid-column:span 2;}
+.bcard.third{grid-column:span 2;}
+.bcard .glow{
+  position:absolute;inset:auto -30% -45% -30%;height:70%;
+  border-radius:50%;filter:blur(46px);opacity:.35;pointer-events:none;
+  transition:opacity .35s ease;
+}
+.bcard:hover .glow{opacity:.55;}
+.g-blue{background:radial-gradient(circle at 50% 50%,rgba(216,166,87,.75),transparent 70%);}
+.g-purple{background:radial-gradient(circle at 50% 50%,rgba(160,118,62,.7),transparent 70%);}
+.g-teal{background:radial-gradient(circle at 50% 50%,rgba(126,110,82,.65),transparent 70%);}
+.g-orange{background:radial-gradient(circle at 50% 50%,rgba(186,136,62,.65),transparent 70%);}
+.g-pink{background:radial-gradient(circle at 50% 50%,rgba(146,118,84,.55),transparent 70%);}
+.g-cyan{background:radial-gradient(circle at 50% 50%,rgba(196,176,140,.55),transparent 70%);}
+
+/* ===== 场景磁贴区（浅色） ===== */
+.tiles{
+  background:var(--bg-soft);color:var(--ink);
+  padding:110px 0;border-radius:40px 40px 0 0;
+}
+.tiles .kicker{color:#9a6b22;}
+.tiles .sec-head p{color:var(--ink-soft);}
+.tile-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.tile{
+  position:relative;overflow:hidden;
+  border-radius:14px;padding:28px 26px;
+  min-height:220px;display:flex;flex-direction:column;justify-content:space-between;
+  color:#f5f5f7;background:#17171a;border:1px solid rgba(0,0,0,.6);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease;
+}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.18);}
+.tile.span2{grid-column:span 2;background:linear-gradient(135deg,#2a1f10,#6b4a1d);border-color:rgba(216,166,87,.35);}
+.tile h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25;}
+.tile p{margin-top:8px;font-size:14px;opacity:.82;line-height:1.6;}
+.tile .tlink{display:inline-flex;margin-top:16px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.tile.span2 .tlink{color:#f0d7a4;}
+
+/* ===== 数据 ===== */
+.stats{background:#0c0c0d;padding:96px 0;}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;
+}
+.stat{padding:26px 12px;border-radius:var(--radius-md);background:#131315;border:1px solid rgba(255,255,255,.08);}
+.stat strong{
+  display:block;font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.03em;
+  background:linear-gradient(180deg,#f7f3ea,#c9a35c);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{display:block;margin-top:6px;font-size:14px;color:rgba(245,245,247,.6);}
+
+/* ===== CTA 收尾区 ===== */
+.cta{
+  position:relative;overflow:hidden;text-align:center;
+  padding:130px 0 140px;
+  background:radial-gradient(55% 60% at 50% 40%,rgba(216,166,87,.15),transparent 72%),#0c0c0d;
+}
+.cta h2{
+  font-size:clamp(34px,5.4vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.15;
+  background:linear-gradient(180deg,#f7f3ea 35%,#c7a869 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cta p{max-width:600px;margin:18px auto 0;font-size:18px;color:rgba(245,245,247,.72);line-height:1.7;}
+.cta .hero-actions{margin-top:30px;}
+
+/* ===== 页脚 ===== */
+footer{background:#101012;color:rgba(245,245,247,.68);font-size:13px;padding:48px 0 36px;border-top:1px solid rgba(255,255,255,.08);}
+.foot-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
+  padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.foot-col h4{font-size:13px;font-weight:600;color:#f5f5f7;margin-bottom:14px;}
+.foot-col li{margin-bottom:10px;}
+.foot-col a{transition:color .2s ease;}
+.foot-col a:hover{color:#fff;}
+.foot-bottom{
+  padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  color:rgba(245,245,247,.48);
+}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;}
+.foot-links a:hover{color:#f5f5f7;}
+
+/* ===== 响应式 ===== */
+@media (max-width:980px){
+  .bcard.wide{grid-column:span 6;}
+  .bcard.half{grid-column:span 3;}
+  .bcard.third{grid-column:span 3;}
+  .tile-grid{grid-template-columns:repeat(2,1fr);}
+  .tile.span2{grid-column:span 2;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:640px){
+  .nav-links{display:none;}
+  .hero{padding:72px 0 64px;}
+  .hero-visual{height:340px;margin-top:44px;}
+  .hero-panel{width:86%;padding:22px;}
+  .spotlight,.bento,.tiles{padding:80px 0;}
+  .spot-copy{padding:30px 24px;}
+  .bcard.half,.bcard.third{grid-column:span 6;}
+  .tile-grid{grid-template-columns:1fr;}
+  .tile.span2{grid-column:span 1;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;transition:none;}
+  .orb{animation:none;}
+  *{transition-duration:.01ms !important;}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<p class="tag mono">Independent Developer</p>
-<h1>SarkNoix<span class="cn">星诺</span></h1>
-<p class="lede">在做 Nafx-agent —— 一个跑在自己机器上的 agent 框架。喜欢把系统拆开看清楚，再按自己的方式装回去。</p>
-<nav>
-<a href="https://github.com/SarkNoix">GitHub</a>
-<a href="https://gitee.com/nutty-delights">Gitee</a>
-</nav>
+
+<!-- ===== 顶部吸顶导航 ===== -->
+<header class="global-nav">
+  <nav class="nav-inner" aria-label="主导航">
+    <a class="brand" href="#top"><span>Nafx</span></a>
+    <ul class="nav-links">
+      <li><a href="#spotlight"><span>产品</span></a></li>
+      <li><a href="#bento"><span>能力</span></a></li>
+      <li><a href="#tiles"><span>场景</span></a></li>
+      <li><a href="#stats"><span>数据</span></a></li>
+      <li><a href="#cta"><span>上手</span></a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener"><span>GitHub 仓库</span></a>
+  </nav>
 </header>
-<hr>
-<section>
-<h2>01 &mdash; 项目</h2>
-<div class="item">
-<span class="no mono">01</span>
-<div>
-<h3>Nafx-agent</h3>
-<p>本地优先的 agent 框架：多模型接入、工具链编排、跨平台执行。任务跑在自己的机器上，数据不出门。</p>
-<div class="meta"><span>Python</span><span>Agent</span><span>Local LLM</span></div>
-</div>
-</div>
-<div class="item">
-<span class="no mono">02</span>
-<div>
-<h3>agteye</h3>
-<p>自制的屏幕观测工具，让程序能真正“看见”界面。基于截图与可访问性树做元素定位，配合自动化操作一起用。</p>
-<div class="meta"><span>Windows</span><span>Automation</span></div>
-</div>
-</div>
-<div class="item">
-<span class="no mono">03</span>
-<div>
-<h3>本地模型部署</h3>
-<p>在消费级硬件上跑 DeepSeek-R1、Qwen 这类模型，调 harness、测工具调用与长上下文表现。</p>
-<div class="meta"><span>Inference</span><span>Harness</span></div>
-</div>
-</div>
+
+<main>
+
+<!-- ===== 视图：Hero 主视觉 ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow reveal">本地 AI 助手 · Windows 原生</p>
+    <h1 class="reveal d1">一台普通电脑，<br>一个能自己干活的 AI</h1>
+    <p class="hero-sub reveal d2">Nafx 是跑在你自己电脑上的 AI 助手：纯 PowerShell，不用装 Python、Node 或 Docker；不用显卡，8 GB 内存就能跑；模型在本地，数据不出门。</p>
+    <div class="hero-actions reveal d3">
+      <a class="btn btn-primary" href="#spotlight"><span>看看它能做什么</span></a>
+      <a class="btn btn-ghost" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener"><span>GitHub 仓库 ›</span></a>
+    </div>
+    <div class="hero-visual reveal d3">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+      <div class="hero-panel">
+        <span class="panel-tag">本地运行 · 数据不出门</span>
+        <h2>说人话，它动手</h2>
+        <p>读写文件、跑命令、处理表格、整理目录——每一步做了什么、返回什么、用了多少 token，都摊在面板上。</p>
+        <div class="panel-bars"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
 </section>
-<section>
-<h2>02 &mdash; 工具箱</h2>
-<p class="body">日常在 Windows 和 Linux 之间来回：脚本、权限、服务、网络，一层层往下抠。</p>
-<p class="body stack mono">Python · PowerShell · Bash · Git · Linux · Blender</p>
+
+<!-- ===== 视图：聚光产品区 ===== -->
+<section class="spotlight" id="spotlight">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">核心产品</p>
+      <h2>Nafx Agent</h2>
+      <p>模型只管判断，干活交给技能。四核 CPU 上，一个 4B 的小模型也能把常见的活干对。</p>
+    </div>
+    <div class="spot-card reveal d1">
+      <div class="spot-copy">
+        <span class="tag">纯 PowerShell · MIT 许可</span>
+        <h3>不用装环境的本地 AI 助手</h3>
+        <p>下载、解压、双击 Nafx.bat 就能用。29 个预设技能 + 66 个内置工具，从找重复文件到给表格求和，说一句话就行；想加新本领，丢一个 .ps1 文件进技能目录就是一个新技能。</p>
+        <div class="spot-links">
+          <a href="#bento"><span>看能力 ›</span></a>
+          <a href="#tiles"><span>看场景 ›</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
-<section>
-<h2>03 &mdash; 关于</h2>
-<p class="body">还是学生，代码基本靠自学。习惯把东西做到“能自己跑起来”为止，也习惯把踩过的坑记下来。</p>
-<p class="body">这个站只是给自己留个门牌，顺便把做过的事摆整齐。</p>
+
+<!-- ===== 视图：Bento 能力网格 ===== -->
+<section class="bento" id="bento">
+  <div class="wrap-wide">
+    <div class="sec-head reveal">
+      <p class="kicker">核心能力</p>
+      <h2>它凭什么在老机器上干活</h2>
+      <p>没有显卡，没有开发环境，内存只有 8 GB——剩下的靠架构补。</p>
+    </div>
+    <div class="bento-grid">
+      <article class="bcard wide reveal">
+        <div class="glow g-blue"></div>
+        <div>
+          <h3>不装 Python 的 AI 助手</h3>
+          <p>只用 Windows 自带的 PowerShell。不用 pip、不用 npm、不用 Docker，下载解压双击就能跑——淘汰的办公机、家里人的旧笔记本都能用。</p>
+        </div>
+        <a class="blink" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener"><span>去 GitHub 看看 ›</span></a>
+      </article>
+      <article class="bcard half reveal d1">
+        <div class="glow g-purple"></div>
+        <div>
+          <h3>29 个技能 · 66 个工具</h3>
+          <p>模型负责选，活交给验证过的脚本。9 个常见任务实测全对，平均 45 秒。</p>
+        </div>
+        <a class="blink" href="#tiles"><span>看场景 ›</span></a>
+      </article>
+      <article class="bcard third reveal">
+        <div class="glow g-teal"></div>
+        <div>
+          <h3>本地模型 + 云端接口</h3>
+          <p>默认跑本地 llama.cpp，不花钱；想快可以切 DeepSeek / 智谱 / 百炼，面板里能看到累计花费。</p>
+        </div>
+        <a class="blink" href="#stats"><span>看实测数据 ›</span></a>
+      </article>
+      <article class="bcard third reveal d1">
+        <div class="glow g-orange"></div>
+        <div>
+          <h3>过程全可见</h3>
+          <p>每一步做了什么、返回什么、改了哪几行、用了多少 token，都摊在中文面板上。</p>
+        </div>
+        <a class="blink" href="#spotlight"><span>回到产品 ›</span></a>
+      </article>
+      <article class="bcard third reveal d2">
+        <div class="glow g-pink"></div>
+        <div>
+          <h3>插件与自动化</h3>
+          <p>mod 插件能改提示词、工具和界面；定时任务加健康触发，让它在后台自己盯着。</p>
+        </div>
+        <a class="blink" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener"><span>去 GitHub 看看 ›</span></a>
+      </article>
+    </div>
+  </div>
 </section>
+
+<!-- ===== 视图：场景磁贴区 ===== -->
+<section class="tiles" id="tiles">
+  <div class="wrap-wide">
+    <div class="sec-head reveal">
+      <p class="kicker">上手场景</p>
+      <h2>一句话，它就把活干了</h2>
+      <p>下面的耗时都是四核 i3、8 GB 内存、没有显卡的机器上实测出来的，不是演示动画。</p>
+    </div>
+    <div class="tile-grid">
+      <article class="tile span2 reveal">
+        <div>
+          <h3>整理目录</h3>
+          <p>找出重复文件、清点大文件、按扩展名统计数量——一句话出一份清单。</p>
+        </div>
+        <a class="tlink" href="#cta"><span>开始使用 ›</span></a>
+      </article>
+      <article class="tile reveal d1">
+        <div>
+          <h3>算表格</h3>
+          <p>订单金额求和、统计 JSONL 有多少行，一条命令直接给数。</p>
+        </div>
+        <a class="tlink" href="#cta"><span>开始使用 ›</span></a>
+      </article>
+      <article class="tile reveal d2">
+        <div>
+          <h3>改文本</h3>
+          <p>读出 hello.txt，把 hello 改成 HELLO，再回读确认——四步，68 秒。</p>
+        </div>
+        <a class="tlink" href="#cta"><span>开始使用 ›</span></a>
+      </article>
+      <article class="tile reveal">
+        <div>
+          <h3>打包压缩</h3>
+          <p>把整个 data 目录压成 zip，31 秒。</p>
+        </div>
+        <a class="tlink" href="#cta"><span>开始使用 ›</span></a>
+      </article>
+      <article class="tile reveal d1">
+        <div>
+          <h3>写新文件</h3>
+          <p>说一句「新建 note.txt 写你好世界」，它自己建好。</p>
+        </div>
+        <a class="tlink" href="#cta"><span>开始使用 ›</span></a>
+      </article>
+      <article class="tile span2 reveal d2">
+        <div>
+          <h3>换成你自己的技能</h3>
+          <p>会写 PowerShell 就能扩展：加一个 .ps1 文件，就是一个新技能。</p>
+        </div>
+        <a class="tlink" href="#cta"><span>开始使用 ›</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：数据 ===== -->
+<section class="stats" id="stats">
+  <div class="wrap-wide">
+    <div class="stats-grid">
+      <div class="stat reveal"><strong>29</strong><span>预设技能</span></div>
+      <div class="stat reveal d1"><strong>66</strong><span>内置工具</span></div>
+      <div class="stat reveal d2"><strong>45s</strong><span>平均任务耗时 · 9 个实测任务</span></div>
+      <div class="stat reveal d3"><strong>0</strong><span>需要安装的运行依赖</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：CTA 收尾区 ===== -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <h2 class="reveal">现在就把它跑起来</h2>
+    <p class="reveal d1">往 models 目录放一个 .gguf 模型，双击 Nafx.bat，浏览器打开 127.0.0.1:8090 就能用。MIT 许可，随便用，随便改。</p>
+    <div class="hero-actions reveal d2">
+      <a class="btn btn-primary" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener"><span>去 GitHub 下载</span></a>
+      <a class="btn btn-ghost" href="https://gitee.com/nutty-delights/nafx-agent" target="_blank" rel="noopener"><span>去 Gitee 看看 ›</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 页脚 ===== -->
 <footer>
-<span>&copy; 2026 SarkNoix</span>
-<span class="mono">GitHub Pages</span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>项目</h4>
+        <ul>
+          <li><a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://gitee.com/nutty-delights/nafx-agent" target="_blank" rel="noopener">Gitee 仓库</a></li>
+          <li><a href="about.html">关于作者</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>文档</h4>
+        <ul>
+          <li><a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">快速开始</a></li>
+          <li><a href="https://github.com/SarkNoix/Nafx-agent/blob/main/%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C.md" target="_blank" rel="noopener">工具与能力边界</a></li>
+          <li><a href="https://github.com/SarkNoix/Nafx-agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>更多</h4>
+        <ul>
+          <li><a href="https://github.com/SarkNoix" target="_blank" rel="noopener">GitHub @SarkNoix</a></li>
+          <li><a href="https://gitee.com/nutty-delights" target="_blank" rel="noopener">Gitee</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>联系</h4>
+        <ul>
+          <li><a href="https://github.com/SarkNoix/Nafx-agent/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+          <li><a href="mailto:3696410823@qq.com">QQ 邮箱</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Nafx · 星诺 SarkNoix</span>
+      <div class="foot-links">
+        <a href="https://github.com/SarkNoix/Nafx-agent/blob/main/LICENSE" target="_blank" rel="noopener"><span>MIT 许可</span></a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener"><span>GitHub</span></a>
+        <a href="https://gitee.com/nutty-delights/nafx-agent" target="_blank" rel="noopener"><span>Gitee</span></a>
+      </div>
+    </div>
+  </div>
 </footer>
-</div>
+
+<script>
+/* ===== 滚动显隐：IntersectionObserver ===== */
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  },{ threshold:.12, rootMargin:'0px 0px -8% 0px' });
+  items.forEach(function(el){ io.observe(el); });
+
+  /* 首屏元素立即显示 */
+  window.addEventListener('load', function(){
+    document.querySelectorAll('.hero .reveal').forEach(function(el){ el.classList.add('in'); });
+  });
+})();
+</script>
 </body>
 </html>
