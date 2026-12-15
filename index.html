@@ -703,6 +703,367 @@
       margin-bottom: 18px;
     }
 
+    /* ===== 五套主题预览 ===== */
+    .theme-stage {
+      padding: clamp(16px, 2.5vw, 28px);
+      border-radius: var(--r-xl);
+      background: var(--alt);
+    }
+    .theme-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 980px;
+      border: 1px solid transparent;
+      background: rgba(0, 0, 0, .045);
+      color: var(--ink-soft);
+      font-size: .82rem;
+      cursor: pointer;
+      transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .theme-chip:hover { background: rgba(0, 0, 0, .075); color: var(--ink); }
+    .theme-chip.is-active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      border-color: var(--line);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    }
+    .theme-chip .sw {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, .14);
+      flex: none;
+    }
+    .sw--light { background: linear-gradient(135deg, #ffffff 0 50%, #2563eb 50% 100%); }
+    .sw--dark { background: linear-gradient(135deg, #0b0c0f 0 50%, #6ea8fe 50% 100%); }
+    .sw--glass { background: linear-gradient(135deg, #ffd3e8, #c9a6f7 50%, #9d8cf5); }
+    .sw--su { background: linear-gradient(135deg, #fafafa 0 50%, #4d6bfe 50% 100%); }
+    .sw--mo { background: linear-gradient(135deg, #0f1115 0 50%, #7c93ff 50% 100%); }
+
+    .nfx-preview {
+      --pv-bg: #0b0c0f;
+      --pv-panel: #12141a;
+      --pv-panel2: #0e1015;
+      --pv-panel3: #1f232d;
+      --pv-fg: #eef0f4;
+      --pv-dim: #9aa2b1;
+      --pv-faint: #707a8c;
+      --pv-line: #232733;
+      --pv-accent: #6ea8fe;
+      --pv-accent-fg: #08101f;
+      --pv-user-bg: #1b3352;
+      --pv-user-bd: #274872;
+      --pv-user-fg: #dce9ff;
+      --pv-ai-bg: #181b23;
+      --pv-ai-bd: #232733;
+      --pv-code-bg: #0a0c10;
+      --pv-ok: #4ade80;
+      --pv-r: 10px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--pv-line);
+      background: var(--pv-bg);
+      color: var(--pv-fg);
+      transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .nfx-preview[data-pv="light"] {
+      --pv-bg: #f6f7f9;
+      --pv-panel: #ffffff;
+      --pv-panel2: #eef0f4;
+      --pv-panel3: #eceef3;
+      --pv-fg: #12151a;
+      --pv-dim: #495261;
+      --pv-faint: #6c7686;
+      --pv-line: #e2e5eb;
+      --pv-accent: #2563eb;
+      --pv-accent-fg: #ffffff;
+      --pv-user-bg: #e0edff;
+      --pv-user-bd: #c3dafd;
+      --pv-user-fg: #16324f;
+      --pv-ai-bg: #ffffff;
+      --pv-ai-bd: #e2e5eb;
+      --pv-code-bg: #f6f7f9;
+      --pv-ok: #16a34a;
+    }
+    .nfx-preview[data-pv="glass"] {
+      --pv-panel: rgba(58, 24, 84, .42);
+      --pv-panel2: rgba(58, 24, 84, .34);
+      --pv-panel3: rgba(92, 44, 128, .52);
+      --pv-fg: #ffffff;
+      --pv-dim: rgba(255, 255, 255, .92);
+      --pv-faint: rgba(255, 255, 255, .72);
+      --pv-line: rgba(255, 255, 255, .30);
+      --pv-accent: #ffe4f6;
+      --pv-accent-fg: #5c2d80;
+      --pv-user-bg: rgba(255, 255, 255, .30);
+      --pv-user-bd: rgba(255, 255, 255, .58);
+      --pv-user-fg: #ffffff;
+      --pv-ai-bg: rgba(48, 18, 72, .46);
+      --pv-ai-bd: rgba(255, 255, 255, .30);
+      --pv-code-bg: rgba(22, 6, 34, .62);
+      --pv-ok: #8dffc0;
+      --pv-r: 16px;
+      background: linear-gradient(135deg, #ffd3e8 0%, #f7b8f0 22%, #c9a6f7 48%, #9d8cf5 72%, #b7a4ff 100%);
+      border-color: rgba(255, 255, 255, .35);
+      text-shadow: 0 1px 3px rgba(38, 8, 58, .55);
+    }
+    .nfx-preview[data-pv="glass"] .pv-top,
+    .nfx-preview[data-pv="glass"] .pv-side,
+    .nfx-preview[data-pv="glass"] .pv-msg p,
+    .nfx-preview[data-pv="glass"] .pv-composer {
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .nfx-preview[data-pv="glass"] .pv-tool,
+    .nfx-preview[data-pv="glass"] .pv-tag,
+    .nfx-preview[data-pv="glass"] .pv-send { text-shadow: none; }
+    .nfx-preview[data-pv="glass"] .pv-send { background: linear-gradient(135deg, #ffe4f6, #d9c2ff); }
+    .nfx-preview[data-pv="su"] {
+      --pv-bg: #fafafa;
+      --pv-panel: #ffffff;
+      --pv-panel2: #f4f4f5;
+      --pv-panel3: #f0f0f1;
+      --pv-fg: #1a1a1a;
+      --pv-dim: #6b7280;
+      --pv-faint: #9ca3af;
+      --pv-line: #e8e8ea;
+      --pv-accent: #4d6bfe;
+      --pv-accent-fg: #ffffff;
+      --pv-code-bg: #f6f7f8;
+      --pv-ok: #0e9f6e;
+      --pv-r: 12px;
+    }
+    .nfx-preview[data-pv="mo"] {
+      --pv-bg: #0f1115;
+      --pv-panel: #16181d;
+      --pv-panel2: #12141a;
+      --pv-panel3: #21242b;
+      --pv-fg: #e8eaed;
+      --pv-dim: #9aa0a6;
+      --pv-faint: #6e747c;
+      --pv-line: #232732;
+      --pv-accent: #7c93ff;
+      --pv-accent-fg: #0b0e14;
+      --pv-ai-bg: #16181d;
+      --pv-ai-bd: #16181d;
+      --pv-code-bg: #0b0d11;
+      --pv-ok: #34d399;
+      --pv-r: 12px;
+    }
+    .nfx-preview[data-pv="su"] .pv-msg p,
+    .nfx-preview[data-pv="mo"] .pv-msg p {
+      padding: 0;
+      background: transparent;
+      border-color: transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .nfx-preview[data-pv="su"] .pv-msg--user p,
+    .nfx-preview[data-pv="mo"] .pv-msg--user p { color: var(--pv-dim); }
+    .nfx-preview[data-pv="su"] .pv-msg--ai p,
+    .nfx-preview[data-pv="mo"] .pv-msg--ai p { color: var(--pv-fg); }
+    .nfx-preview[data-pv="su"] .pv-step,
+    .nfx-preview[data-pv="mo"] .pv-step { padding-left: 0; }
+
+    .pv-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--pv-panel);
+      border-bottom: 1px solid var(--pv-line);
+      font-size: .72rem;
+      color: var(--pv-dim);
+    }
+    .pv-dots { display: inline-flex; gap: 5px; flex: none; }
+    .pv-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--pv-line); }
+    .pv-dots i:nth-child(1) { background: #ff5f57; }
+    .pv-dots i:nth-child(2) { background: #ffbd2e; }
+    .pv-dots i:nth-child(3) { background: #28c840; }
+    .pv-title {
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--pv-faint);
+    }
+    .pv-theme-name {
+      margin-left: auto;
+      flex: none;
+      padding: 2px 9px;
+      border-radius: 980px;
+      background: var(--pv-panel3);
+      color: var(--pv-fg);
+      font-size: .66rem;
+    }
+    .pv-body {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      min-height: 330px;
+    }
+    .pv-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px 12px;
+      background: var(--pv-panel2);
+      border-right: 1px solid var(--pv-line);
+    }
+    .pv-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding: 0 6px;
+      font-size: .92rem;
+      font-weight: 650;
+      color: var(--pv-fg);
+    }
+    .pv-brand span {
+      font-size: .62rem;
+      font-weight: 500;
+      padding: 1px 7px;
+      border-radius: 980px;
+      background: var(--pv-panel3);
+      color: var(--pv-dim);
+    }
+    .pv-nav { display: flex; flex-direction: column; gap: 3px; }
+    .pv-nav span {
+      padding: 7px 10px;
+      border-radius: var(--pv-r);
+      font-size: .78rem;
+      color: var(--pv-dim);
+    }
+    .pv-nav span.on {
+      background: var(--pv-panel3);
+      color: var(--pv-fg);
+      font-weight: 600;
+    }
+    .pv-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      padding: 0 6px;
+      font-family: var(--mono);
+      font-size: .64rem;
+      color: var(--pv-faint);
+    }
+    .pv-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pv-ok);
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, .16);
+      flex: none;
+    }
+    .pv-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      padding: 18px 20px 16px;
+    }
+    .pv-thread { display: flex; flex-direction: column; gap: 12px; }
+    .pv-msg .who {
+      display: block;
+      margin-bottom: 4px;
+      font-size: .64rem;
+      color: var(--pv-faint);
+    }
+    .pv-msg p {
+      display: inline-block;
+      max-width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--pv-r);
+      font-size: .8rem;
+      line-height: 1.55;
+    }
+    .pv-msg--user p {
+      background: var(--pv-user-bg);
+      border: 1px solid var(--pv-user-bd);
+      color: var(--pv-user-fg);
+    }
+    .pv-msg--ai p {
+      background: var(--pv-ai-bg);
+      border: 1px solid var(--pv-ai-bd);
+    }
+    .pv-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--pv-code-bg);
+      border: 1px solid var(--pv-line);
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--pv-fg);
+    }
+    .pv-tag {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--pv-panel3);
+      color: var(--pv-accent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: .62rem;
+      font-weight: 600;
+    }
+    .pv-ok { margin-left: auto; color: var(--pv-ok); }
+    .pv-step {
+      margin-bottom: 7px;
+      padding-left: 2px;
+      font-size: .72rem;
+      line-height: 1.6;
+      color: var(--pv-dim);
+    }
+    .pv-composer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding: 8px 10px 8px 14px;
+      border-radius: var(--pv-r);
+      background: var(--pv-panel);
+      border: 1px solid var(--pv-line);
+      font-size: .74rem;
+      color: var(--pv-faint);
+    }
+    .pv-input { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .pv-send {
+      margin-left: auto;
+      flex: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--pv-accent);
+      color: var(--pv-accent-fg);
+      font-size: .7rem;
+      font-weight: 600;
+    }
+    .theme-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: baseline;
+      margin-top: 14px;
+      padding: 0 4px;
+      font-size: .8rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .theme-note strong { color: var(--ink); font-weight: 600; }
+
     /* ===== 知识库入口 ===== */
     .docs-grid {
       display: grid;
@@ -858,6 +1219,24 @@
       .stats__grid { grid-template-columns: 1fr; gap: 36px; }
       .docs-grid { grid-template-columns: 1fr; }
       .doc-tile { min-height: 0; }
+      .theme-stage { padding: 14px; border-radius: 20px; }
+      .theme-chip { padding: 7px 11px; font-size: .78rem; }
+      .pv-body { grid-template-columns: 1fr; min-height: 0; }
+      .pv-side {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 12px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--pv-line);
+      }
+      .pv-brand { padding: 0; }
+      .pv-nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+      .pv-nav span { padding: 4px 9px; font-size: .74rem; }
+      .pv-status { margin-top: 0; margin-left: auto; }
+      .pv-main { padding: 14px; }
+      .nfx-preview { border-radius: 18px; }
     }
 
     /* ===== 减少动效 ===== */
@@ -879,6 +1258,7 @@
       <a href="#promo">产品</a>
       <a href="#feature">特性</a>
       <a href="#data">数据</a>
+      <a href="#themes">主题</a>
       <a href="docs.html">知识库</a>
       <a href="#cta">上手</a>
     </nav>
@@ -1208,6 +1588,67 @@
     </div>
   </section>
 
+  <!-- ===== 五套主题预览 ===== -->
+  <section class="section" id="themes">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow reveal">五套主题</p>
+        <h2 class="section-title reveal">换一套主题，换一种心情。</h2>
+        <p class="section-sub reveal">浅色、深色、玻璃、素、墨——面板里点一下就能换，不用重启。</p>
+      </header>
+
+      <div class="theme-stage reveal">
+        <div class="theme-bar" role="tablist" aria-label="选择主题预览">
+          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="light"><i class="sw sw--light"></i>浅色</button>
+          <button class="theme-chip is-active" type="button" role="tab" aria-selected="true" data-theme="dark"><i class="sw sw--dark"></i>深色</button>
+          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="glass"><i class="sw sw--glass"></i>玻璃</button>
+          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="su"><i class="sw sw--su"></i>素</button>
+          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="mo"><i class="sw sw--mo"></i>墨</button>
+        </div>
+
+        <div class="nfx-preview" id="nfxPreview" data-pv="dark" role="img" aria-label="Nafx 面板主题预览：深色主题下的对话界面">
+          <div class="pv-top">
+            <span class="pv-dots"><i></i><i></i><i></i></span>
+            <span class="pv-title">Nafx 面板 · 127.0.0.1:8090</span>
+            <span class="pv-theme-name" id="pvThemeName">深色</span>
+          </div>
+          <div class="pv-body">
+            <aside class="pv-side">
+              <div class="pv-brand">Nafx <span>本地</span></div>
+              <nav class="pv-nav">
+                <span class="on">对话</span>
+                <span>任务队列</span>
+                <span>历史</span>
+                <span>设置</span>
+              </nav>
+              <div class="pv-status"><i></i>llama.cpp · 4B</div>
+            </aside>
+            <div class="pv-main">
+              <div class="pv-thread">
+                <div class="pv-msg pv-msg--user">
+                  <span class="who">你</span>
+                  <p>帮我找出 data 目录里重复的文件</p>
+                </div>
+                <div class="pv-msg pv-msg--ai">
+                  <span class="who">Nafx</span>
+                  <div class="pv-tool"><span class="pv-tag">skill</span>find_duplicates<span class="pv-ok">✓ 43 秒</span></div>
+                  <div class="pv-step">扫描目录 → 计算哈希 → 比对分组</div>
+                  <p>重复文件按组列出，结果直接返回。</p>
+                </div>
+              </div>
+              <div class="pv-composer">
+                <span class="pv-input">说点什么，或者把文件拖进来…</span>
+                <span class="pv-send">发送</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="theme-note"><strong>当前预览</strong><span id="pvNote">深色 · 默认主题：低亮度、简约，夜里不刺眼</span></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 底部行动区 ===== -->
   <section class="section cta" id="cta">
     <div class="wrap">
@@ -1290,6 +1731,39 @@
           update();
         });
       }, { passive: true });
+
+      // 主题预览切换
+      var themeChips = doc.querySelectorAll('.theme-chip');
+      var preview = doc.getElementById('nfxPreview');
+      var pvName = doc.getElementById('pvThemeName');
+      var pvNote = doc.getElementById('pvNote');
+      var THEME_INFO = {
+        light: { name: '浅色', desc: '白底 + 蓝色强调，白天看最清爽' },
+        dark: { name: '深色', desc: '默认主题：低亮度、简约，夜里不刺眼' },
+        glass: { name: '玻璃', desc: '液态玻璃：粉紫渐变 + 毛玻璃，文字带暗影压得住' },
+        su: { name: '素', desc: '中性灰阶、消息平铺无气泡，只把蓝色留给交互' },
+        mo: { name: '墨', desc: '素主题的深色版，同一套排布换深色配色' }
+      };
+
+      function setTheme(t) {
+        if (!preview || !THEME_INFO[t]) return;
+        preview.setAttribute('data-pv', t);
+        preview.setAttribute('aria-label', 'Nafx 面板主题预览：' + THEME_INFO[t].name + '主题下的对话界面');
+        if (pvName) pvName.textContent = THEME_INFO[t].name;
+        if (pvNote) pvNote.textContent = THEME_INFO[t].name + ' · ' + THEME_INFO[t].desc;
+        for (var i = 0; i < themeChips.length; i++) {
+          var on = themeChips[i].getAttribute('data-theme') === t;
+          themeChips[i].classList.toggle('is-active', on);
+          themeChips[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+      }
+
+      for (var ti = 0; ti < themeChips.length; ti++) {
+        themeChips[ti].addEventListener('click', function () {
+          setTheme(this.getAttribute('data-theme'));
+        });
+      }
+      setTheme('dark');
 
       update();
     })();
