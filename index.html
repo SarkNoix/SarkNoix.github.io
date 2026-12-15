@@ -20,6 +20,7 @@
       --r-xl: 28px;
       --r-lg: 20px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --spectrum: linear-gradient(90deg, #ff7a7a 0%, #ffb86b 16%, #ffe27a 32%, #7fe0a0 48%, #6cc7ff 64%, #a99bff 80%, #f59bd6 100%);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -53,6 +54,18 @@
       letter-spacing: .08em;
       text-transform: uppercase;
       color: var(--ink-soft);
+    }
+
+    /* ===== 顶部彩虹发丝线 ===== */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      z-index: 20;
+      background: var(--spectrum);
+      opacity: .85;
+      pointer-events: none;
     }
 
     /* ===== 导航 ===== */
@@ -125,6 +138,9 @@
     .hero {
       padding: calc(var(--nav-h) + clamp(72px, 13vh, 120px)) 0 clamp(48px, 8vh, 80px);
       text-align: center;
+      background:
+        radial-gradient(42% 30% at 12% 0%, rgba(255, 184, 107, .10), transparent 65%),
+        radial-gradient(38% 28% at 88% 4%, rgba(169, 155, 255, .10), transparent 65%);
     }
     .hero .eyebrow { margin-bottom: 18px; }
 
@@ -203,7 +219,18 @@
       overflow: hidden;
     }
     .promo__card--light { background: var(--alt); }
-    .promo__card--dark { background: #000; color: #fff; }
+    .promo__card--dark {
+      color: #fff;
+      background-color: #05060c;
+      background-image:
+        radial-gradient(1.5px 1.5px at 40px 50px, rgba(255, 255, 255, .85) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 150px 110px, rgba(255, 255, 255, .55) 50%, transparent 51%),
+        radial-gradient(1.8px 1.8px at 220px 40px, rgba(255, 255, 255, .8) 50%, transparent 51%),
+        radial-gradient(60% 55% at 80% 0%, rgba(108, 199, 255, .22), transparent 70%),
+        radial-gradient(50% 50% at 10% 100%, rgba(245, 155, 214, .14), transparent 70%);
+      background-size: 210px 190px, 260px 230px, 340px 300px, 100% 100%, 100% 100%;
+      background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+    }
 
     .promo__card .eyebrow { margin-bottom: 10px; }
     .promo__card--dark .eyebrow { color: rgba(255, 255, 255, .6); }
@@ -280,6 +307,16 @@
       font-size: clamp(1rem, 1.5vw, 1.16rem);
       line-height: 1.7;
       color: var(--ink-soft);
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 3px;
+      border-radius: 3px;
+      margin: 18px auto 0;
+      background: var(--spectrum);
+      opacity: .9;
     }
 
     .feature {
@@ -360,8 +397,37 @@
       color: var(--ink-soft);
     }
 
-    /* ===== 深色数据区块 ===== */
-    .stats { background: #000; color: #fff; }
+    /* ===== 深色数据区块（星空） ===== */
+    .stats {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background-color: #05060c;
+      background-image:
+        radial-gradient(1.6px 1.6px at 30px 40px, rgba(255, 255, 255, .95) 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 120px 90px, rgba(255, 255, 255, .7) 50%, transparent 51%),
+        radial-gradient(2px 2px at 70px 150px, rgba(255, 255, 255, .85) 50%, transparent 51%),
+        radial-gradient(50% 60% at 15% 0%, rgba(108, 199, 255, .16), transparent 65%),
+        radial-gradient(45% 55% at 88% 100%, rgba(169, 155, 255, .14), transparent 65%);
+      background-size: 170px 180px, 230px 210px, 300px 260px, 100% 100%, 100% 100%;
+      background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+    }
+    .stats::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 80px 60px, rgba(255, 255, 255, .95) 50%, transparent 51%),
+        radial-gradient(1.8px 1.8px at 190px 120px, rgba(255, 255, 255, .85) 50%, transparent 51%);
+      background-size: 260px 240px, 320px 300px;
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: .2; }
+      to { opacity: .85; }
+    }
+    .stats .wrap { position: relative; z-index: 1; }
     .stats .section-title { color: #fff; }
     .stats .section-sub { color: rgba(255, 255, 255, .55); }
     .stats .eyebrow { color: rgba(255, 255, 255, .55); }
@@ -420,10 +486,19 @@
 
     /* ===== 页脚 ===== */
     .footer {
+      position: relative;
       padding: clamp(32px, 5vw, 48px) 0 40px;
       background: var(--alt);
       color: var(--ink-soft);
       font-size: .8rem;
+    }
+    .footer::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--spectrum);
+      opacity: .55;
     }
     .footer__note {
       padding-bottom: 22px;
