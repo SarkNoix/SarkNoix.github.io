@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SarkNoix · 星诺 — 独立开发者</title>
+<meta name="description" content="SarkNoix（星诺）的个人主页，Nafx-agent 作者。">
+<meta property="og:title" content="SarkNoix · 星诺">
+<meta property="og:description" content="独立开发者，Nafx-agent 作者。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0c0d'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' fill='%23d8a657' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0c0c0d;--fg:#e9e6e0;--dim:#8b8880;--line:#26262a;--accent:#d8a657}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Helvetica Neue",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em}
+.wrap{max-width:720px;margin:0 auto;padding:92px 28px 72px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
+h1 .cn{color:var(--dim);font-weight:400;font-size:.5em;letter-spacing:.08em;margin-left:.45em;vertical-align:.2em}
+.lede{margin:24px 0 0;color:#c8c4bc;max-width:52ch}
+nav{margin:36px 0 0;display:flex;flex-wrap:wrap;gap:24px}
+nav a{color:var(--fg);text-decoration:none;font-size:13px;letter-spacing:.05em;border-bottom:1px solid var(--line);padding-bottom:2px;transition:.18s}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:64px 0 0}
+section{padding:46px 0 0}
+h2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:0 0 28px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.item{display:grid;grid-template-columns:38px 1fr;gap:4px 12px;padding-bottom:28px}
+.item .no{font-size:12px;color:var(--accent);padding-top:5px}
+.item h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.item p{margin:7px 0 0;color:#a8a49c;font-size:14.5px;line-height:1.72}
+.meta{margin:11px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:2px 8px}
+.body{color:#a8a49c;margin:0 0 15px}
+.stack{color:var(--dim);font-size:13px;letter-spacing:.03em}
+footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#6c6a65;letter-spacing:.05em}
+@media(max-width:520px){.wrap{padding:64px 20px 56px}.item{grid-template-columns:26px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="tag mono">Independent Developer</p>
+<h1>SarkNoix<span class="cn">星诺</span></h1>
+<p class="lede">在做 Nafx-agent —— 一个跑在自己机器上的 agent 框架。喜欢把系统拆开看清楚，再按自己的方式装回去。</p>
+<nav>
+<a href="https://github.com/SarkNoix">GitHub</a>
+<a href="https://gitee.com/nutty-delights">Gitee</a>
+</nav>
+</header>
+<hr>
+<section>
+<h2>01 &mdash; 项目</h2>
+<div class="item">
+<span class="no mono">01</span>
+<div>
+<h3>Nafx-agent</h3>
+<p>本地优先的 agent 框架：多模型接入、工具链编排、跨平台执行。任务跑在自己的机器上，数据不出门。</p>
+<div class="meta"><span>Python</span><span>Agent</span><span>Local LLM</span></div>
+</div>
+</div>
+<div class="item">
+<span class="no mono">02</span>
+<div>
+<h3>agteye</h3>
+<p>自制的屏幕观测工具，让程序能真正“看见”界面。基于截图与可访问性树做元素定位，配合自动化操作一起用。</p>
+<div class="meta"><span>Windows</span><span>Automation</span></div>
+</div>
+</div>
+<div class="item">
+<span class="no mono">03</span>
+<div>
+<h3>本地模型部署</h3>
+<p>在消费级硬件上跑 DeepSeek-R1、Qwen 这类模型，调 harness、测工具调用与长上下文表现。</p>
+<div class="meta"><span>Inference</span><span>Harness</span></div>
+</div>
+</div>
+</section>
+<section>
+<h2>02 &mdash; 工具箱</h2>
+<p class="body">日常在 Windows 和 Linux 之间来回：脚本、权限、服务、网络，一层层往下抠。</p>
+<p class="body stack mono">Python · PowerShell · Bash · Git · Linux · Blender</p>
+</section>
+<section>
+<h2>03 &mdash; 关于</h2>
+<p class="body">还是学生，代码基本靠自学。习惯把东西做到“能自己跑起来”为止，也习惯把踩过的坑记下来。</p>
+<p class="body">这个站只是给自己留个门牌，顺便把做过的事摆整齐。</p>
+</section>
+<footer>
+<span>&copy; 2026 SarkNoix</span>
+<span class="mono">GitHub Pages</span>
+</footer>
+</div>
+</body>
+</html>
