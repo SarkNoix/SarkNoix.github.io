@@ -479,6 +479,74 @@
       margin-bottom: 18px;
     }
 
+    /* ===== 知识库入口 ===== */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .doc-tile {
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      padding: clamp(22px, 2.8vw, 30px);
+      border-radius: var(--r-lg);
+      background: var(--alt);
+      border: 1px solid transparent;
+      transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+    }
+    .doc-tile:hover {
+      background: #fff;
+      border-color: var(--line);
+      transform: translateY(-2px);
+    }
+    .doc-tile .no {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .04em;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+    .doc-tile .no::before {
+      content: "";
+      width: 18px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--spectrum);
+    }
+    .doc-tile h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .doc-tile p {
+      font-size: .88rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+    .doc-tile .link {
+      margin-top: auto;
+      font-size: .86rem;
+    }
+    .docs-more {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .docs-more .note {
+      font-size: .82rem;
+      color: var(--ink-faint);
+    }
+
     /* ===== 底部行动区 ===== */
     .cta { text-align: center; }
     .cta .section-head { margin-bottom: 0; }
@@ -547,6 +615,7 @@
       .feature--reverse .feature__art { order: 0; }
       .feature__art { aspect-ratio: 16 / 10; }
       .cards__grid { grid-template-columns: 1fr; }
+      .docs-grid { grid-template-columns: repeat(2, 1fr); }
       .footer__cols { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -555,6 +624,8 @@
       .hero { padding-top: calc(var(--nav-h) + 60px); }
       .hero__stage { height: clamp(200px, 32vh, 300px); }
       .stats__grid { grid-template-columns: 1fr; gap: 36px; }
+      .docs-grid { grid-template-columns: 1fr; }
+      .doc-tile { min-height: 0; }
     }
 
     /* ===== 减少动效 ===== */
@@ -576,6 +647,7 @@
       <a href="#promo">产品</a>
       <a href="#feature">特性</a>
       <a href="#data">数据</a>
+      <a href="docs.html">知识库</a>
       <a href="#cta">上手</a>
     </nav>
 
@@ -714,6 +786,52 @@
     </div>
   </section>
 
+  <!-- ===== 知识库入口 ===== -->
+  <section class="section" id="docs">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow reveal">知识库</p>
+        <h2 class="section-title reveal">把 Nafx 讲透的 15 份文档。</h2>
+        <p class="section-sub reveal">从启动链到源码地图，从工具调用到踩坑复盘——全部内嵌站内，能搜、能读、能导出 PDF。</p>
+      </header>
+
+      <div class="docs-grid">
+        <article class="doc-tile reveal">
+          <p class="no">01 · 结构与原理</p>
+          <h3>架构与启动链</h3>
+          <p>双击 Nafx.bat 之后谁先起、谁后起，一个任务从点发送到出结果经历了什么。</p>
+          <a class="link" href="docs.html#doc=01">读 01 →</a>
+        </article>
+
+        <article class="doc-tile reveal">
+          <p class="no">03 · 工具与技能</p>
+          <h3>工具系统总览</h3>
+          <p>66 个工具怎么被模型选中、怎么校验执行，附 5 篇调用详解与实战剧本。</p>
+          <a class="link" href="docs.html#doc=03">读 03 →</a>
+        </article>
+
+        <article class="doc-tile reveal">
+          <p class="no">13 · 源码地图</p>
+          <h3>哪里能改？</h3>
+          <p>按文件逐个说明作用：核心主干、工具链、可归档，想改功能先来这里定位。</p>
+          <a class="link" href="docs.html#doc=13">读 13 →</a>
+        </article>
+
+        <article class="doc-tile reveal">
+          <p class="no">11 · 踩坑复盘</p>
+          <h3>踩坑与经验教训</h3>
+          <p>每一条都对应一次真实翻车：先看数据，再改代码，能直接迁移到别的项目。</p>
+          <a class="link" href="docs.html#doc=11">读 11 →</a>
+        </article>
+      </div>
+
+      <div class="docs-more reveal">
+        <a class="btn" href="docs.html">进入知识库</a>
+        <span class="note">15 份文档 · 全文搜索 · 支持导出 PDF</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 三卡片 ===== -->
   <section class="section cards" id="cards">
     <div class="wrap">
@@ -776,6 +894,7 @@
         </div>
         <div class="footer__col">
           <h4>文档</h4>
+          <a href="docs.html">知识库（15 篇）</a>
           <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">快速开始</a>
           <a href="https://github.com/SarkNoix/Nafx-agent/blob/main/%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C.md" target="_blank" rel="noopener">工具与能力边界</a>
           <a href="https://github.com/SarkNoix/Nafx-agent/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>
