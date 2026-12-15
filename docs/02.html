@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>运行时机制：上下文与记忆 · Nafx 知识库</title>
+  <meta name="description" content="上下文预算、历史筛选、预热与 token 账单 — Nafx 知识库 · 结构与原理" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link is-active" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>结构与原理</span><span class="sep">/</span><span class="cur">运行时机制：上下文与记忆</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="02_%E8%BF%90%E8%A1%8C%E6%97%B6%E6%9C%BA%E5%88%B6_%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8E%E8%AE%B0%E5%BF%86.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/02_%E8%BF%90%E8%A1%8C%E6%97%B6%E6%9C%BA%E5%88%B6_%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8E%E8%AE%B0%E5%BF%86.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：结构与原理</span>
+          <span>约 2,705 字</span>
+          <span>预计阅读 6 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-02-运行时机制-上下文-记忆-预热与账单">02 · 运行时机制：上下文、记忆、预热与账单</h1>
+<blockquote>
+<p>这一篇回答四个问题：
+为什么 6144 的上下文实际只能用 2–3k？历史是怎么筛的？为什么第一步要等两分钟，第二步只要 5 秒？token 账单是怎么算的？</p>
+</blockquote>
+<hr>
+<h2 id="h-一-上下文预算-钱要花在哪">一、上下文预算：钱要花在哪</h2>
+<h3 id="h-1-1-一次请求里有什么">1.1 一次请求里有什么</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>┌──────────────────────────────────────────────┐
+│ system 提示词（prompt.md + 个人指令 + mod 注入） │  ≈ 1500 tok
+│ 工具定义（按意图裁剪后 12–16 个）                │  ≈ 1500 tok
+│ 历史对话（两级检索后的几条）                     │  ≈ 1000 tok
+│ 本轮任务文本                                     │  ≈ 500 tok
+│ ────────────────────────────────────────────  │
+│ 剩余给模型&quot;生成&quot;和&quot;多轮往返&quot;的空间               │  ≈ 1000–2000 tok
+└──────────────────────────────────────────────┘
+</code></pre>
+<p>66 个工具的 schema 全量约 <strong>11.8k token</strong>——发不起，会直接撑爆 6144 的上下文。所以才有&quot;按流程/意图裁剪&quot;这一步，每次只发 12–16 个。</p>
+<h3 id="h-1-2-预算公式-agent-agent-ps1">1.2 预算公式（<code>agent/agent.ps1</code>）</h3>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">$ctxLimit = $RealCtx - $maxTokens - 60        # 真实 n_ctx 从 /props 读，不是 config
+$target   = min($ctxLimit - $toolsTok - $mt0 - 80, 1600)   # system 最多 1600 tok
+$floor    = 900                                             # system 下限
+</code></pre>
+<p>三个坑：</p>
+<ol>
+<li><strong><code>$RealCtx</code> 必须从 <code>http://127.0.0.1:8080/props</code> 读</strong>。config 里写 5000、llama 实际给 4096 的情况真实发生过，用 config 值会 400。</li>
+<li><strong>测量时机必须在&quot;精简 system + 裁历史 + 工具降档&quot;之后</strong>。否则记下的是未精简的数字——实测踩过：记下 2707 / 3797，实际发出 1513 / 2810，面板据此算&quot;已用 &gt; 上限，剩余 0&quot;，进度条拉满 100%，看着像卡死。</li>
+<li><strong><code>maxTokens</code> 要扣掉</strong>。它占的是生成预算，不是输入预算。</li>
+</ol>
+<h3 id="h-1-3-面板上的四段条">1.3 面板上的四段条</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>已用                    3.3k / 5.4k tok
+[███████░░░░░░░░░░░░░░░░░░░░░░░]
+ 提示词   对话   工具   剩余
+</code></pre>
+<p>标题右侧百分比：<strong>≥65% 变黄、≥85% 变红</strong>。</p>
+<p>注意口径：任务没跑起来时这几栏是&quot;等任务开始后算&quot;；跑起来显示的才是<strong>实际发出去的量</strong>。</p>
+<hr>
+<h2 id="h-二-两级检索-历史不是全塞-也不是全砍">二、两级检索：历史不是全塞，也不是全砍</h2>
+<p>这是 <code>docs/上下文两级检索与提速_20261123.md</code> 的核心设计。</p>
+<h3 id="h-2-1-为什么要两级">2.1 为什么要两级</h3>
+<p>如果每轮都把最近 30 条历史全塞进去，第一步 prefill 就要多算几千 token，在 4B CPU 上就是多等几十秒。如果全砍掉，模型又会忘了刚才做过什么、目录名叫什么。</p>
+<p>解法：<strong>先比摘要（便宜），再比原文（贵）</strong>。</p>
+<h3 id="h-2-2-具体规则-会话">2.2 具体规则（会话）</h3>
+<p><code>Get-SessionHistory -Task $TaskText</code>：</p>
+<ol>
+<li>取最近 30 条，先只读 <code>summary</code> 字段做粗排；</li>
+<li>取粗排前 10 名，外加分数在&quot;第 10 名分数 − 3&quot;以内的模糊候选（宁多勿漏）；</li>
+<li>对这些候选回读 <code>content</code>，用 <code>Get-SummaryScore -Text</code> 精排；</li>
+<li>最终只保留分数 ≥ 5 的条目，<strong>并强制保留最后 2 条</strong>（防止对话断线）；</li>
+<li>分数不够的闲聊不塞进去。</li>
+</ol>
+<p>老记录没有 <code>summary</code> 字段时，加载时现算，<strong>不重写文件</strong>。</p>
+<h3 id="h-2-3-具体规则-经验库">2.3 具体规则（经验库）</h3>
+<p><code>Get-Lessons</code>：</p>
+<ol>
+<li>摘要粗排（Top 10 + 模糊区间）；</li>
+<li>回读 <code>task + mistake + fix</code> 精排；</li>
+<li>分数 ≥ 5 才带，保留 <code>RejectTools</code> 冲突过滤。</li>
+</ol>
+<p><strong>关键决策：经验不再拼进 system，而是放在任务后面的独立 user 消息。</strong>
+这样 <code>system + tools</code> 前缀保持稳定，llama 的 prompt cache 不会因为&quot;这次多带了两条经验&quot;整段作废。</p>
+<h3 id="h-2-4-摘要怎么生成">2.4 摘要怎么生成</h3>
+<p>纯规则，不调模型（避免为了省时间又花一次推理）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>位置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Get-KeyTerms</code></td>
+<td><code>agent/memory.ps1</code></td>
+<td>提关键词</td>
+</tr>
+<tr>
+<td><code>Get-TextSummary</code></td>
+<td><code>agent/memory.ps1</code></td>
+<td>生成摘要文本</td>
+</tr>
+<tr>
+<td><code>Get-SummaryScore</code></td>
+<td><code>agent/memory.ps1</code></td>
+<td>打分</td>
+</tr>
+<tr>
+<td><code>Select-MemoryItems</code></td>
+<td><code>agent/memory.ps1</code></td>
+<td>选条目</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-三-裁历史-丢中间段时不要直接丢">三、裁历史：丢中间段时不要直接丢</h2>
+<p>上下文超预算、必须丢掉中间段时：</p>
+<ol>
+<li>把被裁掉的 user / assistant 内容压成一条 <strong>220 字以内</strong>的&quot;早期对话摘要&quot;；</li>
+<li>塞回 system 末尾，并注明&quot;只是索引，需要细节回读 session.jsonl&quot;；</li>
+<li>这样目录名、用户偏好、已经试过的方案不会凭空消失。</li>
+</ol>
+<hr>
+<h2 id="h-四-预热-把第一步的钱提前付掉">四、预热：把第一步的钱提前付掉</h2>
+<h3 id="h-4-1-问题">4.1 问题</h3>
+<p>冷启动时，system + 工具前缀约 4900 token，prefill 在 i3-10105F 上约 130 秒。用户点发送后干等两分钟，体验像卡死。</p>
+<h3 id="h-4-2-做法">4.2 做法</h3>
+<ul>
+<li>第一步真正发出去的请求体存在 <code>agent/logs/last-request.json</code>；</li>
+<li>启动后在后台<strong>原样重放一遍</strong>（约 150 秒），把 system + 工具前缀先算进 llama 的 prompt cache；</li>
+<li>预热期间面板顶栏显示「预热中 · 还剩约 N 秒」，不会让你看着像卡死。</li>
+</ul>
+<h3 id="h-4-3-配套的服务端参数">4.3 配套的服务端参数</h3>
+<p><code>launcher.ps1</code> 启动 llama 时加：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>--cache-prompt
+--cache-reuse 256
+</code></pre>
+<p>agent 请求显式带 <code>cache_prompt: true</code>（仅本地模式）。</p>
+<h3 id="h-4-4-效果">4.4 效果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>改前</th>
+<th>改后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同一会话第二步之后的首字</td>
+<td>80 秒级</td>
+<td><strong>5 秒级</strong></td>
+</tr>
+<tr>
+<td>同一任务总耗时（实测）</td>
+<td>197 秒</td>
+<td><strong>56 秒</strong></td>
+</tr>
+<tr>
+<td><code>local-write-simple</code></td>
+<td>约 127 秒</td>
+<td><strong>20 秒</strong></td>
+</tr>
+<tr>
+<td><code>local-mkdir</code></td>
+<td>约 89 秒</td>
+<td><strong>26 秒</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="h-4-5-仍然存在的上限">4.5 仍然存在的上限</h3>
+<p>第一次遇到&quot;没预热过的流程&quot;仍然要冷 prefill。4B Q4 在这台机器上约 26–50 tok/s，2000 token 的冷前缀就是 40–75 秒。</p>
+<p>想继续压，下一步应该做&quot;按流程预热多个前缀&quot;或&quot;进一步精简工具表&quot;，而不是继续裁历史。</p>
+<hr>
+<h2 id="h-五-token-账单-胶囊背后的账">五、token 账单：Σ 胶囊背后的账</h2>
+<h3 id="h-5-1-数字从哪来">5.1 数字从哪来</h3>
+<p>agent 每发一次请求，把 <code>usage</code> 累加进 <code>agent/logs/usage.json</code>，<strong>跨任务、重启都不清零</strong>。</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>输入 = 新算的 + 缓存命中的
+</code></pre>
+<p>注意：llama 返回的 <code>prompt_n</code> <strong>只是这次新算的那部分</strong>，单用会把总量算小。</p>
+<h3 id="h-5-2-花费怎么算-接口模式">5.2 花费怎么算（接口模式）</h3>
+<p>按 <code>config.json</code> 三个单价折算（单位：元 / 百万 token）：</p>
+<pre><div class="code-head"><span>json</span><button class="code-copy" type="button">复制</button></div><code class="language-json">&quot;apiPriceIn&quot;:       1.0,   // 未命中缓存
+&quot;apiPriceCacheHit&quot;: 0.2,   // 命中缓存
+&quot;apiPriceOut&quot;:      4.0    // 输出
+</code></pre>
+<p>面板顶栏第三格自动从 <code>tok</code> 变成 <code>¥花费</code>。</p>
+<blockquote>
+<p>注意：当前这三个数是按某个服务商估的，<strong>没有和智谱现价逐项核对</strong>，显示金额可能偏高或偏低。改价只改这三个数，不用动代码。</p>
+</blockquote>
+<h3 id="h-5-3-面板上的胶囊">5.3 面板上的胶囊</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>Σ 总用量 132.9k tok · 缓存 79% · ↗ 输出 49.5k
+</code></pre>
+<p>点开明细：累计请求数、累计输入、其中缓存命中、累计输出、累计总计、累计花费；下面再一段「本次请求」：命中 / 新算 / 生成 / 速度 / 上下文。</p>
+<h3 id="h-5-4-token-校准">5.4 token 校准</h3>
+<p>agent 按真实 <code>prompt_n</code> 反推 token 校准系数，并做指数平滑。这样即使换模型、换分词器，估算也不会飘太远。</p>
+<hr>
+<h2 id="h-六-四个提速手段汇总">六、四个提速手段汇总</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>省在哪</th>
+<th>实测收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>按意图裁剪工具</strong></td>
+<td>不发 66 个，只发 12–16 个</td>
+<td>省约 1000 token，&quot;找出所有 txt&quot; 从 126 秒降到 50 秒</td>
+</tr>
+<tr>
+<td><strong>精简 system</strong></td>
+<td>每步压到预算内</td>
+<td>日志里 <code>[精简 system] 3182 → 1525 tok</code></td>
+</tr>
+<tr>
+<td><strong>两级检索历史</strong></td>
+<td>无关闲聊不进第一步 prefill</td>
+<td>同任务 197 → 56 秒</td>
+</tr>
+<tr>
+<td><strong>启动预热</strong></td>
+<td>前缀进 KV cache</td>
+<td>第二步首字 80 → 5 秒</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-反向教训-不要做的事">反向教训：不要做的事</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>反模式</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开 KV cache 量化（q8_0 / q4_0）</td>
+<td>CPU 上速度掉一半（68 秒 → 142 秒），反量化要额外算力</td>
+</tr>
+<tr>
+<td>上下文贪大（6144 + f16）</td>
+<td>8 GB 机器装不下，只能上量化，prefill 掉到 13 tok/s</td>
+</tr>
+<tr>
+<td>把整个大文件读进来</td>
+<td><code>read_file</code> 超过 550 字符就截断，硬塞只会撑爆上下文</td>
+</tr>
+<tr>
+<td>单次配发超过 15 个工具</td>
+<td>每个工具都占上下文，直接影响性能</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-七-一句话总结">七、一句话总结</h2>
+<blockquote>
+<p><strong>上下文不是&quot;塞得越多越聪明&quot;，而是&quot;每 1 token 都要付 30 秒的利息&quot;。</strong>
+所有运行时机制——裁剪、检索、精简、预热——本质都是在还这笔利息。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="01.html"><span>← 上一篇</span><strong>架构与启动链</strong></a>
+        <a class="pager-link pager-link--next" href="07.html"><span>下一篇 →</span><strong>PowerShell 在 Nafx 中的作用</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-上下文预算-钱要花在哪" class="lv2">一、上下文预算：钱要花在哪</a>
+          <a href="#h-1-1-一次请求里有什么" class="lv3">1.1 一次请求里有什么</a>
+          <a href="#h-1-2-预算公式-agent-agent-ps1" class="lv3">1.2 预算公式（agent/agent.ps1）</a>
+          <a href="#h-1-3-面板上的四段条" class="lv3">1.3 面板上的四段条</a>
+          <a href="#h-二-两级检索-历史不是全塞-也不是全砍" class="lv2">二、两级检索：历史不是全塞，也不是全砍</a>
+          <a href="#h-2-1-为什么要两级" class="lv3">2.1 为什么要两级</a>
+          <a href="#h-2-2-具体规则-会话" class="lv3">2.2 具体规则（会话）</a>
+          <a href="#h-2-3-具体规则-经验库" class="lv3">2.3 具体规则（经验库）</a>
+          <a href="#h-2-4-摘要怎么生成" class="lv3">2.4 摘要怎么生成</a>
+          <a href="#h-三-裁历史-丢中间段时不要直接丢" class="lv2">三、裁历史：丢中间段时不要直接丢</a>
+          <a href="#h-四-预热-把第一步的钱提前付掉" class="lv2">四、预热：把第一步的钱提前付掉</a>
+          <a href="#h-4-1-问题" class="lv3">4.1 问题</a>
+          <a href="#h-4-2-做法" class="lv3">4.2 做法</a>
+          <a href="#h-4-3-配套的服务端参数" class="lv3">4.3 配套的服务端参数</a>
+          <a href="#h-4-4-效果" class="lv3">4.4 效果</a>
+          <a href="#h-4-5-仍然存在的上限" class="lv3">4.5 仍然存在的上限</a>
+          <a href="#h-五-token-账单-胶囊背后的账" class="lv2">五、token 账单：Σ 胶囊背后的账</a>
+          <a href="#h-5-1-数字从哪来" class="lv3">5.1 数字从哪来</a>
+          <a href="#h-5-2-花费怎么算-接口模式" class="lv3">5.2 花费怎么算（接口模式）</a>
+          <a href="#h-5-3-面板上的胶囊" class="lv3">5.3 面板上的胶囊</a>
+          <a href="#h-5-4-token-校准" class="lv3">5.4 token 校准</a>
+          <a href="#h-六-四个提速手段汇总" class="lv2">六、四个提速手段汇总</a>
+          <a href="#h-反向教训-不要做的事" class="lv3">反向教训：不要做的事</a>
+          <a href="#h-七-一句话总结" class="lv2">七、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

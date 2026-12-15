@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>源码文件地图 · Nafx 知识库</title>
+  <meta name="description" content="想改功能？先在这里找文件 — Nafx 知识库 · 结构与原理" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link is-active" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>结构与原理</span><span class="sep">/</span><span class="cur">源码文件地图</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="13_%E6%BA%90%E7%A0%81%E6%96%87%E4%BB%B6%E5%9C%B0%E5%9B%BE.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/13_%E6%BA%90%E7%A0%81%E6%96%87%E4%BB%B6%E5%9C%B0%E5%9B%BE.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：结构与原理</span>
+          <span>约 3,420 字</span>
+          <span>预计阅读 8 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-13-源码文件地图">13 · 源码文件地图</h1>
+<blockquote>
+<p>按目录逐个说明&quot;这个文件是干什么的&quot;，方便以后按文件定位问题。
+标注 <code>[核心]</code> 的是必须读懂的主干，<code>[工具链]</code> 的是排查/开发辅助，<code>[遗留]</code> 的是可以归档的。</p>
+</blockquote>
+<hr>
+<h2 id="h-一-根目录-启动与配置">一、根目录：启动与配置</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Nafx.bat</code></td>
+<td>主入口：<code>chcp 65001</code> → 起 Agent monitor → launcher → monitor → 开浏览器</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>Nafx 我的配置.bat</code></td>
+<td>用 <code>config.self.json</code> 启动</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>Nafx 对话.bat</code></td>
+<td>命令行对话，不开面板</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>停止服务.bat</code></td>
+<td>调 <code>stop.ps1</code> 全停</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>切换模型.bat</code></td>
+<td>调 <code>switch-model.ps1</code></td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>自检.bat</code></td>
+<td>调 <code>check.ps1</code></td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>自动调参.bat</code></td>
+<td>调 <code>autotune.ps1</code>（只给建议）</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>自动调参并应用.bat</code></td>
+<td>调 <code>autotune.ps1 -Apply</code>（先备份 <code>config.json.bak</code>）</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>压力测试.bat</code></td>
+<td>调 <code>scripts/stress-test.ps1</code></td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>launcher.ps1</code></td>
+<td>读 config → 调内存脚本算 context → 起 llama-server → 压 BelowNormal → 预热 → 挂 watchdog</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>monitor.ps1</code></td>
+<td>面板 + HttpListener + 队列 + 调度 + 自动化（2013 行）</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>Agent monitor.ps1</code></td>
+<td>事件记录器，只追加日志，可随时关（40 KB）</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>switch-model.ps1</code></td>
+<td>列出 models 里的 gguf，选一个写配置并重启</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>stop.ps1</code></td>
+<td>杀 llama-server / 面板 / 正在跑的 agent</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>autotune.ps1</code></td>
+<td>检测硬件，算推荐参数；<code>-Apply</code> 才写</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>check.ps1</code></td>
+<td>自检：服务、目录、模型是否正常</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>panel.ps1</code></td>
+<td>用 PID 文件管理面板进程（start/stop/restart/status）</td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>config.json</code></td>
+<td>主配置（带完整中文注释）</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>config.self.json</code></td>
+<td>个人配置模板</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>api-key.json</code></td>
+<td>接口 key，<strong>不进 git</strong></td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>jobs.json</code></td>
+<td>自动化任务定义</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>主文档（44 KB）</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>工具与能力边界.md</code></td>
+<td>65/67 个工具的依赖、限制、失败表现（23 KB）</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>使用说明.txt</code></td>
+<td>最短上手说明</td>
+<td><code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>LICENSE</code></td>
+<td>MIT</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-开发-探针类-可以归档">开发/探针类（可以归档）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>measure-latency.ps1</code></td>
+<td>让浏览器记录 fetch 耗时，实测轮询延迟</td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>probe-ui.ps1</code></td>
+<td>面板 UI 实拍探针</td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>probe-compare.ps1</code></td>
+<td>UI 改前/改后对比实拍</td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>probe-sidebar.ps1</code></td>
+<td>用真浏览器抓侧栏状态</td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>verify-scroll.ps1</code></td>
+<td>量主问答区底部预加载空间</td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>gen-preview.ps1</code></td>
+<td>生成单文件面板预览版</td>
+<td><code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>gen-standalone.ps1</code></td>
+<td>生成 mod-editor 独立版</td>
+<td><code>[工具链]</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="h-遗留物-建议归档到-_archive_20261129">遗留物（建议归档到 <code>_archive_20261129/</code>）</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>dashboard-preview.html（362 KB）
+tier-panel.html / tier-panel-shot.png
+config.json.bak
+Document.zip
+firewall-backup-20261126-233041.wfw
+_hosts_backup_20261125_211126.txt
+.dsh_shot1.png
+新建文件夹 / stress-tmp（空目录）
+</code></pre>
+<hr>
+<h2 id="h-二-agent-大脑">二、agent/：大脑</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+<th>行数/大小</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>agent.ps1</code></td>
+<td><strong>主循环</strong>：请求、工具分发、上下文裁剪、累计用量、收尾检查</td>
+<td>5143 行 / 311 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>tools.ps1</code></td>
+<td><strong>66 个工具实现</strong>，文件操作被限制在 <code>$AiRoot</code> 沙箱内</td>
+<td>3289 行 / 209 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>tools-schema.json</code></td>
+<td>给模型看的工具定义（67 个）</td>
+<td>51 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>prompt.md</code></td>
+<td>系统提示词（常驻，约 120 行）</td>
+<td>8.4 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>project.md</code></td>
+<td>项目相关提示词（按需加载）</td>
+<td>6.2 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>flows.json</code></td>
+<td>14 条流程模板（match / tools / cheatsheet / forbid / example）</td>
+<td>34 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>flows.ps1</code></td>
+<td>流程模板的加载与匹配</td>
+<td>8.9 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>memory.ps1</code></td>
+<td>经验记忆 + 两级检索（<code>Get-KeyTerms</code> / <code>Get-SummaryScore</code>…）</td>
+<td>19 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>mods.ps1</code></td>
+<td>Mod 加载器（<code>Get-Mods</code> / <code>Apply-ModConfig</code>…）</td>
+<td>6 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>webtools.ps1</code></td>
+<td><code>web_search</code> / <code>web_fetch</code> 实现（纯 .NET）</td>
+<td>26 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>nettools.ps1</code></td>
+<td>抓包 / 代理 / 发包 / 端口（11 个网络工具）</td>
+<td>51 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>git.ps1</code></td>
+<td>Git 工具（只做安全动作）</td>
+<td>12 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>autopilot.ps1</code></td>
+<td>自主模式（干 10/30/60/120 分钟）</td>
+<td>18 KB <code>[工具链]</code></td>
+</tr>
+<tr>
+<td><code>editor.ps1</code></td>
+<td>模型专属文件查看/编辑/运行器</td>
+<td>32 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>dashboard.html</code></td>
+<td>面板前端（单文件，5 套主题）</td>
+<td>440 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>工具手册.md</code></td>
+<td>67 个工具的详细用法（879 行）</td>
+<td>32 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>shell手册.md</code></td>
+<td>cmd / PowerShell 速查（745 行）</td>
+<td>25 KB <code>[核心]</code></td>
+</tr>
+<tr>
+<td><code>错误处理.md</code></td>
+<td>错误分类与处置手册</td>
+<td>7.6 KB <code>[核心]</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="h-运行时文件-不进-git">运行时文件（不进 git）</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>state.json          当前状态（原子写）
+state.hb.json       心跳（单独文件，避免抢写）
+session.jsonl       会话消息（带 summary）
+queue.json          队列
+history.jsonl       历史任务（200 条）
+usage.json          累计 token 与花费
+stream.jsonl        流式输出片段
+autopilot.json      自主模式状态
+panel.pid           面板 PID
+logs/run_*.txt      任务日志（200 份）
+</code></pre>
+<hr>
+<h2 id="h-三-skills-29-个技能">三、skills/：29 个技能</h2>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>skills/
+├── skill.json              索引（name / title / desc / triggers / params / example）
+├── find_duplicates.ps1     找重复（按哈希）
+├── count_ext.ps1           按扩展名统计
+├── sum_field.ps1           字段求和
+├── find_large.ps1          找大文件
+├── batch_rename.ps1        批量改名（-Apply 才改）
+├── text_stats.ps1          文本统计
+├── compare_files.ps1       比较两文件
+├── search_text.ps1         搜关键词
+├── replace_text.ps1        批量替换（-Apply 才改）
+├── tree.ps1                目录树
+├── merge_files.ps1         合并文件
+├── dedupe_lines.ps1        重复行去重
+├── clean_empty_dirs.ps1    清空目录（-Apply 才删）
+├── log_errors.ps1          日志提错误
+├── archive_by_date.ps1     按日期归档（-Apply 才移）
+├── archive_by_type.ps1     按类型归类（-Apply 才移）
+├── unzip_all.ps1           批量解压
+├── zip_dir.ps1             压缩成 zip
+├── csv_stats.ps1           表格统计
+├── csv_query.ps1           查某人某项
+├── csv_to_jsonl.ps1        CSV → jsonl
+├── jsonl_to_csv.ps1        jsonl → CSV
+├── xlsx_to_csv.ps1         Excel → CSV（不用装 Excel）
+├── json_query.ps1          查 JSON 字段
+├── web_fetch_text.ps1      抓网页正文
+├── http_probe.ps1          发 HTTP 请求
+├── port_check.ps1          测端口
+├── dns_lookup.ps1          查 DNS
+├── health_check.ps1        本机安全体检（23 KB，最复杂的一个）
+└── 本机体检.md              技能说明文档
+</code></pre>
+<hr>
+<h2 id="h-四-scripts-运维与调度">四、scripts/：运维与调度</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>watchdog.ps1</code></td>
+<td>面板挂了拉起来；每 60 秒跑一次调度 tick</td>
+</tr>
+<tr>
+<td><code>scheduler.ps1</code></td>
+<td>读 jobs.json 判断触发（daily / every / health）</td>
+</tr>
+<tr>
+<td><code>nafx-memory.ps1</code></td>
+<td>按可用内存自动降 context（实测反推常量）</td>
+</tr>
+<tr>
+<td><code>nafx-warmup.ps1</code></td>
+<td>重放 <code>last-request.json</code> 预热</td>
+</tr>
+<tr>
+<td><code>net-proxy.ps1</code> / <code>net-proxy-lib.ps1</code></td>
+<td>本机 HTTP 调试代理</td>
+</tr>
+<tr>
+<td><code>gateway.ps1</code> + <code>gateway.js</code></td>
+<td>反向代理（默认不启动，JS 主实现 38 KB）</td>
+</tr>
+<tr>
+<td><code>gateway-console.html</code></td>
+<td>网关控制台</td>
+</tr>
+<tr>
+<td><code>tools-smoke.ps1</code></td>
+<td><strong>冒烟回归：49 用例 / 3.2 秒</strong></td>
+</tr>
+<tr>
+<td><code>stress-test.ps1</code></td>
+<td>压力测试</td>
+</tr>
+<tr>
+<td><code>build-installer.ps1</code></td>
+<td>打安装包</td>
+</tr>
+<tr>
+<td><code>一键配置服务器.ps1</code></td>
+<td>服务器初始化</td>
+</tr>
+<tr>
+<td><code>installer/</code></td>
+<td>安装包资源</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-五-mod-插件">五、mod/：插件</h2>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>mod/
+├── README.md                 插件系统说明
+├── coder-mode.mod.json       程序员模式（默认停用）
+└── brief-mode.mod.json       极简模式（默认停用）
+</code></pre>
+<p>配套编辑器：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>mod-editor.html                网页版编辑器
+mod-editor-standalone.html     独立版（双击可用）
+mod-editor-server.py           8070 服务（Python，主）
+mod-editor.ps1                 8070 服务（PowerShell，备用）
+run-mod-editor.bat / stop-mod-editor.bat
+</code></pre>
+<hr>
+<h2 id="h-六-docs-文档">六、docs/：文档</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>交接报告.md</code></td>
+<td>给维护者的踩坑记录（14 KB，<strong>必读</strong>）</td>
+</tr>
+<tr>
+<td><code>Nafx全面调查_20261129.md</code></td>
+<td>只读代码走查 + 实测，10 个问题 F1–F10</td>
+</tr>
+<tr>
+<td><code>能力分层与自愈_20261125.md</code></td>
+<td>三档能力、三层自愈、场景包、调度器设计</td>
+</tr>
+<tr>
+<td><code>上下文两级检索与提速_20261123.md</code></td>
+<td>两级检索、裁历史、预热、实测数据</td>
+</tr>
+<tr>
+<td><code>优化说明_20261119.md</code></td>
+<td>逐轮改动与实测数据（41 KB）</td>
+</tr>
+<tr>
+<td><code>双远端推送教程.md</code></td>
+<td>Gitee + GitHub 双远端推送步骤</td>
+</tr>
+<tr>
+<td><code>推送交接包.md</code></td>
+<td>推送交接说明</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-七-其他目录">七、其他目录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>内容</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>llama/</code></td>
+<td>llama.cpp CPU 运行时（52 个文件）</td>
+<td><code>llama-server.exe</code> 在这</td>
+</tr>
+<tr>
+<td><code>llama-gpu/</code></td>
+<td>GPU 运行时</td>
+<td><strong>不随仓库分发</strong>，自己放 CUDA 版</td>
+</tr>
+<tr>
+<td><code>models/</code></td>
+<td>模型 <code>.gguf</code></td>
+<td>7.98 GB 里有 6 个未使用模型，可清</td>
+</tr>
+<tr>
+<td><code>train/</code></td>
+<td>自动训练器（362 文件）：<code>train.ps1</code>、<code>bank.json</code>（51–96 题）、<code>out/</code></td>
+<td>刷分用</td>
+</tr>
+<tr>
+<td><code>workspace/</code></td>
+<td>模型默认工作目录（83.7 MB）</td>
+<td>任务产物在这</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>运行日志（35 MB）</td>
+<td>见 10 文档日志表</td>
+</tr>
+<tr>
+<td><code>outputs/</code></td>
+<td>测试输出（22.8 MB，9 个 <code>_smoke_*</code>）</td>
+<td>可清</td>
+</tr>
+<tr>
+<td><code>_build/</code></td>
+<td>安装包构建中间产物（93.9 MB）</td>
+<td>可清</td>
+</tr>
+<tr>
+<td><code>dist/</code></td>
+<td><code>Nafx-Setup.exe</code>（27.4 MB）</td>
+<td>已 gitignore</td>
+</tr>
+<tr>
+<td><code>_archive_20261127/</code></td>
+<td>134 个旧文件（9.6 MB）</td>
+<td>含带 key 的备份，<strong>要移出</strong></td>
+</tr>
+<tr>
+<td><code>images/</code></td>
+<td>文档配图（面板各主题截图）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Document/</code></td>
+<td>提示词与文档快照</td>
+<td>对外交付/对照</td>
+</tr>
+<tr>
+<td><code>cache/</code></td>
+<td><code>slots/warmup.bin</code>（504 MB）</td>
+<td>删了只是首个任务慢</td>
+</tr>
+<tr>
+<td><code>stress-tmp/</code></td>
+<td>空目录</td>
+<td>可删</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-八-按-我想改-x-找文件">八、按&quot;我想改 X&quot;找文件</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>想改什么</th>
+<th>改哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型参数 / 端口 / 上下文</td>
+<td><code>config.json</code></td>
+</tr>
+<tr>
+<td>系统提示词 / 行为规则</td>
+<td><code>agent/prompt.md</code></td>
+</tr>
+<tr>
+<td>工具的行为</td>
+<td><code>agent/tools.ps1</code></td>
+</tr>
+<tr>
+<td>工具的说明书（模型看的）</td>
+<td><code>agent/tools-schema.json</code></td>
+</tr>
+<tr>
+<td>任务分类 / 走哪条流程</td>
+<td><code>agent/flows.json</code></td>
+</tr>
+<tr>
+<td>某个技能的算法</td>
+<td><code>skills/&lt;name&gt;.ps1</code></td>
+</tr>
+<tr>
+<td>面板界面</td>
+<td><code>agent/dashboard.html</code></td>
+</tr>
+<tr>
+<td>面板 API</td>
+<td><code>monitor.ps1</code></td>
+</tr>
+<tr>
+<td>启动流程</td>
+<td><code>Nafx.bat</code> + <code>launcher.ps1</code></td>
+</tr>
+<tr>
+<td>自动调参公式</td>
+<td><code>scripts/nafx-memory.ps1</code></td>
+</tr>
+<tr>
+<td>定时任务</td>
+<td><code>jobs.json</code> + <code>scripts/scheduler.ps1</code></td>
+</tr>
+<tr>
+<td>人设/配置注入</td>
+<td><code>mod/*.mod.json</code></td>
+</tr>
+<tr>
+<td>训练题库</td>
+<td><code>train/bank.json</code></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-九-读代码的建议顺序">九、读代码的建议顺序</h2>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① README.md            先建立整体印象
+② 工具与能力边界.md      知道能干什么、不能干什么
+③ agent/prompt.md       看模型被要求怎么想
+④ agent/flows.json      看任务怎么被分类
+⑤ agent/工具手册.md      看工具怎么用
+⑥ agent/agent.ps1       看主循环（跳到 3214 行附近）
+⑦ agent/tools.ps1       看具体实现（挑几个工具看）
+⑧ monitor.ps1           看面板与队列
+⑨ docs/交接报告.md       看踩过的坑
+⑩ docs/Nafx全面调查       看已知问题
+</code></pre>
+<hr>
+<h2 id="h-十-一句话总结">十、一句话总结</h2>
+<blockquote>
+<p><strong>根目录是&quot;入口&quot;，<code>agent/</code> 是&quot;大脑&quot;，<code>skills/</code> 是&quot;手艺&quot;，<code>scripts/</code> 是&quot;后勤&quot;，<code>docs/</code> 是&quot;病历&quot;。</strong>
+排障先看 <code>docs/</code>，改行为先看 <code>agent/</code>，加能力先看 <code>skills/</code>。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="07.html"><span>← 上一篇</span><strong>PowerShell 在 Nafx 中的作用</strong></a>
+        <a class="pager-link pager-link--next" href="03.html"><span>下一篇 →</span><strong>工具系统总览</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-根目录-启动与配置" class="lv2">一、根目录：启动与配置</a>
+          <a href="#h-开发-探针类-可以归档" class="lv3">开发/探针类（可以归档）</a>
+          <a href="#h-遗留物-建议归档到-_archive_20261129" class="lv3">遗留物（建议归档到 _archive_20261129/）</a>
+          <a href="#h-二-agent-大脑" class="lv2">二、agent/：大脑</a>
+          <a href="#h-运行时文件-不进-git" class="lv3">运行时文件（不进 git）</a>
+          <a href="#h-三-skills-29-个技能" class="lv2">三、skills/：29 个技能</a>
+          <a href="#h-四-scripts-运维与调度" class="lv2">四、scripts/：运维与调度</a>
+          <a href="#h-五-mod-插件" class="lv2">五、mod/：插件</a>
+          <a href="#h-六-docs-文档" class="lv2">六、docs/：文档</a>
+          <a href="#h-七-其他目录" class="lv2">七、其他目录</a>
+          <a href="#h-八-按-我想改-x-找文件" class="lv2">八、按&quot;我想改 X&quot;找文件</a>
+          <a href="#h-九-读代码的建议顺序" class="lv2">九、读代码的建议顺序</a>
+          <a href="#h-十-一句话总结" class="lv2">十、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

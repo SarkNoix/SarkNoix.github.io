@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>知识库导读 · Nafx 知识库</title>
+  <meta name="description" content="这份资料是什么、适合谁读 — Nafx 知识库 · 入门" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link is-active" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>入门</span><span class="sep">/</span><span class="cur">知识库导读</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="README.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/README.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：入门</span>
+          <span>约 1,355 字</span>
+          <span>预计阅读 3 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-nafx-知识库">Nafx 知识库</h1>
+<blockquote>
+<p>一套把 <code>E:\Nafx</code> 工程讲透的 Markdown 资料，14 份文档。
+整理时间：2026-11-30 ｜ 只做知识梳理，未改动任何业务代码。</p>
+</blockquote>
+<hr>
+<h2 id="h-这份资料是什么">这份资料是什么</h2>
+<p>Nafx 是一个跑在普通 Windows 电脑上的本地 AI Agent：纯 PowerShell、4B 小模型、8 GB 内存能跑。
+这份知识库把它的<strong>架构、工具、技能、流程、安全、运维、踩坑</strong>全部拆开讲清楚。</p>
+<p>适合三种人：</p>
+<ul>
+<li><strong>想搞懂 Nafx 怎么跑起来的</strong>（自己维护 / 改进）</li>
+<li><strong>想学 Agent 框架怎么设计的</strong>（拿它当案例）</li>
+<li><strong>想照着搭一个类似的</strong>（低成本、无依赖）</li>
+</ul>
+<hr>
+<h2 id="h-14-份文档">14 份文档</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>文件</th>
+<th>一句话</th>
+<th>篇幅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00</td>
+<td><code>00_索引与全景.md</code></td>
+<td>定位、关键数字、三档能力、阅读路线</td>
+<td>全局</td>
+</tr>
+<tr>
+<td>01</td>
+<td><code>01_架构与启动链.md</code></td>
+<td>进程怎么起来、双进程为什么、主循环 12 步</td>
+<td>骨架</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>02_运行时机制_上下文与记忆.md</code></td>
+<td>上下文预算、两级检索、裁历史、预热、token 账单</td>
+<td>机制</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>03_工具系统总览.md</code></td>
+<td>67 个工具分类、四道关卡、统一参数约定</td>
+<td>地图</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>04_工具调用详解_文件与执行.md</code></td>
+<td>20 个文件工具 + 7 个执行工具的用法与 JSON 示例</td>
+<td>手册</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>05_工具调用详解_系统网络数据流程.md</code></td>
+<td>系统/网络/数据/文档/流程/技能/Git 工具详解</td>
+<td>手册</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>06_工具调用实战剧本.md</code></td>
+<td>14 个典型任务的完整调用序列 + 反模式对照</td>
+<td>实战</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>07_PowerShell在Nafx中的作用.md</code></td>
+<td>PowerShell 的六个角色、关键实现、5.1 兼容坑</td>
+<td>重点</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>08_技能库与流程模板.md</code></td>
+<td>29 个技能全表、14 条流程、场景包、Mod 系统</td>
+<td>能力</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>09_安全边界与风险清单.md</code></td>
+<td>三层防线、10 个已知问题、修复优先级</td>
+<td>安全</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>10_配置参数与运维手册.md</code></td>
+<td>全字段配置、调参公式、自动化、日志、排障</td>
+<td>运维</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>11_踩坑与经验教训.md</code></td>
+<td>真实事故复盘、12 条可迁移原则</td>
+<td>复盘</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>12_速查卡.md</code></td>
+<td>一页纸命令表、工具速查、错误对照</td>
+<td>速查</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>13_源码文件地图.md</code></td>
+<td>按目录逐文件说明，按&quot;想改 X&quot;反查</td>
+<td>索引</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-三条阅读路线">三条阅读路线</h2>
+<h3 id="h-路线-a-我要维护它-3-小时">路线 A：我要维护它（3 小时）</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>00 → 01 → 02 → 09 → 10 → 11 → 13
+（先懂骨架和安全，再看怎么运维，最后看病历和文件地图）
+</code></pre>
+<h3 id="h-路线-b-我要学-agent-设计-2-小时">路线 B：我要学 Agent 设计（2 小时）</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>00 → 03 → 04 → 05 → 06 → 08 → 02
+（先看工具怎么设计，再看怎么用，最后看上下文工程）
+</code></pre>
+<h3 id="h-路线-c-我现在就要用-20-分钟">路线 C：我现在就要用（20 分钟）</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>12（速查卡）→ 06（实战剧本）→ 10 的一、七节（启动 + 排障）
+</code></pre>
+<h3 id="h-路线-d-我就想搞懂-powershell-那部分-40-分钟">路线 D：我就想搞懂 PowerShell 那部分（40 分钟）</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>07 → 11 的第二、三节 → 10 的第九节
+</code></pre>
+<hr>
+<h2 id="h-先记住这-10-个数字">先记住这 10 个数字</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工具</td>
+<td>67 schema / 66 分发</td>
+</tr>
+<tr>
+<td>技能</td>
+<td>29</td>
+</tr>
+<tr>
+<td>流程模板</td>
+<td>14（含 3 个场景包）</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>6144（8 GB 机器压到 5120）</td>
+</tr>
+<tr>
+<td>单步生成</td>
+<td>1200 tok</td>
+</tr>
+<tr>
+<td>任务步数</td>
+<td>25</td>
+</tr>
+<tr>
+<td>生成速度</td>
+<td>0.8–3.7 tok/s</td>
+</tr>
+<tr>
+<td>首 token</td>
+<td>70–190 秒</td>
+</tr>
+<tr>
+<td>简单任务</td>
+<td>24–93 秒</td>
+</tr>
+<tr>
+<td>冒烟回归</td>
+<td>49 用例 / 3.2 秒</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-先记住这-6-个结论">先记住这 6 个结论</h2>
+<ol>
+<li><strong>Nafx 是&quot;技能的调度器&quot;，不是&quot;会写代码的大脑&quot;</strong>——模型只负责挑工具。</li>
+<li><strong>所有能省的地方都省了</strong>——工具按意图裁剪、system 精简、历史两级检索、启动预热。</li>
+<li><strong>它在极限上跑，所以处处有兜底</strong>——原子写、L1 自愈、连续空转收尾、删除确认。</li>
+<li><strong>PowerShell 不是脚本，是最小 runtime</strong>——六个角色：运行时、工具、技能、编排、Web 后端、安全防线。</li>
+<li><strong>安全边界要写在代码里，不是提示词里</strong>——这是 F1 漏洞的全部教训。</li>
+<li><strong>先看数据，再改代码</strong>——&quot;看着没问题&quot;是这个项目里最贵的五个字。</li>
+</ol>
+<hr>
+<h2 id="h-一个提醒">一个提醒</h2>
+<p>这套资料里的性能数字全部来自开发机：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>i3-10105F / 7.85 GB / GT 730（无 CUDA）/ Windows 10.0.19044 / PowerShell 5.1
+</code></pre>
+<p>换机器要重新测。<code>自动调参.bat</code> 会按本机硬件重算参数。</p>
+<hr>
+<h2 id="h-原项目">原项目</h2>
+<ul>
+<li>仓库：<a href="https://gitee.com/nutty-delights/nafx-agent" target="_blank" rel="noopener">https://gitee.com/nutty-delights/nafx-agent</a></li>
+<li>许可：MIT</li>
+</ul>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <span></span>
+        <a class="pager-link pager-link--next" href="00.html"><span>下一篇 →</span><strong>索引与全景</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-这份资料是什么" class="lv2">这份资料是什么</a>
+          <a href="#h-14-份文档" class="lv2">14 份文档</a>
+          <a href="#h-三条阅读路线" class="lv2">三条阅读路线</a>
+          <a href="#h-路线-a-我要维护它-3-小时" class="lv3">路线 A：我要维护它（3 小时）</a>
+          <a href="#h-路线-b-我要学-agent-设计-2-小时" class="lv3">路线 B：我要学 Agent 设计（2 小时）</a>
+          <a href="#h-路线-c-我现在就要用-20-分钟" class="lv3">路线 C：我现在就要用（20 分钟）</a>
+          <a href="#h-路线-d-我就想搞懂-powershell-那部分-40-分钟" class="lv3">路线 D：我就想搞懂 PowerShell 那部分（40 分钟）</a>
+          <a href="#h-先记住这-10-个数字" class="lv2">先记住这 10 个数字</a>
+          <a href="#h-先记住这-6-个结论" class="lv2">先记住这 6 个结论</a>
+          <a href="#h-一个提醒" class="lv2">一个提醒</a>
+          <a href="#h-原项目" class="lv2">原项目</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

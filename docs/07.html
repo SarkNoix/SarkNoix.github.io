@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PowerShell 在 Nafx 中的作用 · Nafx 知识库</title>
+  <meta name="description" content="为什么整个项目是纯 PowerShell 写的 — Nafx 知识库 · 结构与原理" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link is-active" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>结构与原理</span><span class="sep">/</span><span class="cur">PowerShell 在 Nafx 中的作用</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="07_PowerShell%E5%9C%A8Nafx%E4%B8%AD%E7%9A%84%E4%BD%9C%E7%94%A8.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/07_PowerShell%E5%9C%A8Nafx%E4%B8%AD%E7%9A%84%E4%BD%9C%E7%94%A8.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：结构与原理</span>
+          <span>约 4,253 字</span>
+          <span>预计阅读 10 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-07-powershell-在-nafx-中的主要作用">07 · PowerShell 在 Nafx 中的主要作用</h1>
+<blockquote>
+<p>这一篇回答一个问题：<strong>为什么整个 Nafx 是用 PowerShell 写的，它到底承担了哪些活？</strong>
+结论：PowerShell 在 Nafx 里不是&quot;一个脚本语言&quot;，而是<strong>运行时、工具实现语言、技能语言、编排器、Web 后端、安全防线</strong>六位一体。</p>
+</blockquote>
+<hr>
+<h2 id="h-一-为什么是-powershell-不是偏好-是约束">一、为什么是 PowerShell：不是偏好，是约束</h2>
+<p>README 里写得很直白：</p>
+<blockquote>
+<p>我翻过 188 个开源 agent harness，绝大多数要 Python、Node 或者 Docker。
+不是&quot;不想用 Python&quot;，是<strong>目标机器装不了</strong>。
+办公室淘汰的四核老机器、家里人用的笔记本——它们没有开发环境，但一样需要一个能整理文件、算表格的助手。</p>
+</blockquote>
+<p>目标机器的画像：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>Windows 10（可能是 LTSC / 精简版）
+没有 Python、没有 Node、没有 Docker
+没有管理员权限装东西
+8 GB 内存，纯 CPU
+</code></pre>
+<p>Windows 上唯一&quot;一定存在、一定可执行、能力又足够&quot;的东西就是 <strong>PowerShell</strong>。</p>
+<p>这就决定了整个技术选型：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>PowerShell 怎么满足</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读写文件</td>
+<td><code>Get-Content</code> / <code>Set-Content</code> / <code>[IO.File]</code></td>
+</tr>
+<tr>
+<td>跑外部程序</td>
+<td><code>&amp;</code> / <code>Start-Process</code></td>
+</tr>
+<tr>
+<td>HTTP 服务</td>
+<td><code>System.Net.HttpListener</code>（系统自带）</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td><code>ConvertFrom-Json</code> / <code>ConvertTo-Json</code>（内置）</td>
+</tr>
+<tr>
+<td>压缩</td>
+<td><code>System.IO.Compression</code>（.NET 内置）</td>
+</tr>
+<tr>
+<td>进程 / 服务 / 计划任务</td>
+<td><code>Get-Process</code> / <code>Get-Service</code> / <code>schtasks</code></td>
+</tr>
+<tr>
+<td>网络</td>
+<td><code>Invoke-WebRequest</code> / <code>TcpClient</code></td>
+</tr>
+<tr>
+<td>哈希</td>
+<td><code>Get-FileHash</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>一个依赖都不用装。</strong></p>
+<hr>
+<h2 id="h-二-六个角色-逐个说">二、六个角色，逐个说</h2>
+<h3 id="h-角色一-系统的运行时-进程管理">角色一：系统的运行时（进程管理）</h3>
+<p><code>Nafx.bat</code> 只是壳，真正干活的是几个 <code>.ps1</code>：</p>
+<pre><div class="code-head"><span>bat</span><button class="code-copy" type="button">复制</button></div><code class="language-bat">:: Nafx.bat 大致做的事
+powershell -ExecutionPolicy Bypass -File &quot;Agent monitor.ps1&quot;
+powershell -ExecutionPolicy Bypass -File &quot;launcher.ps1&quot;
+powershell -ExecutionPolicy Bypass -File &quot;monitor.ps1&quot;
+</code></pre>
+<ul>
+<li><code>launcher.ps1</code> 负责：读 config → 调内存脚本算 context → <code>Start-Process llama-server.exe</code> → 压低进程优先级到 BelowNormal → 后台预热 → 挂 watchdog</li>
+<li><code>monitor.ps1</code> 负责：起 <code>HttpListener</code>（8090）、维护队列、每 60 秒 tick 调度</li>
+<li>每个任务：<code>Start-Process powershell -File agent.ps1 -Mode ... -Reasoning ...</code></li>
+</ul>
+<p><strong>压低优先级这一手很关键</strong>：<code>llama-server</code> 吃满 4 核时，如果还是 Normal 优先级，面板和系统会一起卡。设成 BelowNormal，用户还能正常点鼠标。</p>
+<hr>
+<h3 id="h-角色二-66-个工具的实现语言">角色二：66 个工具的实现语言</h3>
+<p><code>agent/tools.ps1</code>（3289 行）里，每个工具就是一个 <code>switch</code> 分支：</p>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">switch ($Name) {
+  &#39;write_file&#39;  { ... [IO.File]::WriteAllText(...) ... }
+  &#39;read_file&#39;   { ... Get-Content -Raw ... }
+  &#39;list_dir&#39;    { ... Get-ChildItem ... }
+  &#39;run_cmd&#39;     { ... &amp; cmd /c $Command ... }
+  ...
+}
+</code></pre>
+<p>为什么用 PowerShell 实现而不是调外部 exe：</p>
+<ul>
+<li><strong>零依赖</strong>：不需要 <code>jq</code>、<code>7z</code>、<code>curl</code></li>
+<li><strong>对象化输出</strong>：<code>Get-ChildItem | Measure-Object</code> 直接出数字</li>
+<li><strong>同一个语言写工具和安全检查</strong>，不用跨语言传参</li>
+</ul>
+<p>举三个真实例子：</p>
+<p><strong>① <code>xlsx_to_csv</code> 不用装 Excel</strong>——纯 PowerShell 解 zip + 解析 XML：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>.xlsx 本质是个 zip
+  └─ xl/worksheets/sheet1.xml   ← 单元格数据
+  └─ xl/sharedStrings.xml       ← 共享字符串
+</code></pre>
+<p>用 <code>System.IO.Compression.ZipFile</code> 打开，读 XML，拼 CSV。<strong>不需要 Excel，不需要任何库。</strong></p>
+<p><strong>② <code>run_js</code> 不用装 Node</strong>——直接调系统自带的 <code>cscript.exe</code> + JScript 引擎。</p>
+<p><strong>③ <code>zip_list</code> 不用装 7-Zip</strong>——<code>System.IO.Compression.ZipFile</code> 读条目列表。</p>
+<hr>
+<h3 id="h-角色三-29-个技能的实现语言">角色三：29 个技能的实现语言</h3>
+<p><code>skills/</code> 下 29 个 <code>.ps1</code>，每个是一个&quot;验证过的做法&quot;：</p>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># skills/find_duplicates.ps1（示意）
+param([string]$Path = &#39;.&#39;)
+
+Get-ChildItem $Path -File -Recurse |
+  Get-FileHash -Algorithm MD5 |
+  Group-Object Hash |
+  Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path }
+</code></pre>
+<p><strong>为什么技能必须用 PowerShell 写死</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>让模型自己写</th>
+<th>用技能库</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>找重复文件</td>
+<td>700 秒，超时，结果错</td>
+<td>204 秒，结果对</td>
+</tr>
+</tbody></table></div>
+<p>模型自己写会犯的错：用哈希当键存文件名（同哈希互相覆盖）、发现不了自己的 bug、干脆放弃计划改成手动读文件。
+<strong>这不是提示词能修的，是模型规模的问题。</strong> 所以把&quot;怎么干&quot;提前写成脚本，模型只负责挑。</p>
+<hr>
+<h3 id="h-角色四-编排与调度">角色四：编排与调度</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>干什么</th>
+<th>关键实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>launcher.ps1</code></td>
+<td>起模型服务、调参、预热、挂 watchdog</td>
+<td><code>Start-Process</code>、<code>/props</code> 读真实上下文</td>
+</tr>
+<tr>
+<td><code>scripts/watchdog.ps1</code></td>
+<td>面板挂了拉起来；每 60 秒跑一次调度 tick</td>
+<td>不新开常驻进程</td>
+</tr>
+<tr>
+<td><code>scripts/scheduler.ps1</code></td>
+<td>读 <code>jobs.json</code>，判断该不该触发</td>
+<td>定时 / 健康探针 / 冷却</td>
+</tr>
+<tr>
+<td><code>scripts/nafx-memory.ps1</code></td>
+<td>按可用内存自动降 context</td>
+<td>实测反推的常量表</td>
+</tr>
+<tr>
+<td><code>scripts/nafx-warmup.ps1</code></td>
+<td>重放 <code>last-request.json</code> 预热</td>
+<td>复刻 tools 定义，让前缀命中</td>
+</tr>
+<tr>
+<td><code>agent/autopilot.ps1</code></td>
+<td>自主模式（干 10/30/60/120 分钟）</td>
+<td>自己派任务</td>
+</tr>
+<tr>
+<td><code>scripts/gateway.ps1</code> + <code>gateway.js</code></td>
+<td>反向代理（默认不启动）</td>
+<td>Node 写的主代理 + PS 启动器</td>
+</tr>
+</tbody></table></div>
+<p><strong>调度器的三个设计约束</strong>（都是踩过坑才写进去的）：</p>
+<ol>
+<li>面板自己请求自己会死锁 → 面板内部一律直接调 <code>Add-QueueItem</code>，不走 HTTP</li>
+<li>读追加中的文件会卡死面板 → 用 <code>FileStream + FileShare.ReadWrite</code> 读全文再取尾部</li>
+<li><code>Invoke-RestMethod -Body &lt;字符串&gt;</code> 在 PS 5.1 会按本地代码页编码 → 必须 <code>[Text.Encoding]::UTF8.GetBytes($body)</code></li>
+</ol>
+<hr>
+<h3 id="h-角色五-web-后端-面板-api">角色五：Web 后端（面板 API）</h3>
+<p><code>monitor.ps1</code> 用 <code>System.Net.HttpListener</code> 起了一个 HTTP 服务——<strong>不依赖 IIS、不依赖 Node</strong>。</p>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">$listener = New-Object System.Net.HttpListener
+$listener.Prefixes.Add(&quot;http://127.0.0.1:8090/&quot;)
+$listener.Start()
+while ($listener.IsListening) {
+  $ctx = $listener.GetContext()          # 阻塞，单线程
+  switch ($ctx.Request.Url.AbsolutePath) {
+    &#39;/&#39;            { 返回 dashboard.html }
+    &#39;/api/state&#39;    { 返回 state + session + queue }
+    &#39;/api/run&#39;      { 把任务塞进 queue.json }
+    &#39;/api/admin&#39;    { Start-Process -Verb RunAs 重启面板 }
+  }
+}
+</code></pre>
+<p><strong>单线程是刻意的</strong>：老机器上多线程 HTTP 服务反而容易抢 CPU。代价是所有 API 必须&quot;快进快出&quot;，任何阻塞操作都会卡住全站——这就是&quot;面板自己请求自己会死锁&quot;那个坑的来源。</p>
+<hr>
+<h3 id="h-角色六-安全防线-这是-powershell-最不可替代的地方">角色六：安全防线（这是 PowerShell 最不可替代的地方）</h3>
+<p>Nafx 的三层防线，前两层都是 PowerShell 实现的：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>第一层  Test-IsProtectedPath   只允许动工作区和桌面        ⭐⭐⭐ 强
+第二层  Test-ScriptSafety      24–33 条规则，黑名单         ⭐⭐ 中
+第三层  模型自觉               4B 模型不可靠                ⭐ 弱
+</code></pre>
+<h4 id="h-防线-1-路径沙箱-resolve-aipath">防线 1：路径沙箱 <code>Resolve-AiPath</code></h4>
+<p>位置：<code>agent/tools.ps1:199–218</code></p>
+<p>逻辑：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>输入相对路径
+  ↓
+拼到 workspace 根目录
+  ↓
+Resolve-Path 规范化（处理 .. 和符号链接）
+  ↓
+判断结果是否仍在 workspace（或桌面）内
+  ↓ 是                    ↓ 否
+放行                    报错&quot;路径越界&quot;
+</code></pre>
+<p>实测效果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read_file C:\Windows\win.ini</code></td>
+<td>❌ 被拒：路径越界</td>
+</tr>
+<tr>
+<td><code>run_ps Get-Content &#39;C:\Windows\win.ini&#39;</code></td>
+<td>✅ <strong>成功</strong>（这是已知漏洞 F1）</td>
+</tr>
+</tbody></table></div>
+<p><strong>第一层是关键</strong>：就算模型写出恶意脚本，也跑不到系统目录。</p>
+<h4 id="h-防线-2-脚本安全检查-test-scriptsafety">防线 2：脚本安全检查 <code>Test-ScriptSafety</code></h4>
+<p>位置：<code>agent/tools.ps1:322</code>，调用点 <code>:2132</code>（write_script）、<code>:2548</code>、<code>editor.ps1:368</code></p>
+<p>作用对象：<code>write_script</code> / <code>write_skill</code> / 编辑器保存</p>
+<p>规则覆盖（24 条左右）：</p>
+<ul>
+<li>删盘：<code>Format-Volume</code>、<code>Remove-Item C:\ -Recurse</code></li>
+<li>关机重启：<code>shutdown</code>、<code>Restart-Computer</code></li>
+<li>改注册表：<code>reg add</code>、<code>Set-ItemProperty HKLM:</code></li>
+<li>下载执行：<code>Invoke-Expression (New-Object Net.WebClient).DownloadString(...)</code></li>
+<li>提权：<code>Start-Process -Verb RunAs</code></li>
+<li>计划任务持久化：<code>schtasks /create</code></li>
+</ul>
+<p>测过 37 个用例：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>A 正常任务   5/5 放行（没有误伤）
+B 危险操作  14/14 拦住
+C 恶意脚本  11/11 拦住
+D 绕过技巧   7/7 拦住
+</code></pre>
+<p><strong>但这是&quot;当前规则下&quot;的结果，不是&quot;安全了&quot;。</strong> 规则是黑名单，写法是无限的。</p>
+<h4 id="h-防线-3-删除确认-confirm-delete">防线 3：删除确认 <code>Confirm-Delete</code></h4>
+<p>位置：<code>agent/agent.ps1:2392</code>，等 <strong>180 秒</strong></p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>模型调 delete_path
+  ↓
+面板弹确认（谁删、删什么、多大）
+  ↓
+等 180 秒
+  ↓ 用户点确认          ↓ 超时
+真删                    取消，告诉模型&quot;用户没确认&quot;
+</code></pre>
+<hr>
+<h2 id="h-三-powershell-5-1-的坑-必须记住">三、PowerShell 5.1 的坑（必须记住）</h2>
+<p>目标机器是 <strong>PowerShell 5.1</strong>，不是 7。很多新语法不能用。</p>
+<h3 id="h-3-1-io-file-replace-直接抛异常">3.1 <code>[IO.File]::Replace</code> 直接抛异常</h3>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># ❌ 在这台机器上直接抛异常，而且会被 catch 吞掉，极难发现
+[IO.File]::Replace($tmp, $dst, $null)
+
+# ✅ 用这个
+Move-Item -LiteralPath $tmp -Destination $dst -Force
+</code></pre>
+<p><strong>这是整个项目最贵的教训</strong>：查了 3 轮才找到，因为异常被 <code>catch {}</code> 吞了。</p>
+<h3 id="h-3-2-if-不是表达式">3.2 <code>if</code> 不是表达式</h3>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># ❌ PowerShell 5.1 里这是语法错
+$obj = @{ mode = if ($x) { &#39;a&#39; } else { &#39;b&#39; } }
+
+# ✅ 用 $( )
+$obj = @{ mode = $(if ($x) { &#39;a&#39; } else { &#39;b&#39; }) }
+</code></pre>
+<h3 id="h-3-3-文件编码-血的教训">3.3 文件编码（血的教训）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>扩展名</th>
+<th>要求</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.ps1</code></td>
+<td><strong>必须 UTF-8 BOM</strong></td>
+<td>没 BOM 会被按 GBK 读，中文全变 <code>鎯充竴鎯?</code></td>
+</tr>
+<tr>
+<td><code>.bat</code></td>
+<td><strong>必须 CRLF，无 BOM</strong></td>
+<td>BOM 会导致命令执行失败</td>
+</tr>
+<tr>
+<td><code>.js</code> / <code>.html</code> / <code>.json</code> / <code>.md</code></td>
+<td><strong>不能有 BOM</strong></td>
+<td>有 BOM 会导致 JSON 解析失败、JS 报错</td>
+</tr>
+</tbody></table></div>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># 写 ps1 用这个（true = 带 BOM）
+[IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding($true)))
+
+# 写其他文件用这个（false = 不带）
+[IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding($false)))
+</code></pre>
+<h3 id="h-3-4-invoke-restmethod-的中文编码">3.4 <code>Invoke-RestMethod</code> 的中文编码</h3>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># ❌ 中文会变成 ??????
+Invoke-RestMethod -Uri $url -Body $jsonString
+
+# ✅ 必须显式转字节
+$bytes = [Text.Encoding]::UTF8.GetBytes($jsonString)
+Invoke-RestMethod -Uri $url -Body $bytes -ContentType &#39;application/json; charset=utf-8&#39;
+</code></pre>
+<h3 id="h-3-5-状态文件必须原子写">3.5 状态文件必须原子写</h3>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># ❌ 面板可能读到半截 JSON
+[IO.File]::WriteAllText($StateFile, $json)
+
+# ✅ 先写临时文件，再 Move 覆盖
+[IO.File]::WriteAllText($tmp, $json)
+Move-Item -LiteralPath $tmp -Destination $StateFile -Force
+</code></pre>
+<h3 id="h-3-6-循环里插入-删除不要自动递增索引">3.6 循环里插入/删除不要自动递增索引</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code># ❌ 这个写法让文件涨到 110 万行
+for ($i=0; $i -lt $lines.Count; $i++) { $lines.Insert($i, $new); $i++ }
+
+# ✅ 倒序插，或者先建新数组
+</code></pre>
+<hr>
+<h2 id="h-四-四种执行工具的分工">四、四种执行工具的分工</h2>
+<p>这是模型最常纠结的地方，一张表说清：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>执行什么</th>
+<th>什么时候用</th>
+<th>安全检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run_cmd</code></td>
+<td><code>cmd.exe /c</code></td>
+<td>一条命令能算完（dir/find/findstr）</td>
+<td>窄 denylist（很弱）</td>
+</tr>
+<tr>
+<td><code>run_ps</code></td>
+<td><code>powershell -Command</code></td>
+<td>要对象、正则、JSON、算数</td>
+<td>6 条内联 denylist</td>
+</tr>
+<tr>
+<td><code>run_ps1</code></td>
+<td><code>.ps1</code> 文件</td>
+<td>需要循环/变量/判断的复杂逻辑</td>
+<td><strong>过 Test-ScriptSafety</strong></td>
+</tr>
+<tr>
+<td><code>run_bat</code></td>
+<td><code>.bat</code> / <code>.cmd</code></td>
+<td>老批处理</td>
+<td>无（会弹黑窗）</td>
+</tr>
+<tr>
+<td><code>run_js</code></td>
+<td><code>cscript</code> JScript</td>
+<td>不想装 Node 又要点 JS</td>
+<td>无（ES3 限制）</td>
+</tr>
+<tr>
+<td><code>run_python</code></td>
+<td><code>python.exe</code></td>
+<td>装过 Python、要三方库</td>
+<td>无</td>
+</tr>
+</tbody></table></div>
+<p><strong>同一个&quot;执行&quot;能力有四种边界</strong>，这是已知问题 F4：以后只会越改越漏。正确方向是抽出唯一执行守卫，所有执行入口共用一张规则表。</p>
+<hr>
+<h2 id="h-五-为什么-mod-编辑器主用-python">五、为什么 mod 编辑器主用 Python</h2>
+<p>这是个很有意思的例外：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>8070 服务：mod-editor-server.py（Python，主）/ mod-editor.ps1（PowerShell，备用）
+</code></pre>
+<p>原因（README 原话）：</p>
+<blockquote>
+<p>PowerShell 进程在没有控制台时，<code>Write-Host</code> 配合 <code>$ErrorActionPreference=&#39;Stop&#39;</code> 会静默退出——实测 <code>Start-Process</code> / <code>start /b</code> 起的进程连脚本第一行都跑不到。Python 没这毛病，而且只占 30 MB。</p>
+</blockquote>
+<p><strong>这恰恰说明了 PowerShell 的边界</strong>：它适合&quot;有控制台、同步执行&quot;的场景，不适合&quot;无窗口常驻服务&quot;。Nafx 里所有 <code>.ps1</code> 服务都是靠 <code>Nafx.bat</code> 开一个控制台窗口活着的。</p>
+<hr>
+<h2 id="h-六-powershell-在-nafx-里的能力边界">六、PowerShell 在 Nafx 里的能力边界</h2>
+<h3 id="h-它能做的">它能做的</h3>
+<ul>
+<li>文件批处理（改名、归档、去重、压缩）</li>
+<li>文本与数据统计（行数、求和、JSON/CSV 互转）</li>
+<li>系统巡检（CPU/内存/磁盘/进程/端口）</li>
+<li>网络调试（HTTP、TCP、抓包）</li>
+<li>生成并执行脚本（<code>write_script</code> 一步到位）</li>
+<li>起 HTTP 服务（HttpListener）</li>
+<li>多进程编排（launcher / watchdog / scheduler）</li>
+</ul>
+<h3 id="h-它做不了的">它做不了的</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>不能做</th>
+<th>原因</th>
+<th>替代</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>图像处理 / OCR</td>
+<td>4B 是文本模型 + 无视觉库</td>
+<td>外部工具</td>
+</tr>
+<tr>
+<td>视频音频</td>
+<td>无编解码器</td>
+<td>ffmpeg</td>
+</tr>
+<tr>
+<td>浏览器自动化</td>
+<td>无 DOM 控制</td>
+<td>Playwright / 手动</td>
+</tr>
+<tr>
+<td>无窗口 GUI 程序</td>
+<td><code>Write-Host</code> 静默退出</td>
+<td>Python / C#</td>
+</tr>
+<tr>
+<td>高并发服务</td>
+<td>HttpListener 单线程</td>
+<td>Node / Go</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-七-一句话总结">七、一句话总结</h2>
+<blockquote>
+<p><strong>PowerShell 在 Nafx 里不是&quot;脚本&quot;，是&quot;操作系统之上的最小 runtime&quot;。</strong>
+它让一个没有开发环境的 Windows 机器，能跑起完整的 AI Agent——代价是所有东西都要自己用 .NET 类库拼，并且要跟 5.1 的各种怪脾气打交道。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="02.html"><span>← 上一篇</span><strong>运行时机制：上下文与记忆</strong></a>
+        <a class="pager-link pager-link--next" href="13.html"><span>下一篇 →</span><strong>源码文件地图</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-为什么是-powershell-不是偏好-是约束" class="lv2">一、为什么是 PowerShell：不是偏好，是约束</a>
+          <a href="#h-二-六个角色-逐个说" class="lv2">二、六个角色，逐个说</a>
+          <a href="#h-角色一-系统的运行时-进程管理" class="lv3">角色一：系统的运行时（进程管理）</a>
+          <a href="#h-角色二-66-个工具的实现语言" class="lv3">角色二：66 个工具的实现语言</a>
+          <a href="#h-角色三-29-个技能的实现语言" class="lv3">角色三：29 个技能的实现语言</a>
+          <a href="#h-角色四-编排与调度" class="lv3">角色四：编排与调度</a>
+          <a href="#h-角色五-web-后端-面板-api" class="lv3">角色五：Web 后端（面板 API）</a>
+          <a href="#h-角色六-安全防线-这是-powershell-最不可替代的地方" class="lv3">角色六：安全防线（这是 PowerShell 最不可替代的地方）</a>
+          <a href="#h-三-powershell-5-1-的坑-必须记住" class="lv2">三、PowerShell 5.1 的坑（必须记住）</a>
+          <a href="#h-3-1-io-file-replace-直接抛异常" class="lv3">3.1 [IO.File]::Replace 直接抛异常</a>
+          <a href="#h-3-2-if-不是表达式" class="lv3">3.2 if 不是表达式</a>
+          <a href="#h-3-3-文件编码-血的教训" class="lv3">3.3 文件编码（血的教训）</a>
+          <a href="#h-3-4-invoke-restmethod-的中文编码" class="lv3">3.4 Invoke-RestMethod 的中文编码</a>
+          <a href="#h-3-5-状态文件必须原子写" class="lv3">3.5 状态文件必须原子写</a>
+          <a href="#h-3-6-循环里插入-删除不要自动递增索引" class="lv3">3.6 循环里插入/删除不要自动递增索引</a>
+          <a href="#h-四-四种执行工具的分工" class="lv2">四、四种执行工具的分工</a>
+          <a href="#h-五-为什么-mod-编辑器主用-python" class="lv2">五、为什么 mod 编辑器主用 Python</a>
+          <a href="#h-六-powershell-在-nafx-里的能力边界" class="lv2">六、PowerShell 在 Nafx 里的能力边界</a>
+          <a href="#h-它能做的" class="lv3">它能做的</a>
+          <a href="#h-它做不了的" class="lv3">它做不了的</a>
+          <a href="#h-七-一句话总结" class="lv2">七、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

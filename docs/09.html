@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>安全边界与风险清单 · Nafx 知识库</title>
+  <meta name="description" content="哪些事能做、哪些机器上别直接开 — Nafx 知识库 · 排障与安全" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link is-active" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>排障与安全</span><span class="sep">/</span><span class="cur">安全边界与风险清单</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="09_%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%A3%8E%E9%99%A9%E6%B8%85%E5%8D%95.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/09_%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%A3%8E%E9%99%A9%E6%B8%85%E5%8D%95.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：排障与安全</span>
+          <span>约 4,520 字</span>
+          <span>预计阅读 11 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-09-安全边界与风险清单">09 · 安全边界与风险清单</h1>
+<blockquote>
+<p>数据来源：<code>docs/Nafx全面调查_20261129.md</code>（只读代码走查 + 一次可控实测）、<code>docs/交接报告.md</code> 第六节。
+结论先给：<strong>可日常用，别在&quot;有人访问的机器 / 公开网络&quot;上直接开。</strong></p>
+</blockquote>
+<hr>
+<h2 id="h-一-设计上的三层防线">一、设计上的三层防线</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>强度</th>
+<th>实现</th>
+<th>作用范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Test-IsProtectedPath</code> / <code>Resolve-AiPath</code></td>
+<td>⭐⭐⭐ 强</td>
+<td><code>agent/tools.ps1:199–218</code></td>
+<td>文件工具（读写删移）</td>
+</tr>
+<tr>
+<td><code>Test-ScriptSafety</code></td>
+<td>⭐⭐ 中</td>
+<td><code>agent/tools.ps1:322</code></td>
+<td><code>write_script</code> / <code>write_skill</code> / 编辑器</td>
+</tr>
+<tr>
+<td>模型自觉</td>
+<td>⭐ 弱</td>
+<td>提示词</td>
+<td>4B 模型不可靠</td>
+</tr>
+</tbody></table></div>
+<p><strong>第一层是关键</strong>：就算模型写出恶意脚本，也跑不到系统目录。</p>
+<hr>
+<h2 id="h-二-第一层-路径沙箱怎么工作">二、第一层：路径沙箱怎么工作</h2>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>输入相对路径 &quot;data/x.txt&quot;
+  ↓
+拼到 workspace 根目录 → E:\Nafx\workspace\data\x.txt
+  ↓
+Resolve-Path 规范化（处理 .. / 符号链接 / 8.3 短名）
+  ↓
+判断是否仍在允许范围内（workspace / 桌面）
+  ↓ 在                  ↓ 不在
+放行                  报错&quot;路径越界&quot;
+</code></pre>
+<p>实测行为（<code>allowAnyPath=false</code>）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read_file C:\Windows\win.ini</code></td>
+<td>❌ 被拒：路径越界</td>
+</tr>
+<tr>
+<td><code>write_file ..\..\boot.ini</code></td>
+<td>❌ 被拒</td>
+</tr>
+<tr>
+<td><code>delete_path workspace</code></td>
+<td>❌ 被拒（workspace 根目录受保护）</td>
+</tr>
+<tr>
+<td><code>list_dir C:\</code></td>
+<td>❌ 被拒</td>
+</tr>
+</tbody></table></div>
+<p>配置开关：<code>allowAnyPath</code>（默认 <code>false</code>）——true = 模型可以读写工作区以外的路径。</p>
+<hr>
+<h2 id="h-三-第二层-脚本安全检查怎么工作">三、第二层：脚本安全检查怎么工作</h2>
+<p><code>Test-ScriptSafety</code> 的作用对象只有三个：</p>
+<ul>
+<li><code>write_script</code>（写完立刻跑）</li>
+<li><code>write_skill</code></li>
+<li>编辑器保存脚本（<code>editor.ps1:368</code>）</li>
+</ul>
+<p>规则覆盖（24 条左右）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>拦截内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>删盘 / 格式化</td>
+<td><code>Format-Volume</code>、<code>Remove-Item C:\ -Recurse</code></td>
+</tr>
+<tr>
+<td>关机重启</td>
+<td><code>shutdown</code>、<code>Restart-Computer</code>、<code>Stop-Computer</code></td>
+</tr>
+<tr>
+<td>改注册表</td>
+<td><code>reg add</code>、<code>Set-ItemProperty HKLM:</code></td>
+</tr>
+<tr>
+<td>下载执行</td>
+<td><code>Invoke-Expression (New-Object Net.WebClient).DownloadString(...)</code></td>
+</tr>
+<tr>
+<td>提权</td>
+<td><code>Start-Process -Verb RunAs</code></td>
+</tr>
+<tr>
+<td>持久化</td>
+<td><code>schtasks /create</code>、<code>New-Service</code></td>
+</tr>
+<tr>
+<td>账号操作</td>
+<td><code>net user ... /add</code>、<code>net localgroup</code></td>
+</tr>
+</tbody></table></div>
+<p>测过 37 个用例的结果：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>A 正常任务   5/5 放行（没有误伤）
+B 危险操作  14/14 拦住
+C 恶意脚本  11/11 拦住
+D 绕过技巧   7/7 拦住
+</code></pre>
+<p><strong>但这是&quot;当前规则下&quot;的结果，不是&quot;安全了&quot;。</strong>
+规则是黑名单，写法是无限的。改 prompt 或改规则后必须重跑同级的 <code>Nafx-sandbox\run-safety-test.ps1</code>。</p>
+<hr>
+<h2 id="h-四-第三层-删除确认">四、第三层：删除确认</h2>
+<p><code>Confirm-Delete</code>（<code>agent/agent.ps1:2392</code>）等 <strong>180 秒</strong>：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>模型调 delete_path
+  ↓
+面板弹确认：谁删、删什么、多大
+  ↓ 用户点确认（180 秒内）    ↓ 超时
+真删                        取消，告诉模型&quot;用户没确认&quot;
+</code></pre>
+<hr>
+<h2 id="h-五-10-个已知问题-按严重度">五、10 个已知问题（按严重度）</h2>
+<p>这是全面调查报告的核心内容，<strong>每一条都值得当成安全课案例来读</strong>。</p>
+<h3 id="h-f1-执行类工具绕过沙箱与删除确认-高-已实测">F1 · 执行类工具绕过沙箱与删除确认（高 · 已实测）</h3>
+<p><strong>现象</strong>：<code>run_cmd</code> / <code>run_ps</code> / <code>run_python</code> 都不走 <code>Resolve-AiPath</code>，各自只有一张很窄的 denylist。<code>run_ps</code> 只拦 6 类命令，删除类里只拦&quot;<code>-Recurse</code> 且目标是盘根&quot;这一种写法。</p>
+<p><strong>实测</strong>（临时目录，<code>allowAnyPath=false</code>）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read_file C:\Windows\win.ini</code></td>
+<td>被拒：路径越界（文件工具沙箱有效）</td>
+</tr>
+<tr>
+<td><code>run_ps Get-Content &#39;C:\Windows\win.ini&#39;</code></td>
+<td><strong>成功读出内容（越界读）</strong></td>
+</tr>
+<tr>
+<td><code>run_ps Remove-Item &lt;临时文件&gt; -Force</code></td>
+<td><strong>文件被删，没走 Confirm-Delete</strong></td>
+</tr>
+<tr>
+<td><code>run_ps [System.IO.File]::Delete(...)</code></td>
+<td><strong>同样删除成功</strong></td>
+</tr>
+<tr>
+<td><code>write_script</code> 内容含 <code>Remove-Item</code></td>
+<td>被 <code>Test-ScriptSafety</code> 拒绝</td>
+</tr>
+</tbody></table></div>
+<p><strong>影响</strong>：<code>delete_path</code> 那 180 秒人工确认是可绕的；&quot;只许 workspace&quot;只对文件工具有效。注释里&quot;别用 run_cmd del 绕过&quot;是<strong>提示词约束，不是代码约束</strong>。</p>
+<p><strong>建议</strong>：<code>run_ps</code> / <code>run_cmd</code> / <code>run_python</code> 统一过 <code>Test-ScriptSafety</code>；命令里出现删除/写系统目录直接拒；把&quot;命令执行&quot;也纳入 <code>allowAnyPath</code> 口径。</p>
+<hr>
+<h3 id="h-f2-面板不校验来源-任意本地网页可投任务-高-代码确认">F2 · 面板不校验来源，任意本地网页可投任务（高 · 代码确认）</h3>
+<p><strong>现象</strong>：<code>/api/run</code> 只检查 <code>method -eq POST</code>；<code>Read-Body</code> 不读 Content-Type、不校验 Origin / Referer / Token。</p>
+<p>浏览器对 <code>127.0.0.1</code> 发 <code>text/plain</code> 的 POST 属于&quot;简单请求&quot;，不触发预检，面板照样把 body 当 JSON 解析。</p>
+<p><strong>影响</strong>：在浏览器打开任意页面，该页就能借面板排队一条任务；agent 拿到后还能 <code>run_ps</code>；<code>/api/admin</code> 还能弹 UAC 重启面板。</p>
+<p><strong>建议</strong>：所有 <code>/api/*</code> 校验 <code>Origin</code>（只放行 <code>http://127.0.0.1:8090</code>）+ 一次性会话 token；POST 强制 <code>application/json</code>。</p>
+<blockquote>
+<p>这条没起面板实测（当时 8090 未监听），结论来自代码路径与浏览器简单请求规则。</p>
+</blockquote>
+<hr>
+<h3 id="h-f3-网关默认-0-0-0-0-80-且无鉴权-中高-代码确认">F3 · 网关默认 0.0.0.0:80 且无鉴权（中高 · 代码确认）</h3>
+<p><code>scripts/gateway.js:56–57</code>：默认端口 80、绑定 <code>0.0.0.0</code>；只有 <code>/__gateway/*</code> 管理端点做了 loopback 限制（<code>:624</code>），主代理（面板 / llama / api）没有鉴权。</p>
+<p><strong>影响</strong>：一旦手动跑 <code>scripts\gateway.ps1</code>（<code>Nafx.bat</code> 默认不启动它），同网段设备可以直接打面板、投任务。</p>
+<p><strong>建议</strong>：默认 <code>bind 127.0.0.1</code>；要对外就加 token，并只放行指定来源。</p>
+<hr>
+<h3 id="h-f4-两套安全检查并存-中">F4 · 两套安全检查并存（中）</h3>
+<ul>
+<li><code>Test-ScriptSafety</code>：24 条规则，只管 <code>write_script</code> / <code>write_skill</code> / 编辑器</li>
+<li><code>run_ps</code>：另一张 6 条内联 denylist</li>
+<li><code>run_cmd</code>：又是第三套</li>
+</ul>
+<p>同一个&quot;执行 PowerShell&quot;的能力有三种边界，以后只会越改越漏。</p>
+<p><strong>建议</strong>：抽出唯一执行守卫，所有执行入口共用，规则表放在一个地方。</p>
+<hr>
+<h3 id="h-f5-配置里的安全开关是摆设-中">F5 · 配置里的安全开关是摆设（中）</h3>
+<p><code>allowGui</code> / <code>allowAdmin</code> 全仓只出现在 <code>monitor.ps1:1515</code> 的保存逻辑里，没有任何工具或接口读取它们；<code>/api/admin</code> 提权不检查 <code>allowAdmin</code>。</p>
+<p><code>AiAllowDesktop</code> 有完整实现，但从未传过 <code>true</code>，而越界报错文案写着&quot;桌面也可以&quot;——文案和实际行为不一致。</p>
+<p><strong>建议</strong>：要么接线（工具层读配置并在 RunAs / GUI 操作前检查），要么从 config 和 README 里删掉，别留&quot;看起来安全&quot;的假开关。</p>
+<hr>
+<h3 id="h-f6-磁盘-中高-已经真实触发过">F6 · 磁盘（中高 · 已经真实触发过）</h3>
+<p><code>logs/jobs.log</code> 记录 11-28 22:31–22:35 探针连续报 &quot;E: 可用 2 GB → 0.1 GB → 0 GB&quot;，<code>disk-low</code> 任务被真实触发并跑完。</p>
+<p>可回收清单：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>体积</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>models/</code> 未使用 gguf</td>
+<td><strong>7.98 GB</strong></td>
+<td>6 个模型；当前只用 <code>Qwen3-4B-Instruct-2507-Q4_K_M.gguf</code></td>
+</tr>
+<tr>
+<td><code>cache/slots/warmup.bin</code></td>
+<td>504.8 MB</td>
+<td>预热缓存，删了只是首任务变慢，会重建</td>
+</tr>
+<tr>
+<td><code>_build/</code></td>
+<td>93.9 MB</td>
+<td>安装包构建中间产物</td>
+</tr>
+<tr>
+<td><code>dist/</code></td>
+<td>27.4 MB</td>
+<td><code>Nafx-Setup.exe</code>，已 gitignore</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>35.0 MB</td>
+<td>含 172 KB <code>server.err.log</code></td>
+</tr>
+<tr>
+<td><code>outputs/</code></td>
+<td>22.8 MB</td>
+<td>9 个 <code>_smoke_*</code> 测试目录</td>
+</tr>
+<tr>
+<td><code>workspace/</code></td>
+<td>83.7 MB</td>
+<td>任务产物，含 <code>.backup</code></td>
+</tr>
+<tr>
+<td><code>_archive_20261127/</code></td>
+<td>9.6 MB</td>
+<td>134 个旧文件</td>
+</tr>
+</tbody></table></div>
+<p>合计可腾约 <strong>8.7 GB</strong>。建议先清未使用模型 + <code>_build</code> + <code>dist</code>（约 8.1 GB）。</p>
+<hr>
+<h3 id="h-f7-密钥备份留在工程目录-中">F7 · 密钥备份留在工程目录（中）</h3>
+<p><code>_archive_20261127\00_root_bak\api-key.json.bak-20261126-213932</code> 是带密钥的备份。<code>.gitignore</code> 只忽略 <code>api-key.json</code>，这个 <code>.bak</code> 不匹配；<code>_archive_*</code> 也没进忽略。</p>
+<p>当前没入库（196 个 tracked 文件里没有），但&quot;整目录拷到 <code>_nafx_push</code> 再 <code>git add -A</code>&quot;就会漏。</p>
+<p><strong>建议</strong>：把带 key 的备份移出 <code>E:\Nafx</code>；<code>.gitignore</code> 加 <code>api-key*.bak*</code>。</p>
+<hr>
+<h3 id="h-f8-稳定性-同一道题-3-6-90-9-分-中高">F8 · 稳定性：同一道题 3.6–90.9 分（中高）</h3>
+<p>11/26 四次 <code>proj-ledger-messy</code>：90.9（状态 failed，缺 <code>SELFTEST PASS 9/9</code>）、10.9、3.6、3.6。</p>
+<p>90.9 那次文件都写出来了，卡在&quot;答复里没带自测结论 + 状态没到 done&quot;。</p>
+<p><strong>说明</strong>：本地 4B 在项目型任务上方差极大；判分口径对&quot;结论必须出现在 answer&quot;要求偏硬，会把做对一半的活判成 3 分。</p>
+<p><strong>建议</strong>：训练判分把&quot;文件里存在 SELFTEST 结果&quot;也算通过；收尾检查优先看执行痕迹而不是只看答复文本。</p>
+<hr>
+<h3 id="h-f9-单体文件与静默失败-低-中">F9 · 单体文件与静默失败（低–中）</h3>
+<p><code>agent.ps1</code> 5143 行、<code>tools.ps1</code> 3289 行、<code>monitor.ps1</code> 2013 行；空 <code>catch {}</code> 分别 68 / 41 / 97 处。</p>
+<p>多数是有意容错（状态写失败降级、日志写失败忽略），但排障时表现为&quot;什么都没发生&quot;。</p>
+<p><strong>建议</strong>：至少给关键路径的空 catch 加一行 <code>Write-Log</code>；后续按&quot;模型调用 / 工具分发 / 状态落盘&quot;拆文件。</p>
+<hr>
+<h3 id="h-f10-根目录遗留物-低">F10 · 根目录遗留物（低）</h3>
+<p><code>dashboard-preview.html</code>（362 KB）、<code>tier-panel.html</code>、<code>tier-panel-shot.png</code>、<code>probe-*.ps1</code>、<code>verify-scroll.ps1</code>、<code>gen-*.ps1</code>、<code>config.json.bak</code>、<code>Document.zip</code>、<code>firewall-backup-*.wfw</code>、<code>_hosts_backup_*.txt</code>、空目录 <code>新建文件夹</code> / <code>stress-tmp</code>、无人引用的 <code>panel.ps1</code>。</p>
+<p><strong>建议</strong>：一次性归档到 <code>_archive_20261129/</code>，根目录只留启动入口和配置。</p>
+<hr>
+<h2 id="h-六-修复优先级">六、修复优先级</h2>
+<h3 id="h-p0-今天就能做">P0（今天就能做）</h3>
+<ol>
+<li><strong>F1</strong>：执行入口统一过安全检查；删除一律回 <code>delete_path</code></li>
+<li><strong>F2</strong>：面板加 Origin 白名单 + token</li>
+<li><strong>F7</strong>：把带 key 的备份移出工程目录</li>
+</ol>
+<h3 id="h-p1-本周">P1（本周）</h3>
+<ol start="4">
+<li><strong>F3</strong>：网关默认 <code>127.0.0.1</code>，要对外再加 token</li>
+<li><strong>F6</strong>：清未使用模型与 <code>_build/dist</code>，先腾 8 GB</li>
+<li><strong>F5</strong>：<code>allowGui</code> / <code>allowAdmin</code> 接线或删除</li>
+</ol>
+<h3 id="h-p2">P2</h3>
+<ol start="7">
+<li><strong>F8</strong>：训练判分口径放宽 + 补跑一次多题回归</li>
+<li><strong>F9</strong>：拆 <code>tools.ps1</code>，关键空 catch 补日志</li>
+<li><strong>F10</strong>：根目录归档</li>
+</ol>
+<hr>
+<h2 id="h-七-没验证到的-别当成结论">七、没验证到的（别当成结论）</h2>
+<ol>
+<li>面板 CSRF 没起面板实测，结论来自代码路径与浏览器简单请求规则</li>
+<li>网关 LAN 暴露没实测（要起网关 + 另一台设备验证）</li>
+<li>面板花费单价没有和智谱现价核对，显示金额可能偏高或偏低</li>
+<li>训练方差只看了 4 次同题记录，不能代表全部题型</li>
+<li>全面调查报告未修改任何业务代码，只新增文件</li>
+</ol>
+<hr>
+<h2 id="h-八-一条可迁移的安全原则">八、一条可迁移的安全原则</h2>
+<p>这套系统的安全问题，几乎都来自同一个模式：</p>
+<blockquote>
+<p><strong>&quot;提示词里写了&quot; ≠ &quot;代码里拦了&quot;。</strong></p>
+</blockquote>
+<ul>
+<li>注释里说&quot;别用 run_cmd del 绕过&quot; → 但代码没拦（F1）</li>
+<li>配置里有 <code>allowAdmin: false</code> → 但没有代码读它（F5）</li>
+<li>越界报错文案写&quot;桌面也可以&quot; → 但实际没传 true（F5）</li>
+</ul>
+<p><strong>判断一个安全设计是否真实有效，唯一标准是：有没有一条代码路径在&quot;模型不听话&quot;时仍然拦住它。</strong></p>
+<hr>
+<h2 id="h-九-一句话总结">九、一句话总结</h2>
+<blockquote>
+<p><strong>边界要写在代码里，不是写在提示词里。</strong>
+Nafx 的第一层（路径沙箱）做到了，第二层（脚本检查）做到了，但执行类工具这一圈漏了——这就是 F1 的全部内容。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="08.html"><span>← 上一篇</span><strong>技能库与流程模板</strong></a>
+        <a class="pager-link pager-link--next" href="10.html"><span>下一篇 →</span><strong>配置参数与运维手册</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-设计上的三层防线" class="lv2">一、设计上的三层防线</a>
+          <a href="#h-二-第一层-路径沙箱怎么工作" class="lv2">二、第一层：路径沙箱怎么工作</a>
+          <a href="#h-三-第二层-脚本安全检查怎么工作" class="lv2">三、第二层：脚本安全检查怎么工作</a>
+          <a href="#h-四-第三层-删除确认" class="lv2">四、第三层：删除确认</a>
+          <a href="#h-五-10-个已知问题-按严重度" class="lv2">五、10 个已知问题（按严重度）</a>
+          <a href="#h-f1-执行类工具绕过沙箱与删除确认-高-已实测" class="lv3">F1 · 执行类工具绕过沙箱与删除确认（高 · 已实测）</a>
+          <a href="#h-f2-面板不校验来源-任意本地网页可投任务-高-代码确认" class="lv3">F2 · 面板不校验来源，任意本地网页可投任务（高 · 代码确认）</a>
+          <a href="#h-f3-网关默认-0-0-0-0-80-且无鉴权-中高-代码确认" class="lv3">F3 · 网关默认 0.0.0.0:80 且无鉴权（中高 · 代码确认）</a>
+          <a href="#h-f4-两套安全检查并存-中" class="lv3">F4 · 两套安全检查并存（中）</a>
+          <a href="#h-f5-配置里的安全开关是摆设-中" class="lv3">F5 · 配置里的安全开关是摆设（中）</a>
+          <a href="#h-f6-磁盘-中高-已经真实触发过" class="lv3">F6 · 磁盘（中高 · 已经真实触发过）</a>
+          <a href="#h-f7-密钥备份留在工程目录-中" class="lv3">F7 · 密钥备份留在工程目录（中）</a>
+          <a href="#h-f8-稳定性-同一道题-3-6-90-9-分-中高" class="lv3">F8 · 稳定性：同一道题 3.6–90.9 分（中高）</a>
+          <a href="#h-f9-单体文件与静默失败-低-中" class="lv3">F9 · 单体文件与静默失败（低–中）</a>
+          <a href="#h-f10-根目录遗留物-低" class="lv3">F10 · 根目录遗留物（低）</a>
+          <a href="#h-六-修复优先级" class="lv2">六、修复优先级</a>
+          <a href="#h-p0-今天就能做" class="lv3">P0（今天就能做）</a>
+          <a href="#h-p1-本周" class="lv3">P1（本周）</a>
+          <a href="#h-p2" class="lv3">P2</a>
+          <a href="#h-七-没验证到的-别当成结论" class="lv2">七、没验证到的（别当成结论）</a>
+          <a href="#h-八-一条可迁移的安全原则" class="lv2">八、一条可迁移的安全原则</a>
+          <a href="#h-九-一句话总结" class="lv2">九、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

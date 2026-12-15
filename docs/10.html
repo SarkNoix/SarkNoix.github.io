@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>配置参数与运维手册 · Nafx 知识库</title>
+  <meta name="description" content="config 每一项、卡了怎么查、怎么调参 — Nafx 知识库 · 排障与安全" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link is-active" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>排障与安全</span><span class="sep">/</span><span class="cur">配置参数与运维手册</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="10_%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E4%B8%8E%E8%BF%90%E7%BB%B4%E6%89%8B%E5%86%8C.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/10_%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E4%B8%8E%E8%BF%90%E7%BB%B4%E6%89%8B%E5%86%8C.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：排障与安全</span>
+          <span>约 4,159 字</span>
+          <span>预计阅读 10 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-10-配置参数与运维手册">10 · 配置参数与运维手册</h1>
+<blockquote>
+<p>这一篇是&quot;日常拿在手上的说明书&quot;：配置每一项什么意思、卡了怎么查、怎么调参、怎么换模型。</p>
+</blockquote>
+<hr>
+<h2 id="h-一-启动与停止-最快路径">一、启动与停止（最快路径）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>想干的事</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动</td>
+<td>双击 <code>Nafx.bat</code>（会带起 Agent monitor + launcher + 面板）</td>
+</tr>
+<tr>
+<td>用个人配置启动</td>
+<td>双击 <code>Nafx 我的配置.bat</code></td>
+</tr>
+<tr>
+<td>命令行对话（不开面板）</td>
+<td>双击 <code>Nafx 对话.bat</code></td>
+</tr>
+<tr>
+<td>全停</td>
+<td>双击 <code>停止服务.bat</code></td>
+</tr>
+<tr>
+<td>看哪里不对</td>
+<td>双击 <code>自检.bat</code></td>
+</tr>
+<tr>
+<td>换模型</td>
+<td>双击 <code>切换模型.bat</code></td>
+</tr>
+<tr>
+<td>按本机算参数</td>
+<td>双击 <code>自动调参.bat</code>；<code>自动调参并应用.bat</code> 会先备份再写</td>
+</tr>
+</tbody></table></div>
+<p>面板地址：<code>http://127.0.0.1:8090</code></p>
+<hr>
+<h2 id="h-二-config-json-全字段表">二、config.json 全字段表</h2>
+<h3 id="h-2-1-模型与端口">2.1 模型与端口</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>model</code></td>
+<td><code>models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf</code></td>
+<td>模型路径（相对或绝对），换模型推荐用 <code>切换模型.bat</code></td>
+</tr>
+<tr>
+<td><code>modelLabel</code></td>
+<td><code>Qwen3-4B-Instruct-2507</code></td>
+<td>面板顶部显示名，不影响功能</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td><code>127.0.0.1</code></td>
+<td>模型服务监听地址</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td><code>8080</code></td>
+<td>模型服务端口</td>
+</tr>
+<tr>
+<td><code>monitorPort</code></td>
+<td><code>8090</code></td>
+<td>面板端口</td>
+</tr>
+<tr>
+<td><code>llamaMode</code></td>
+<td><code>cpu</code></td>
+<td><code>cpu</code> 用 <code>llama\</code>，<code>gpu</code> 用 <code>llama-gpu\</code></td>
+</tr>
+<tr>
+<td><code>llamaCpuDir</code> / <code>llamaGpuDir</code></td>
+<td><code>llama</code> / <code>llama-gpu</code></td>
+<td>运行时目录</td>
+</tr>
+<tr>
+<td><code>loadMode</code></td>
+<td><code>mmap</code></td>
+<td><code>mmap</code> 边用边加载省内存；<code>mlock</code> 全锁内存快但吃内存</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-2-2-模型来源-local-api">2.2 模型来源（local / api）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>modelMode</code></td>
+<td><code>api</code></td>
+<td><code>local</code> = 本地 llama；<code>api</code> = 云端接口</td>
+</tr>
+<tr>
+<td><code>apiBase</code></td>
+<td><code>https://open.bigmodel.cn/api/paas/v4</code></td>
+<td>接口根地址（DeepSeek 是 <code>https://api.deepseek.com/v1</code>）</td>
+</tr>
+<tr>
+<td><code>apiModel</code></td>
+<td><code>glm-5.3-flash</code></td>
+<td>接口模型名</td>
+</tr>
+<tr>
+<td><code>apiContext</code></td>
+<td><code>128000</code></td>
+<td>接口上下文上限，别超过服务商给的</td>
+</tr>
+<tr>
+<td><code>apiPriceIn</code></td>
+<td><code>1.0</code></td>
+<td>元/百万 token：未命中缓存</td>
+</tr>
+<tr>
+<td><code>apiPriceCacheHit</code></td>
+<td><code>0.2</code></td>
+<td>元/百万 token：命中缓存</td>
+</tr>
+<tr>
+<td><code>apiPriceOut</code></td>
+<td><code>4.0</code></td>
+<td>元/百万 token：输出</td>
+</tr>
+</tbody></table></div>
+<p>Key 在 <code>api-key.json</code>，<strong>只能是纯 JSON，不能写 <code>#</code> 注释</strong>，否则整个文件解析失败、接口模式起不来。</p>
+<h3 id="h-2-3-运行参数">2.3 运行参数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前值</th>
+<th>说明</th>
+<th>范围校验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>context</code></td>
+<td><code>6144</code></td>
+<td>上下文长度（token）</td>
+<td>≤ 32768</td>
+</tr>
+<tr>
+<td><code>maxTokens</code></td>
+<td><code>1200</code></td>
+<td>单步最多生成</td>
+<td>600–800 比较稳</td>
+</tr>
+<tr>
+<td><code>maxSteps</code></td>
+<td><code>25</code></td>
+<td>一个任务最多几步</td>
+<td>给大容易空转</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td><code>4</code></td>
+<td>CPU 线程数，0 = 自动</td>
+<td>≤ 32</td>
+</tr>
+<tr>
+<td><code>stepTimeoutSeconds</code></td>
+<td><code>240</code></td>
+<td>单步超时</td>
+<td>≥ 30</td>
+</tr>
+<tr>
+<td><code>runTimeoutSeconds</code></td>
+<td><code>30</code></td>
+<td>单条命令超时</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>taskTimeoutSeconds</code></td>
+<td><code>1800</code></td>
+<td>整个任务超时（30 分钟）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>maxOutputChars</code></td>
+<td><code>800</code></td>
+<td>一次工具输出给模型看多少字符</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>0.3</code></td>
+<td>越低越稳</td>
+<td>干活 0.2–0.4</td>
+</tr>
+<tr>
+<td><code>topP</code></td>
+<td><code>0.7</code></td>
+<td>采样</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>parallel</code></td>
+<td><code>1</code></td>
+<td>同时跑几个任务</td>
+<td>单机必须 1</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-2-4-安全与-gui">2.4 安全与 GUI</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前值</th>
+<th>说明</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>workspace</code></td>
+<td><code>workspace</code></td>
+<td>模型默认只能动这里</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>allowAnyPath</code></td>
+<td><code>false</code></td>
+<td>true = 可读写工作区外</td>
+<td>自己用可开，别在公共机器开</td>
+</tr>
+<tr>
+<td><code>allowGui</code></td>
+<td><code>true</code></td>
+<td>能不能操作窗口</td>
+<td><strong>实际没有代码读取（F5）</strong></td>
+</tr>
+<tr>
+<td><code>allowAdmin</code></td>
+<td><code>false</code></td>
+<td>管理员权限</td>
+<td><strong>实际没有代码读取（F5）</strong>；面板可临时提权</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-2-5-内存与上下文优化">2.5 内存与上下文优化</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>当前值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>kvCacheTypeK</code> / <code>kvCacheTypeV</code></td>
+<td><code>f16</code></td>
+<td>KV 缓存量化：<code>f16</code> 不压 / <code>q8_0</code> / <code>q4_0</code></td>
+</tr>
+<tr>
+<td><code>flashAttn</code></td>
+<td><code>off</code></td>
+<td>量化时建议开</td>
+</tr>
+<tr>
+<td><code>warmupOnStart</code></td>
+<td><code>true</code></td>
+<td>启动后后台预热（约 60 秒 CPU）</td>
+</tr>
+<tr>
+<td><code>contextInject</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>上下文注入：写一段背景，每条任务自动带进系统提示词</td>
+</tr>
+<tr>
+<td><code>modelProfile</code></td>
+<td><code>chatTemplate: jinja</code>, <code>reasoning: off</code></td>
+<td>模型启动参数；换模型跑不起来先看这里</td>
+</tr>
+</tbody></table></div>
+<p><strong>关键教训</strong>：纯 CPU 跑<strong>别开 KV 量化</strong>。实测速度掉一半（68 秒 → 142 秒），因为反量化要额外算力。</p>
+<hr>
+<h2 id="h-三-调参-换电脑了怎么办">三、调参：换电脑了怎么办</h2>
+<h3 id="h-3-1-自动调参">3.1 自动调参</h3>
+<p><strong>双击 <code>自动调参.bat</code></strong>，它读 CPU 核数、内存、显卡、llama 是否 CUDA 版，算出推荐值并和当前对比。</p>
+<p>输出示例：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>CPU     Intel Core i3-10105F
+        4 物理核 / 8 逻辑核
+内存    7.85 GB（当前可用 1.13 GB）
+显卡    NVIDIA GeForce GT 730（2 GB）
+推理版  CPU 版（显卡用不上）
+
+推荐值 vs 当前值
+context                5120      5120   按内存和模型大小算
+threads                   0 →       4   物理核数
+maxTokens               500 →     600   核多给多点
+maxSteps                 30 →      25   内存紧就少给
+stepTimeoutSeconds      180 →     240   核少的机器超时给够
+</code></pre>
+<h3 id="h-3-2-推荐值的公式">3.2 推荐值的公式</h3>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># 留给系统的：Windows + 浏览器 + agent，实测约 2.5 GB
+# 安全余量：512 MB（吃满内存反而更慢）
+# 每 token 的 KV cache：4B Q4 实测约 0.4 MB，按模型大小缩放
+
+context = (总内存 - 2.5 - 模型大小 - 0.5) * 1024 / 每token内存
+</code></pre>
+<p>这套公式在 8 GB / 16 GB / 32 GB 上都对过，8 GB 跑 4B 算出来正好是 6144——和实测能吃住的值一致。</p>
+<h3 id="h-3-3-内存自动降-context-scripts-nafx-memory-ps">3.3 内存自动降 context（<code>scripts/nafx-memory.ps1</code>）</h3>
+<p>launcher 会用它<strong>无条件覆盖</strong> config 里的 context：</p>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">$ctxSize = [int]$Cfg.context
+...
+$ctxSize = $autoCtx        # ← 无条件覆盖
+</code></pre>
+<p><strong>关键常量（都是实测反推的，不要随便改）</strong>：</p>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">$MODEL_MB    = 2382      # 模型文件大小
+$LLAMA_EXTRA = 1339      # llama 运行时开销（实测：-c 4000 时 WorkingSet 4283）
+$AGENT_PEAK  = 200       # agent 进程峰值（实测 70-150 MB）
+$SYS_RESERVE = 320       # 系统预留
+
+$KV_PER_TOKEN = @{
+    &#39;f16&#39;  = 147456      # 2 字节 × 36 层 × 8 头 × 128 维 × 2(K,V)
+    &#39;q8_0&#39; = 73728       # 实测反推（理论 78336，实际省得没那么多）
+}
+</code></pre>
+<p><strong>如果发现 context 被压得比预期低，先查这几个常量，别改逻辑。</strong></p>
+<h3 id="h-3-4-面板里也能改">3.4 面板里也能改</h3>
+<p>右上角「设置」→ 「运行参数」，改完点保存：<strong>只写配置、不重启</strong>；抽屉里会标出哪些项要重启才生效。</p>
+<hr>
+<h2 id="h-四-换模型">四、换模型</h2>
+<p><strong>双击 <code>切换模型.bat</code></strong>：列出 <code>models/</code> 里所有 <code>.gguf</code>，选一个即可，也能手输别处路径。</p>
+<h3 id="h-内存对照表">内存对照表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型大小</th>
+<th>大概要多少内存</th>
+<th>建议上下文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.6 B</td>
+<td>1 GB</td>
+<td>4096</td>
+</tr>
+<tr>
+<td>1.7 B</td>
+<td>2 GB</td>
+<td>8192</td>
+</tr>
+<tr>
+<td>3–4 B</td>
+<td>4 GB</td>
+<td>8192</td>
+</tr>
+<tr>
+<td>7–8 B</td>
+<td>6 GB</td>
+<td>4096</td>
+</tr>
+<tr>
+<td>14 B</td>
+<td>10 GB</td>
+<td>2048</td>
+</tr>
+</tbody></table></div>
+<p>脚本会看可用内存，模型太大时自动把上下文降下来。</p>
+<h3 id="h-试过的模型-结论-换模型效果有限">试过的模型（结论：换模型效果有限）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen3.8-4B-Distill</td>
+<td>中文退化，&quot;一打鸡蛋加三个&quot;答成 13 个</td>
+</tr>
+<tr>
+<td>xLAM-2-3B</td>
+<td>工具调用格式不稳，会编出不存在的路径</td>
+</tr>
+<tr>
+<td>Qwen3-1.7B</td>
+<td>简单任务准，真实环境会幻觉路径</td>
+</tr>
+<tr>
+<td><strong>Qwen3-4B-Instruct-2507</strong></td>
+<td><strong>能干活，就它了</strong></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>但把提示词砍掉一半、给工具描述加上&quot;什么时候别用&quot;，任务快了 40%+。
+优化方向是&quot;少一步&quot;和&quot;提示词更短&quot;，不是&quot;换个更快的模型&quot;。</p>
+</blockquote>
+<hr>
+<h2 id="h-五-自动化任务-jobs-json">五、自动化任务（jobs.json）</h2>
+<p>改完不用重启面板，下一轮 tick（60 秒）就生效。</p>
+<pre><div class="code-head"><span>json</span><button class="code-copy" type="button">复制</button></div><code class="language-json">{
+  &quot;id&quot;: &quot;daily-disk-report&quot;,
+  &quot;name&quot;: &quot;每天体检：磁盘 + 日志目录&quot;,
+  &quot;enabled&quot;: true,
+  &quot;when&quot;: &quot;daily 02:40&quot;,
+  &quot;mode&quot;: &quot;auto&quot;,
+  &quot;priority&quot;: 8,
+  &quot;readonly&quot;: true,
+  &quot;task&quot;: &quot;看一下 C 盘和 E 盘各自还剩多少空间，说清楚哪个盘最紧张&quot;
+}
+</code></pre>
+<h3 id="h-三种触发方式">三种触发方式</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>daily 02:40</code></td>
+<td>每天到这个点跑一次；机器关了就在开机后补一次（不补第二遍）</td>
+</tr>
+<tr>
+<td><code>every 30m</code></td>
+<td>每 30 分钟（最少 5 分钟）</td>
+</tr>
+<tr>
+<td><code>health</code></td>
+<td>探针失败才跑：<code>probe: disk / model / panel</code>，<code>below</code> 是磁盘阈值（GB），<code>failAfter</code> 连续失败几次触发，<code>cooldownMin</code> 触发后多久不重复</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-当前的四条任务">当前的四条任务</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>触发</th>
+<th>干什么</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>daily-disk-report</code></td>
+<td>每天 02:40</td>
+<td>磁盘 + 日志目录体检</td>
+<td>默认关</td>
+</tr>
+<tr>
+<td><code>disk-low</code></td>
+<td>健康：磁盘 &lt; 3 GB 连续 2 次</td>
+<td>列出可清理的大文件</td>
+<td>开</td>
+</tr>
+<tr>
+<td><code>panel-down</code></td>
+<td>健康：面板连续 2 次无响应</td>
+<td>查 watchdog 日志和进程状态</td>
+<td>开</td>
+</tr>
+<tr>
+<td><code>night-tidy-temp</code></td>
+<td>每天 03:10</td>
+<td>清临时文件（模板）</td>
+<td>默认关</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-几条刻意的设计">几条刻意的设计</h3>
+<ul>
+<li>自动化任务一律 <code>mode=auto</code>（无人值守、不许提问）、<code>priority=8</code>，<strong>手动任务永远排在前面</strong></li>
+<li>有任务在跑就等下一轮，不插队</li>
+<li>面板活着走队列；面板死了直接拉 <code>agent.ps1</code></li>
+<li>每次触发写 <code>logs/jobs.log</code>；提交后 45 分钟没结果标成「中断」</li>
+<li><code>readonly: true</code> <strong>只是标记</strong>，不会自动加&quot;只读&quot;前缀（实测会把 4B 带偏）</li>
+</ul>
+<hr>
+<h2 id="h-六-日志体系">六、日志体系</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>保留</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>logs/Agent monitor.log</code></td>
+<td>统一事件流，一行一条，11 种类型</td>
+<td>超 5 MB 转 <code>.log.1</code></td>
+</tr>
+<tr>
+<td><code>logs/panel/panel.log</code></td>
+<td>面板事件</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>logs/watchdog.log</code></td>
+<td>看门狗</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>logs/server.err.log</code></td>
+<td>llama 服务错误</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>logs/warmup.log</code></td>
+<td>预热过程</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>logs/jobs.log</code></td>
+<td>自动化触发与回收</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>agent/logs/run_*.txt</code></td>
+<td>每个任务的完整运行日志</td>
+<td>最近 200 份</td>
+</tr>
+<tr>
+<td><code>agent/logs/history.jsonl</code></td>
+<td>历史任务</td>
+<td>最近 200 条</td>
+</tr>
+<tr>
+<td><code>agent/logs/session.jsonl</code></td>
+<td>当前会话消息（带 summary）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>agent/logs/usage.json</code></td>
+<td>累计 token 与花费</td>
+<td>不清零</td>
+</tr>
+<tr>
+<td><code>agent/state.json</code></td>
+<td>当前状态</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-agent-monitor-的事件格式">Agent monitor 的事件格式</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>[2026-11-25 15:48:18][状态　][Agent monitor ]面板=在线，PID 11560，
+    模型=Qwen3-4B-Instruct-2507（local）正常，llama=PID 8784
+</code></pre>
+<ul>
+<li>类型只有 11 种：任务 / 模型 / 工具 / 完成 / 故障 / 警告 / 生命周期 / 状态 / 信息 / 系统 / 错误</li>
+<li>一个事件只记一条；llama 一次请求两行（开始 + 结束）</li>
+<li>面板探活失败先重试一次，连续两次才记&quot;面板没有响应&quot;</li>
+<li>按 Q 退出；参数 <code>-Once</code> / <code>-Replay</code> / <code>-Seconds N</code></li>
+</ul>
+<hr>
+<h2 id="h-七-故障排查手册">七、故障排查手册</h2>
+<h3 id="h-7-1-面板打不开">7.1 面板打不开</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① net_ports(port=&quot;8090&quot;)           → 端口有没有监听
+② 看 logs/panel/panel.log 最后 40 行
+③ 双击 自检.bat
+④ 看 logs/watchdog.log 有没有&quot;面板没有响应&quot;
+</code></pre>
+<p>常见原因：面板进程崩了（watchdog 会拉）、端口被占（改 <code>monitorPort</code>）。</p>
+<h3 id="h-7-2-模型不响应">7.2 模型不响应</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① net_ports(port=&quot;8080&quot;)
+② 看 logs/server.err.log
+③ 看任务是不是卡在 prefill（首 token 70–190 秒是正常的）
+④ config 里 context 是不是超过内存上限
+</code></pre>
+<h3 id="h-7-3-任务一直-已排队">7.3 任务一直&quot;已排队&quot;</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① 看 queue.json 里那条的 status
+② 看是不是有任务在跑（parallel=1）
+③ 45 分钟没结果会被标 lost
+</code></pre>
+<h3 id="h-7-4-任务失败但看不出原因">7.4 任务失败但看不出原因</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① 找 agent/logs/run_&lt;taskid&gt;.txt
+② 看 state.json 里的 step / phase
+③ 看 history.jsonl 里同题的记录
+④ 看 lessons.jsonl 有没有相关教训
+</code></pre>
+<h3 id="h-7-5-磁盘告急">7.5 磁盘告急</h3>
+<p>先清这三个（约 8.1 GB）：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>models\ 里未使用的 .gguf（7.98 GB）
+_build\（93.9 MB）
+dist\（27.4 MB）
+</code></pre>
+<p><code>cache/slots/warmup.bin</code>（504 MB）删了只是首个任务变慢，会重建。</p>
+<h3 id="h-7-6-中文乱码">7.6 中文乱码</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>解决</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读文件</td>
+<td><code>Get-Content -Encoding UTF8</code>，不行再试 GBK</td>
+</tr>
+<tr>
+<td>写 <code>.ps1</code></td>
+<td>必须 UTF-8 BOM</td>
+</tr>
+<tr>
+<td>写 <code>.bat</code></td>
+<td>CRLF + 无 BOM，首行 <code>chcp 65001</code></td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>不能有 BOM</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-7-7-命令超时">7.7 命令超时</h3>
+<ul>
+<li>默认单条 30 秒，慢机器改 <code>runTimeoutSeconds</code></li>
+<li>长命令（robocopy / findstr 大目录）容易超时，改个人配置到 45 秒</li>
+<li>不要用会等人的命令：<code>Read-Host</code> / <code>pause</code> / <code>timeout /t -1</code> / <code>more</code></li>
+</ul>
+<hr>
+<h2 id="h-八-冒烟回归-改完代码必跑">八、冒烟回归（改完代码必跑）</h2>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">powershell -ExecutionPolicy Bypass -File scripts\tools-smoke.ps1
+</code></pre>
+<ul>
+<li>49 个用例</li>
+<li>覆盖：编码、大文件流式、引号参数、备份、二进制识别</li>
+<li>正常结果：断言失败 0，总耗时约 3.2 秒，PASS</li>
+</ul>
+<p><strong>这是硬通货</strong>：改任何工具相关代码，跑一次，3 秒就知道有没有回归。</p>
+<hr>
+<h2 id="h-九-改代码的纪律-来自交接报告">九、改代码的纪律（来自交接报告）</h2>
+<p><strong>作者被自己的脚本坑过 3 次</strong>，每次都是灾难级：</p>
+<ol>
+<li>按行号 <code>RemoveRange(130, 1293)</code> → 删掉整个面板逻辑，1214 行变 146 行</li>
+<li>全局 <code>Replace</code> 一个字符串 → 改坏逻辑分支</li>
+<li><code>for</code> 循环里 <code>$lines.Insert($i, ...)</code> 且 <code>$i++</code> → <strong>文件涨到 110 万行</strong></li>
+</ol>
+<p><strong>规则</strong>：</p>
+<ul>
+<li>改之前<strong>备份</strong></li>
+<li><strong>不要</strong>按行号删大段，先用内容匹配确认</li>
+<li>循环里插入/删除时，<strong>索引不要自动递增</strong></li>
+<li>每次改完<strong>立刻验证</strong>：<code>Parser::ParseFile</code> + 行数 + 关键字符串</li>
+</ul>
+<pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># .ps1 语法检查
+$e=$null; [void][System.Management.Automation.Language.Parser]::ParseFile($f,[ref]$null,[ref]$e)
+if ($e) { &quot;行 $($e[0].Extent.StartLineNumber): $($e[0].Message)&quot; }
+
+# BOM 检查（239,187,191 = 有 BOM）
+$b = [IO.File]::ReadAllBytes($f); ($b[0] -eq 239)
+</code></pre>
+<hr>
+<h2 id="h-十-测试要真跑">十、测试要真跑</h2>
+<p><strong>不要&quot;看代码觉得对&quot;就交付。</strong> 这个项目里至少 5 次&quot;逻辑看着没问题&quot;但实际是坏的。</p>
+<p>真跑一次任务，看三样东西：</p>
+<ol>
+<li><code>run_*.txt</code> 日志里调用序列对不对</li>
+<li><code>state.json</code> 里的 ctx 数字合不合理</li>
+<li><code>session.jsonl</code> 里消息顺序对不对</li>
+</ol>
+<hr>
+<h2 id="h-十一-一句话总结">十一、一句话总结</h2>
+<blockquote>
+<p><strong>配置改完要重启，代码改完要跑烟测，任务跑完要看日志。</strong>
+这三件事做到了，Nafx 在老机器上就能稳住。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="09.html"><span>← 上一篇</span><strong>安全边界与风险清单</strong></a>
+        <a class="pager-link pager-link--next" href="11.html"><span>下一篇 →</span><strong>踩坑与经验教训</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-启动与停止-最快路径" class="lv2">一、启动与停止（最快路径）</a>
+          <a href="#h-二-config-json-全字段表" class="lv2">二、config.json 全字段表</a>
+          <a href="#h-2-1-模型与端口" class="lv3">2.1 模型与端口</a>
+          <a href="#h-2-2-模型来源-local-api" class="lv3">2.2 模型来源（local / api）</a>
+          <a href="#h-2-3-运行参数" class="lv3">2.3 运行参数</a>
+          <a href="#h-2-4-安全与-gui" class="lv3">2.4 安全与 GUI</a>
+          <a href="#h-2-5-内存与上下文优化" class="lv3">2.5 内存与上下文优化</a>
+          <a href="#h-三-调参-换电脑了怎么办" class="lv2">三、调参：换电脑了怎么办</a>
+          <a href="#h-3-1-自动调参" class="lv3">3.1 自动调参</a>
+          <a href="#h-3-2-推荐值的公式" class="lv3">3.2 推荐值的公式</a>
+          <a href="#h-3-3-内存自动降-context-scripts-nafx-memory-ps" class="lv3">3.3 内存自动降 context（scripts/nafx-memory.ps1）</a>
+          <a href="#h-3-4-面板里也能改" class="lv3">3.4 面板里也能改</a>
+          <a href="#h-四-换模型" class="lv2">四、换模型</a>
+          <a href="#h-内存对照表" class="lv3">内存对照表</a>
+          <a href="#h-试过的模型-结论-换模型效果有限" class="lv3">试过的模型（结论：换模型效果有限）</a>
+          <a href="#h-五-自动化任务-jobs-json" class="lv2">五、自动化任务（jobs.json）</a>
+          <a href="#h-三种触发方式" class="lv3">三种触发方式</a>
+          <a href="#h-当前的四条任务" class="lv3">当前的四条任务</a>
+          <a href="#h-几条刻意的设计" class="lv3">几条刻意的设计</a>
+          <a href="#h-六-日志体系" class="lv2">六、日志体系</a>
+          <a href="#h-agent-monitor-的事件格式" class="lv3">Agent monitor 的事件格式</a>
+          <a href="#h-七-故障排查手册" class="lv2">七、故障排查手册</a>
+          <a href="#h-7-1-面板打不开" class="lv3">7.1 面板打不开</a>
+          <a href="#h-7-2-模型不响应" class="lv3">7.2 模型不响应</a>
+          <a href="#h-7-3-任务一直-已排队" class="lv3">7.3 任务一直&quot;已排队&quot;</a>
+          <a href="#h-7-4-任务失败但看不出原因" class="lv3">7.4 任务失败但看不出原因</a>
+          <a href="#h-7-5-磁盘告急" class="lv3">7.5 磁盘告急</a>
+          <a href="#h-7-6-中文乱码" class="lv3">7.6 中文乱码</a>
+          <a href="#h-7-7-命令超时" class="lv3">7.7 命令超时</a>
+          <a href="#h-八-冒烟回归-改完代码必跑" class="lv2">八、冒烟回归（改完代码必跑）</a>
+          <a href="#h-九-改代码的纪律-来自交接报告" class="lv2">九、改代码的纪律（来自交接报告）</a>
+          <a href="#h-十-测试要真跑" class="lv2">十、测试要真跑</a>
+          <a href="#h-十一-一句话总结" class="lv2">十一、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

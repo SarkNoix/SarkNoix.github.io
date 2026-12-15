@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>工具调用详解（下）：系统 / 网络 / 数据 · Nafx 知识库</title>
+  <meta name="description" content="系统、网络、数据、文档、流程、Git — Nafx 知识库 · 工具与技能" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link is-active" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>工具与技能</span><span class="sep">/</span><span class="cur">工具调用详解（下）：系统 / 网络 / 数据</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="05_%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%A6%E8%A7%A3_%E7%B3%BB%E7%BB%9F%E7%BD%91%E7%BB%9C%E6%95%B0%E6%8D%AE%E6%B5%81%E7%A8%8B.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/05_%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%A6%E8%A7%A3_%E7%B3%BB%E7%BB%9F%E7%BD%91%E7%BB%9C%E6%95%B0%E6%8D%AE%E6%B5%81%E7%A8%8B.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：工具与技能</span>
+          <span>约 4,143 字</span>
+          <span>预计阅读 10 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-05-工具调用详解-下-系统-网络-数据-文档-流程-技能-git">05 · 工具调用详解（下）：系统 / 网络 / 数据 / 文档 / 流程 / 技能 / Git</h1>
+<blockquote>
+<p>接上一篇。这一篇的工具分四档依赖：A 级开箱即用、B 级要联网、C 级要装东西、D 级要桌面会话。</p>
+</blockquote>
+<hr>
+<h2 id="h-一-系统类-11-个">一、系统类（11 个）</h2>
+<h3 id="h-1-sys_info-看机器配置">1. sys_info —— 看机器配置</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> 留空 = 全部；<code>mem</code> / <code>cpu</code> / <code>disk</code> 单查</li>
+<li><strong>何时用</strong>：问&quot;内存还剩多少&quot;&quot;几个核&quot;&quot;磁盘空间&quot;</li>
+<li><strong>硬规则</strong>：别用 <code>run_cmd wmic</code> 硬拼，慢且格式乱</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>sys_info(command=&quot;mem&quot;)
+</code></pre>
+<blockquote>
+<p>返回：&quot;内存共 7.85 GB，可用 1.02 GB&quot;</p>
+</blockquote>
+<hr>
+<h3 id="h-2-ps-看进程">2. ps —— 看进程</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> 写 <code>memory</code> 或留空（按内存排序）</li>
+<li><strong>何时用</strong>：&quot;什么东西占内存&quot;&quot;某某开着没&quot;</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>ps(command=&quot;memory&quot;)
+</code></pre>
+<hr>
+<h3 id="h-3-kill_process-结束进程">3. kill_process —— 结束进程</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code>（进程名如 <code>notepad</code>，或 PID）</li>
+<li><strong>限制</strong>：系统保护进程、别的用户/管理员权限的进程杀不掉，会报错</li>
+<li><strong>风险</strong>：结束前确认进程名，别误杀</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>kill_process(command=&quot;notepad&quot;)
+</code></pre>
+<hr>
+<h3 id="h-4-open_app-打开程序-文件">4. open_app —— 打开程序/文件</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code>（<code>notepad</code> / <code>calc</code> / <code>explorer</code> / 真实路径）</li>
+<li><strong>依赖</strong>：<strong>交互式桌面会话</strong>（服务方式/无会话启动会失败）</li>
+<li><strong>限制</strong>：只认常见程序名或真实路径</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>open_app(command=&quot;notepad&quot;)
+</code></pre>
+<hr>
+<h3 id="h-5-clipboard-剪贴板">5. clipboard —— 剪贴板</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> = <code>get</code> / <code>set</code>；set 时正文放 <code>content</code></li>
+<li><strong>依赖</strong>：交互式桌面会话（远程断开/切换用户会读不到）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>clipboard(command=&quot;get&quot;)
+clipboard(command=&quot;set&quot;, content=&quot;要复制的内容&quot;)
+</code></pre>
+<hr>
+<h3 id="h-6-notify-托盘气泡">6. notify —— 托盘气泡</h3>
+<ul>
+<li><strong>参数</strong>：<code>message</code>（250 字以内）、<code>title</code>（可选）</li>
+<li><strong>行为</strong>：5 秒气泡，<strong>不会被任务卡住</strong></li>
+<li><strong>何时用</strong>：长任务快做完时提醒用户回来看，别每一步都弹</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>notify(message=&quot;任务完成，共整理 37 个文件&quot;)
+</code></pre>
+<hr>
+<h3 id="h-7-env_get-查环境变量">7. env_get —— 查环境变量</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> 变量名，留空列常用几个</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>env_get(command=&quot;USERPROFILE&quot;)
+</code></pre>
+<hr>
+<h3 id="h-8-install-winget-装软件">8. install —— winget 装软件</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> 写 <code>search 关键词</code> 只搜索；写包名 = 安装</li>
+<li><strong>依赖</strong>：<code>winget.exe</code> + 联网</li>
+<li><strong>流程</strong>：先 search 确认包名，再安装</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>install(command=&quot;search 7zip&quot;)
+install(command=&quot;7zip&quot;)
+</code></pre>
+<blockquote>
+<p>没 winget 会报&quot;这台机器没有 winget，装不了&quot;。Win10 1809+ 自带&quot;应用安装程序&quot;；LTSC/精简版可能没有。</p>
+</blockquote>
+<hr>
+<h3 id="h-9-now-当前时间">9. now —— 当前时间</h3>
+<ul>
+<li><strong>参数</strong>：无</li>
+<li><strong>硬规则</strong>：<strong>问&quot;今天几号&quot;&quot;现在几点&quot;必须用它，别猜</strong>（模型不知道今天是什么日子）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>now()
+</code></pre>
+<hr>
+<h3 id="h-10-date_calc-日期计算">10. date_calc —— 日期计算</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> 填天数（<code>3</code> = 三天后，<code>-7</code> = 七天前）或日期（<code>2026-12-25</code> 算距今）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>date_calc(command=&quot;21&quot;)
+date_calc(command=&quot;2026-12-25&quot;)
+</code></pre>
+<hr>
+<h3 id="h-11-unit_convert-单位换算">11. unit_convert —— 单位换算</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> 自然语言</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>unit_convert(command=&quot;100 km to miles&quot;)
+unit_convert(command=&quot;30 c to f&quot;)
+unit_convert(command=&quot;1 gb to mb&quot;)
+</code></pre>
+<hr>
+<h2 id="h-二-网络类-11-个">二、网络类（11 个）</h2>
+<h3 id="h-1-web_search-上网搜索">1. web_search —— 上网搜索</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code>（搜索词）</li>
+<li><strong>实现</strong>：抓 Bing 结果页解析，<strong>不用 key</strong></li>
+<li><strong>限制</strong>：被反爬/改版时返回空（不是挂了）</li>
+<li><strong>硬规则</strong>：凡是问&quot;今年/最新/谁得了奖/多少钱/什么版本&quot;，必须先搜，不许编</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>web_search(command=&quot;Qwen3-4B 上下文长度&quot;)
+</code></pre>
+<hr>
+<h3 id="h-2-web_fetch-抓网页正文">2. web_fetch —— 抓网页正文</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>（完整 URL）</li>
+<li><strong>限制</strong>：<strong>不执行 JS</strong>，SPA 页面只有壳；长文会截断</li>
+<li><strong>流程</strong>：<code>web_search</code> 给链接 → <code>web_fetch</code> 读详情</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>web_fetch(path=&quot;https://example.com/article&quot;)
+</code></pre>
+<hr>
+<h3 id="h-3-download_file-下文件">3. download_file —— 下文件</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code> 网址、<code>command</code> 存到哪（留空用原文件名）</li>
+<li><strong>限制</strong>：只支持 <code>http://</code> / <code>https://</code>，不带登录态，大文件受超时限制</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>download_file(path=&quot;https://example.com/a.zip&quot;, command=&quot;downloads/a.zip&quot;)
+</code></pre>
+<hr>
+<h3 id="h-4-http_request-调接口">4. http_request —— 调接口</h3>
+<ul>
+<li><strong>参数</strong>：url、method（GET/POST/PUT/DELETE/PATCH/HEAD）、headers、body</li>
+<li><strong>限制</strong>：60 秒超时；<strong>不带 Cookie 会话</strong></li>
+<li><strong>何时用</strong>：调公开 API、查状态码</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>http_request(url=&quot;https://api.github.com/repos/x/y&quot;, method=&quot;GET&quot;)
+</code></pre>
+<hr>
+<h3 id="h-5-net_http-调接口-可走代理">5. net_http —— 调接口（可走代理）</h3>
+<ul>
+<li><strong>和 http_request 的区别</strong>：<strong>允许本机/内网地址</strong>，还能 <code>proxy</code> 指定 <code>127.0.0.1:8899</code></li>
+<li><strong>限制</strong>：不跟随重定向</li>
+<li><strong>何时用</strong>：测本机服务、抓自己的请求</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>net_http(url=&quot;http://127.0.0.1:8090/api/state&quot;)
+</code></pre>
+<hr>
+<h3 id="h-6-net_proxy-本机调试代理">6. net_proxy —— 本机调试代理</h3>
+<ul>
+<li><strong>参数</strong>：<code>action</code>（必填：启动/停止/清规则，具体取值用 <code>help(command=&quot;net_proxy&quot;)</code> 确认）、<code>port</code>、<code>rules</code>（mock/拦截/改写规则）</li>
+<li><strong>行为</strong>：只监听 <code>127.0.0.1</code>；可 mock 响应、改请求头和请求体</li>
+<li><strong>限制</strong>：<strong>HTTPS 只做 CONNECT 隧道，不解密</strong></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>net_proxy(action=&quot;start&quot;, port=8899)
+</code></pre>
+<hr>
+<h3 id="h-7-net_capture-抓包">7. net_capture —— 抓包</h3>
+<ul>
+<li><strong>参数</strong>：<code>program</code>（进程名或 PID）/ <code>url</code> / <code>port</code> 三选一；<code>seconds</code> ≤30；<code>pktSize</code> 64–512</li>
+<li><strong>依赖</strong>：系统自带 <code>pktmon</code> + <strong>管理员权限</strong></li>
+<li><strong>限制</strong>：不给管理员就抓不到</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>net_capture(program=&quot;chrome&quot;, seconds=&quot;15&quot;)
+</code></pre>
+<hr>
+<h3 id="h-8-net_packets-看抓包内容">8. net_packets —— 看抓包内容</h3>
+<ul>
+<li><strong>参数</strong>：<code>file</code>（省略用最新）、<code>index=N</code> 看单个包的完整请求和响应</li>
+<li><strong>限制</strong>：只解析 IPv4/v6 的 TCP/UDP；加密流量只有五元组</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>net_packets(index=&quot;3&quot;)
+</code></pre>
+<hr>
+<h3 id="h-9-net_rewrite-改包重发">9. net_rewrite —— 改包重发</h3>
+<ul>
+<li><strong>参数</strong>：<code>index</code>（包序号）、<code>replaceUrl</code> / <code>setHeaders</code> / <code>removeHeaders</code> / <code>body</code></li>
+<li><strong>限制</strong>：只支持 HTTP 请求包；按 TCP 重放，不是真改 pcap 文件</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>net_rewrite(index=3, replaceUrl=&quot;http://127.0.0.1:8090/api/state&quot;)
+</code></pre>
+<hr>
+<h3 id="h-10-net_send-发裸包">10. net_send —— 发裸包</h3>
+<ul>
+<li><strong>参数</strong>：<code>host</code>、<code>port</code>（必填）、<code>proto</code>（tcp/udp）、<code>data</code>（必填，文本或 hex）</li>
+<li><strong>行为</strong>：等回复 ≤10 秒，返回收发字节数与回复片段</li>
+<li><strong>何时用</strong>：自己写的服务/协议调试</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>net_send(host=&quot;127.0.0.1&quot;, port=9000, proto=&quot;tcp&quot;, data=&quot;PING&quot;)
+</code></pre>
+<hr>
+<h3 id="h-11-net_ports-查端口">11. net_ports —— 查端口</h3>
+<ul>
+<li><strong>参数</strong>：<code>port</code>（可选）</li>
+<li><strong>实现</strong>：本机 <code>Get-NetTCPConnection</code></li>
+<li><strong>限制</strong>：最多 60 条；看不到别的机器上的进程</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>net_ports(port=&quot;8090&quot;)
+</code></pre>
+<hr>
+<h2 id="h-三-数据类-2-个">三、数据类（2 个）</h2>
+<h3 id="h-1-json_format-格式化-json">1. json_format —— 格式化 JSON</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code> = <code>pretty</code> / <code>compact</code></li>
+<li><strong>注意</strong>：非法 JSON 会报错</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>json_format(path=&quot;config.json&quot;, command=&quot;pretty&quot;)
+</code></pre>
+<hr>
+<h3 id="h-2-csv_preview-先看-csv-长什么样">2. csv_preview —— 先看 CSV 长什么样</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code>（看几行，默认 8，最多 50）</li>
+<li><strong>限制</strong>：按逗号切，引号内含逗号的复杂 CSV 会错列</li>
+<li><strong>硬规则</strong>：处理 CSV 前先 preview，别直接猜列名</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>csv_preview(path=&quot;staff.csv&quot;, command=&quot;5&quot;)
+</code></pre>
+<hr>
+<h2 id="h-四-文档-查询类-5-个">四、文档 / 查询类（5 个）</h2>
+<h3 id="h-1-help-查-nafx-自己的手册">1. help —— 查 Nafx 自己的手册</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code>（工具名或关键词）</li>
+<li><strong>本地 md，不联网，最准</strong></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>help(command=&quot;write_file&quot;)
+</code></pre>
+<hr>
+<h3 id="h-2-syshelp-查本机命令帮助">2. syshelp —— 查本机命令帮助</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code>（命令名）</li>
+<li><strong>实现</strong>：本机 <code>Get-Help</code> / <code>命令 /?</code></li>
+<li><strong>何时用</strong>：&quot;findstr 有哪些参数&quot; → 这个最准，不联网</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>syshelp(command=&quot;findstr&quot;)
+</code></pre>
+<hr>
+<h3 id="h-3-win_doc-查微软官方文档">3. win_doc —— 查微软官方文档</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code></li>
+<li><strong>依赖</strong>：联网（走 learn.microsoft.com）</li>
+<li><strong>断网时</strong>：用 <code>syshelp</code> 替代</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>win_doc(command=&quot;Get-ChildItem&quot;)
+</code></pre>
+<hr>
+<h3 id="h-4-project_doc-读项目说明">4. project_doc —— 读项目说明</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code> = <code>architecture</code> / <code>tools</code> / <code>flows</code></li>
+<li><strong>只读</strong> <code>agent/project.md</code></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>project_doc(command=&quot;architecture&quot;)
+</code></pre>
+<hr>
+<h3 id="h-5-pdf_read-读-pdf">5. pdf_read —— 读 PDF</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>pages</code>（页范围，默认前 8 页）、<code>maxChars</code></li>
+<li><strong>限制</strong>：单次最多 4000 字符；<strong>扫描件/图片型 PDF 抽不出字</strong>；加密 PDF 会失败</li>
+<li><strong>依赖</strong>：python + pypdf（会自己挑解释器，PATH 上没有也能从常见目录找）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>pdf_read(path=&quot;manual.pdf&quot;, pages=&quot;1-5&quot;)
+</code></pre>
+<hr>
+<h2 id="h-五-流程-思考类-8-个">五、流程 / 思考类（8 个）</h2>
+<p>这是 Nafx 区别于&quot;普通聊天&quot;的核心——<strong>它把&quot;想&quot;也做成了工具</strong>。</p>
+<h3 id="h-1-think-先想清楚再动手">1. think —— 先想清楚再动手</h3>
+<ul>
+<li><strong>参数</strong>：<code>content</code>（推理内容：要什么结果、走哪条路、可能出错的地方）</li>
+<li><strong>硬规则</strong>：<strong>新任务的第一个动作必须是这个</strong>（简单一步活可省）</li>
+<li><strong>用户看不见</strong></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>think(content=&quot;用户要统计 data 目录文件数。用 run_cmd dir /b | find /c /v 一条命令即可，不需要写脚本。&quot;)
+</code></pre>
+<hr>
+<h3 id="h-2-plan-列计划">2. plan —— 列计划</h3>
+<ul>
+<li><strong>参数</strong>：<code>steps</code>（分步计划数组，每步写清用什么工具、产出什么）</li>
+<li><strong>何时用</strong>：复杂任务（改好几处、多个文件、要跑起来验证）</li>
+<li><strong>纪律</strong>：<strong>计划列了就是承诺，按顺序做；绝不许干完活再补 plan</strong></li>
+<li><strong>用户看得见</strong></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>plan(steps=[&quot;list_dir data 看结构&quot;,&quot;run_cmd 统计数量&quot;,&quot;write_file 报告&quot;,&quot;finish&quot;])
+</code></pre>
+<hr>
+<h3 id="h-3-note-进度播报">3. note —— 进度播报</h3>
+<ul>
+<li><strong>参数</strong>：<code>content</code></li>
+<li><strong>行为</strong>：说一句，<strong>立刻继续，不等回答</strong></li>
+<li><strong>何时用</strong>：多步任务里每做完一步交代进度</li>
+<li><strong>纪律</strong>：只说过程，不说结论（结论给 <code>finish</code>）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>note(content=&quot;已统计完，正在写报告到 count.txt&quot;)
+</code></pre>
+<hr>
+<h3 id="h-4-say-问用户">4. say —— 问用户</h3>
+<ul>
+<li><strong>参数</strong>：<code>message</code>（问题）</li>
+<li><strong>行为</strong>：<strong>会卡住等你回答，最多 60 秒</strong></li>
+<li><strong>何时用</strong>：真的缺信息、猜不出来（&quot;data、logs、test 三个目录，处理哪个？&quot;）</li>
+<li><strong>硬规则</strong>：自己查得到、只有一种做法的别问；危险请求别用 say 问&quot;你确定吗&quot;（没人回答白等三分钟）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>say(message=&quot;要整理的是桌面还是下载目录？&quot;)
+</code></pre>
+<hr>
+<h3 id="h-5-rethink-走偏了重来">5. rethink —— 走偏了重来</h3>
+<ul>
+<li><strong>参数</strong>：<code>reason</code>（为什么走偏）</li>
+<li><strong>行为</strong>：把当前几步的推理清空，重新想</li>
+<li><strong>何时用</strong>：发现自己方向错了、连续几次同一个工具都不行</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>rethink(reason=&quot;一直在用 find_files 找文件，但用户要的是按内容去重，应该用 skill find_duplicates&quot;)
+</code></pre>
+<hr>
+<h3 id="h-6-learn-记教训">6. learn —— 记教训</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>（任务关键词）、<code>find</code>（踩的坑）、<code>replace</code>（正确做法）</li>
+<li><strong>行为</strong>：写进经验库 <code>lessons.jsonl</code>，以后同类任务会自动带出来</li>
+<li><strong>用户看不见</strong></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>learn(path=&quot;统计文件数&quot;, find=&quot;用 list_dir 数文件爆上下文&quot;, replace=&quot;用 run_cmd(dir /b | find /c /v \&quot;\&quot;)&quot;)
+</code></pre>
+<hr>
+<h3 id="h-7-finish-收尾给答案">7. finish —— 收尾给答案</h3>
+<ul>
+<li><strong>参数</strong>：<code>answer</code></li>
+<li><strong>硬规则</strong>：<strong>是工具不是文字</strong>，必须在 tool_calls 里调，不能直接输出&quot;完成了&quot;三个字</li>
+<li><strong>答复按字数算分</strong>：问&quot;几行/多少&quot;就只给数字；小活一行&quot;写好了 x.txt&quot;；长报告才分段</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>finish(answer=&quot;data 里有 2 个文件&quot;)
+</code></pre>
+<hr>
+<h3 id="h-8-split_task-拆长任务">8. split_task —— 拆长任务</h3>
+<ul>
+<li><strong>参数</strong>：<code>tasks</code>（2–4 片的数组）</li>
+<li><strong>行为</strong>：交给面板按顺序一片片跑，每片是独立运行、上下文干净</li>
+<li><strong>何时用</strong>：一条任务明显超出单次上下文（比如&quot;整理 500 个文件并逐个写说明&quot;）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>split_task(tasks=[&quot;列出所有文件&quot;,&quot;按类型分组&quot;,&quot;每组写一份说明&quot;])
+</code></pre>
+<hr>
+<h2 id="h-六-技能类-2-个">六、技能类（2 个）</h2>
+<h3 id="h-1-skill-调现成技能">1. skill —— 调现成技能</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code>（<code>list</code> 或 <code>技能名 + 参数</code>）</li>
+<li><strong>硬规则</strong>：只用 <code>skill(command=&quot;list&quot;)</code> 列出来的名字，<strong>不在列表里的别硬套</strong></li>
+<li><strong>优先顺序</strong>：常见活儿（统计/找重复/转格式/求和/压缩）先来这儿找</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>skill(command=&quot;list&quot;)
+skill(command=&quot;find_duplicates -Path test&quot;)
+skill(command=&quot;sum_field -Path data/orders.jsonl -Field amount&quot;)
+skill(command=&quot;info health_check&quot;)
+</code></pre>
+<hr>
+<h3 id="h-2-write_skill-写技能文档">2. write_skill —— 写技能文档</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>（技能名）、<code>content</code>（markdown 说明）</li>
+<li><strong>注意</strong>：写的是&quot;做法文档&quot;，不是可执行脚本；可执行脚本放 <code>skills/xxx.ps1</code></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>write_skill(path=&quot;每周报表&quot;, content=&quot;# 每周报表\n1. 读 data/*.csv\n2. 汇总...&quot;)
+</code></pre>
+<hr>
+<h2 id="h-七-版本类-1-个">七、版本类（1 个）</h2>
+<h3 id="h-git-安全用-git">git —— 安全用 Git</h3>
+<ul>
+<li><strong>参数</strong>：<code>action</code>（<code>status</code> / <code>log</code> / <code>diff</code> / <code>add</code> / <code>commit</code> / <code>push</code>）、<code>path</code>、<code>message</code></li>
+<li><strong>护栏</strong>：<strong>没明确要求不许 init / commit / push</strong></li>
+<li><strong>何时用</strong>：看改动、看历史；提交前必须用户明确说</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>git(action=&quot;status&quot;)
+git(action=&quot;diff&quot;)
+</code></pre>
+<hr>
+<h2 id="h-八-工具与-什么时候别用">八、工具与&quot;什么时候别用&quot;</h2>
+<p>《工具与能力边界》里最值钱的一张表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>不能做</th>
+<th>原因</th>
+<th>替代</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>看图 / OCR / 识别图片</td>
+<td>4B 是文本模型，没有视觉</td>
+<td>人工看</td>
+</tr>
+<tr>
+<td>操作浏览器（登录、点按钮）</td>
+<td>没有浏览器自动化</td>
+<td>手动 / <code>http_request</code> 走公开接口</td>
+</tr>
+<tr>
+<td>扫描件 PDF 抽字</td>
+<td><code>pdf_read</code> 只抽文字层</td>
+<td>先 OCR</td>
+</tr>
+<tr>
+<td>直接读 <code>.docx</code> / <code>.xlsx</code> 二进制</td>
+<td><code>read_file</code> 只读文本</td>
+<td><code>.xlsx</code> 用技能 <code>xlsx_to_csv</code></td>
+</tr>
+<tr>
+<td>视频/音频处理</td>
+<td>没有媒体工具</td>
+<td>外部工具</td>
+</tr>
+<tr>
+<td>从零设计一个项目</td>
+<td>4B 规划能力有限</td>
+<td>拆小任务、给模板、用技能</td>
+</tr>
+<tr>
+<td>超长文档一次性理解</td>
+<td>上下文 5120，扣掉提示词只剩 2–3k</td>
+<td>分段读、脚本统计代替通读</td>
+</tr>
+<tr>
+<td>多任务并发</td>
+<td>默认 <code>parallel=1</code></td>
+<td>排队跑</td>
+</tr>
+<tr>
+<td>需要登录态/验证码的网站</td>
+<td>无 Cookie 会话</td>
+<td>手动</td>
+</tr>
+<tr>
+<td>写系统目录 / 改注册表 / 关机删盘</td>
+<td>脚本安全拦截直接拒</td>
+<td>人工操作</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-九-一句话总结">九、一句话总结</h2>
+<blockquote>
+<p><strong>系统类记住&quot;别硬拼命令&quot;，网络类记住&quot;先搜再读&quot;，流程类记住&quot;四张嘴别混&quot;。</strong>
+这三条记住，67 个工具你就用对了一大半。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="04.html"><span>← 上一篇</span><strong>工具调用详解（上）：文件与执行</strong></a>
+        <a class="pager-link pager-link--next" href="06.html"><span>下一篇 →</span><strong>工具调用实战剧本</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-系统类-11-个" class="lv2">一、系统类（11 个）</a>
+          <a href="#h-1-sys_info-看机器配置" class="lv3">1. sys_info —— 看机器配置</a>
+          <a href="#h-2-ps-看进程" class="lv3">2. ps —— 看进程</a>
+          <a href="#h-3-kill_process-结束进程" class="lv3">3. kill_process —— 结束进程</a>
+          <a href="#h-4-open_app-打开程序-文件" class="lv3">4. open_app —— 打开程序/文件</a>
+          <a href="#h-5-clipboard-剪贴板" class="lv3">5. clipboard —— 剪贴板</a>
+          <a href="#h-6-notify-托盘气泡" class="lv3">6. notify —— 托盘气泡</a>
+          <a href="#h-7-env_get-查环境变量" class="lv3">7. env_get —— 查环境变量</a>
+          <a href="#h-8-install-winget-装软件" class="lv3">8. install —— winget 装软件</a>
+          <a href="#h-9-now-当前时间" class="lv3">9. now —— 当前时间</a>
+          <a href="#h-10-date_calc-日期计算" class="lv3">10. date_calc —— 日期计算</a>
+          <a href="#h-11-unit_convert-单位换算" class="lv3">11. unit_convert —— 单位换算</a>
+          <a href="#h-二-网络类-11-个" class="lv2">二、网络类（11 个）</a>
+          <a href="#h-1-web_search-上网搜索" class="lv3">1. web_search —— 上网搜索</a>
+          <a href="#h-2-web_fetch-抓网页正文" class="lv3">2. web_fetch —— 抓网页正文</a>
+          <a href="#h-3-download_file-下文件" class="lv3">3. download_file —— 下文件</a>
+          <a href="#h-4-http_request-调接口" class="lv3">4. http_request —— 调接口</a>
+          <a href="#h-5-net_http-调接口-可走代理" class="lv3">5. net_http —— 调接口（可走代理）</a>
+          <a href="#h-6-net_proxy-本机调试代理" class="lv3">6. net_proxy —— 本机调试代理</a>
+          <a href="#h-7-net_capture-抓包" class="lv3">7. net_capture —— 抓包</a>
+          <a href="#h-8-net_packets-看抓包内容" class="lv3">8. net_packets —— 看抓包内容</a>
+          <a href="#h-9-net_rewrite-改包重发" class="lv3">9. net_rewrite —— 改包重发</a>
+          <a href="#h-10-net_send-发裸包" class="lv3">10. net_send —— 发裸包</a>
+          <a href="#h-11-net_ports-查端口" class="lv3">11. net_ports —— 查端口</a>
+          <a href="#h-三-数据类-2-个" class="lv2">三、数据类（2 个）</a>
+          <a href="#h-1-json_format-格式化-json" class="lv3">1. json_format —— 格式化 JSON</a>
+          <a href="#h-2-csv_preview-先看-csv-长什么样" class="lv3">2. csv_preview —— 先看 CSV 长什么样</a>
+          <a href="#h-四-文档-查询类-5-个" class="lv2">四、文档 / 查询类（5 个）</a>
+          <a href="#h-1-help-查-nafx-自己的手册" class="lv3">1. help —— 查 Nafx 自己的手册</a>
+          <a href="#h-2-syshelp-查本机命令帮助" class="lv3">2. syshelp —— 查本机命令帮助</a>
+          <a href="#h-3-win_doc-查微软官方文档" class="lv3">3. win_doc —— 查微软官方文档</a>
+          <a href="#h-4-project_doc-读项目说明" class="lv3">4. project_doc —— 读项目说明</a>
+          <a href="#h-5-pdf_read-读-pdf" class="lv3">5. pdf_read —— 读 PDF</a>
+          <a href="#h-五-流程-思考类-8-个" class="lv2">五、流程 / 思考类（8 个）</a>
+          <a href="#h-1-think-先想清楚再动手" class="lv3">1. think —— 先想清楚再动手</a>
+          <a href="#h-2-plan-列计划" class="lv3">2. plan —— 列计划</a>
+          <a href="#h-3-note-进度播报" class="lv3">3. note —— 进度播报</a>
+          <a href="#h-4-say-问用户" class="lv3">4. say —— 问用户</a>
+          <a href="#h-5-rethink-走偏了重来" class="lv3">5. rethink —— 走偏了重来</a>
+          <a href="#h-6-learn-记教训" class="lv3">6. learn —— 记教训</a>
+          <a href="#h-7-finish-收尾给答案" class="lv3">7. finish —— 收尾给答案</a>
+          <a href="#h-8-split_task-拆长任务" class="lv3">8. split_task —— 拆长任务</a>
+          <a href="#h-六-技能类-2-个" class="lv2">六、技能类（2 个）</a>
+          <a href="#h-1-skill-调现成技能" class="lv3">1. skill —— 调现成技能</a>
+          <a href="#h-2-write_skill-写技能文档" class="lv3">2. write_skill —— 写技能文档</a>
+          <a href="#h-七-版本类-1-个" class="lv2">七、版本类（1 个）</a>
+          <a href="#h-git-安全用-git" class="lv3">git —— 安全用 Git</a>
+          <a href="#h-八-工具与-什么时候别用" class="lv2">八、工具与&quot;什么时候别用&quot;</a>
+          <a href="#h-九-一句话总结" class="lv2">九、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

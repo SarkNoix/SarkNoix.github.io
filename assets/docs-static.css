@@ -1,0 +1,184 @@
+/* 静态知识库页补充样式（配合 assets/docs.css 使用） */
+
+/* 静态文档页：没有顶部 hero，补导航高度 */
+.docs-main--doc {
+  padding-top: calc(var(--nav-h) + 28px);
+}
+
+/* 侧栏里的搜索入口（静态页用链接回到索引页搜索） */
+.side-search-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 4px 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  font-size: .8rem;
+  color: var(--ink-soft);
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.side-search-link svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  stroke: var(--ink-faint);
+}
+.side-search-link:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* TOC 滚动高亮 */
+.toc a.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ===== 知识库索引页 ===== */
+.docs-main--index {
+  padding-top: 10px;
+}
+
+.kb-search {
+  max-width: 680px;
+  margin: 0 0 8px;
+}
+.kb-search .search-box {
+  padding: 0;
+}
+.kb-search .search-box svg {
+  left: 18px;
+  top: 15px;
+  width: 16px;
+  height: 16px;
+}
+.kb-search .search-box input {
+  padding: 12px 16px 12px 44px;
+  border-radius: 14px;
+  font-size: .92rem;
+  background: #fff;
+}
+.kb-search__hint {
+  margin-top: 9px;
+  font-size: .76rem;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+.kb-search__results {
+  margin: 20px 0 6px;
+  padding: 8px 10px 10px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .04);
+}
+.kb-search__results .search-empty {
+  padding: 16px 10px;
+}
+.search-hit .kb-hit-group {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 980px;
+  background: var(--alt);
+  color: var(--ink-soft);
+  font-size: .66rem;
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.kb-section {
+  margin-top: clamp(30px, 4vw, 46px);
+}
+.kb-section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kb-section__head h2 {
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.kb-section__head span {
+  font-size: .74rem;
+  color: var(--ink-faint);
+}
+
+.kb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.kb-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.kb-card:hover {
+  transform: translateY(-2px);
+  border-color: #c9d9ef;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .055);
+}
+.kb-card__no {
+  font-size: .68rem;
+  letter-spacing: .04em;
+  color: var(--ink-faint);
+  font-family: var(--mono);
+}
+.kb-card h3 {
+  margin: 8px 0 6px;
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+}
+.kb-card h3 a:hover {
+  color: var(--blue);
+}
+.kb-card__desc {
+  flex: 1;
+  font-size: .82rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.kb-card__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  font-size: .72rem;
+  color: var(--ink-faint);
+}
+.kb-card__go {
+  flex: none;
+  color: var(--blue);
+  font-size: .78rem;
+  font-weight: 500;
+}
+.kb-card__go:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+  .kb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .kb-grid { grid-template-columns: 1fr; }
+  .docs-main--doc { padding-top: calc(var(--nav-h) + 16px); }
+}
+@media print {
+  .kb-search, .side-search-link { display: none !important; }
+}

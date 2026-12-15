@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Nafx：纯 PowerShell 的本地 AI 助手。不用显卡、不用装 Python，四核 CPU + 8 GB 内存就能跑，数据不出门。" />
+  <meta name="description" content="Nafx：纯 PowerShell 的本地 AI 助手。不用显卡、不用装 Python，四核 CPU + 8 GB 内存就能跑；默认本地运行、数据不出门，接云端接口是可选项。" />
   <title>Nafx — 跑在自己电脑上的 AI 助手</title>
   <style>
     :root {
@@ -676,6 +676,84 @@
       color: rgba(255, 255, 255, .55);
     }
 
+    /* 9 个实测任务明细 */
+    .stats__board {
+      margin-top: clamp(36px, 5vw, 56px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .035);
+      overflow: hidden;
+    }
+    .stats__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 20px;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .stats__head h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+    .stats__head span {
+      font-size: .78rem;
+      color: rgba(255, 255, 255, .45);
+    }
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .93rem;
+    }
+    .stats-table th {
+      padding: 11px 24px;
+      text-align: left;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .42);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .stats-table td {
+      padding: 13px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      color: rgba(255, 255, 255, .86);
+      vertical-align: middle;
+    }
+    .stats-table tr:last-child td { border-bottom: 0; }
+    .stats-table td:nth-child(2) {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #fff;
+    }
+    .stats-table td:nth-child(2) b { color: #8fd3ff; }
+    .stats-table td:nth-child(3) {
+      color: rgba(255, 255, 255, .52);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82rem;
+    }
+    .stats-table td:nth-child(3) .plain {
+      font-family: inherit;
+      letter-spacing: .02em;
+    }
+    .stats__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .02);
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .5);
+    }
+    .stats__meta strong { color: rgba(255, 255, 255, .88); font-weight: 600; }
+
     /* ===== 三卡片 ===== */
     .cards { background: var(--alt); }
     .cards__grid {
@@ -1217,6 +1295,13 @@
       }
       .hero-window__badge { display: none; }
       .stats__grid { grid-template-columns: 1fr; gap: 36px; }
+      .stats__head { padding: 14px 16px; }
+      .stats-table { font-size: .78rem; }
+      .stats-table th { padding: 9px 12px; font-size: .66rem; }
+      .stats-table td { padding: 10px 12px; }
+      .stats-table td:nth-child(2) { font-size: .76rem; }
+      .stats-table td:nth-child(3) { font-size: .7rem; word-break: break-word; }
+      .stats__meta { padding: 12px 16px; font-size: .74rem; }
       .docs-grid { grid-template-columns: 1fr; }
       .doc-tile { min-height: 0; }
       .theme-stage { padding: 14px; border-radius: 20px; }
@@ -1272,7 +1357,7 @@
       <p class="eyebrow reveal">本地 AI 助手 · Windows 原生</p>
       <h1 class="hero__title reveal">一台普通电脑，一个能自己干活的 AI。</h1>
       <p class="hero__sub reveal">
-        Nafx 是跑在你自己电脑上的 AI 助手：纯 PowerShell，不用装 Python、Node 或 Docker；不用显卡，8 GB 内存就能跑，数据不出门。
+        Nafx 是跑在你自己电脑上的 AI 助手：纯 PowerShell，不用装 Python、Node 或 Docker；不用显卡，8 GB 内存就能跑。默认本地运行、数据不出门，接云端接口是可选项。
       </p>
       <div class="hero__actions reveal">
         <a class="btn" href="#promo">看看它能做什么</a>
@@ -1333,7 +1418,7 @@
         <div class="promo__art promo__art--a" aria-hidden="true">
           <div class="mock-top">
             <span class="mock-pill">本地 · llama.cpp 4B</span>
-            <span class="mock-pill mock-pill--ok">免费 · 数据不出门</span>
+            <span class="mock-pill mock-pill--ok">本地运行 · 免费</span>
           </div>
           <p class="mock-prompt">把 data 压缩成 zip</p>
           <div class="mock-steps">
@@ -1505,6 +1590,33 @@
           <span>平均任务耗时 · 9 个实测任务</span>
         </div>
       </div>
+
+      <div class="stats__board reveal">
+        <div class="stats__head">
+          <h3>9 个实测任务，全部做对</h3>
+          <span>i3-10105F · 8 GB 内存 · 无显卡 · 本地 4B 模型</span>
+        </div>
+        <table class="stats-table">
+          <thead>
+            <tr><th>任务</th><th>耗时</th><th>走的路子</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>data 目录里有几个文件</td><td>25 秒</td><td>run_cmd</td></tr>
+            <tr><td>统计各种文件类型各多少个</td><td>31 秒</td><td>skill count_ext</td></tr>
+            <tr><td>订单金额加起来多少</td><td><b>24 秒</b></td><td>skill sum_field</td></tr>
+            <tr><td>test 里有没有重复文件</td><td>43 秒</td><td>skill find_duplicates</td></tr>
+            <tr><td>把 hello.txt 里的 hello 改成 HELLO</td><td>68 秒</td><td>read → replace → read → finish</td></tr>
+            <tr><td>orders.jsonl 有多少行</td><td>43 秒</td><td>run_cmd</td></tr>
+            <tr><td>新建 note.txt 写「你好世界」</td><td>44 秒</td><td>write_file → finish</td></tr>
+            <tr><td>看看有没有特别大的文件</td><td>93 秒</td><td>skill find_large</td></tr>
+            <tr><td>把 data 压缩成 zip</td><td>31 秒</td><td>skill zip_dir</td></tr>
+          </tbody>
+        </table>
+        <div class="stats__meta">
+          <span>最快 <strong>24 秒</strong> · 最慢 <strong>93 秒</strong> · 平均 <strong>45 秒</strong> · <strong>9 / 9 全对</strong></span>
+          <span>2026-11 上旬数据，提示词未精简、未预热；之后同任务从 197 秒降到 56 秒。</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1514,7 +1626,7 @@
       <header class="section-head">
         <p class="eyebrow reveal">知识库</p>
         <h2 class="section-title reveal">把 Nafx 讲透的 15 份文档。</h2>
-        <p class="section-sub reveal">从启动链到源码地图，从工具调用到踩坑复盘——全部内嵌站内，能搜、能读、能导出 PDF。</p>
+        <p class="section-sub reveal">从启动链到源码地图，从工具调用到踩坑复盘——全部预渲染成静态页面，关掉 JS 也能读，能搜、能导出 PDF。</p>
       </header>
 
       <div class="docs-grid">
@@ -1522,28 +1634,28 @@
           <p class="no">01 · 结构与原理</p>
           <h3>架构与启动链</h3>
           <p>双击 Nafx.bat 之后谁先起、谁后起，一个任务从点发送到出结果经历了什么。</p>
-          <a class="link" href="docs.html#doc=01">读 01 →</a>
+          <a class="link" href="docs/01.html">读 01 →</a>
         </article>
 
         <article class="doc-tile reveal">
           <p class="no">03 · 工具与技能</p>
           <h3>工具系统总览</h3>
           <p>66 个工具怎么被模型选中、怎么校验执行，附 5 篇调用详解与实战剧本。</p>
-          <a class="link" href="docs.html#doc=03">读 03 →</a>
+          <a class="link" href="docs/03.html">读 03 →</a>
         </article>
 
         <article class="doc-tile reveal">
           <p class="no">13 · 源码地图</p>
           <h3>哪里能改？</h3>
           <p>按文件逐个说明作用：核心主干、工具链、可归档，想改功能先来这里定位。</p>
-          <a class="link" href="docs.html#doc=13">读 13 →</a>
+          <a class="link" href="docs/13.html">读 13 →</a>
         </article>
 
         <article class="doc-tile reveal">
           <p class="no">11 · 踩坑复盘</p>
           <h3>踩坑与经验教训</h3>
           <p>每一条都对应一次真实翻车：先看数据，再改代码，能直接迁移到别的项目。</p>
-          <a class="link" href="docs.html#doc=11">读 11 →</a>
+          <a class="link" href="docs/11.html">读 11 →</a>
         </article>
       </div>
 
@@ -1665,7 +1777,7 @@
   <footer class="footer">
     <div class="wrap">
       <p class="footer__note">
-        Nafx —— 跑在自己电脑上的 AI 助手。纯 PowerShell，Windows 原生，不用显卡，数据不出门。
+        Nafx —— 跑在自己电脑上的 AI 助手。纯 PowerShell，Windows 原生，不用显卡；默认本地运行、数据不出门，接云端接口是可选项。
       </p>
 
       <div class="footer__cols">

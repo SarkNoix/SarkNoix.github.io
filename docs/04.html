@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>工具调用详解（上）：文件与执行 · Nafx 知识库</title>
+  <meta name="description" content="文件类、执行类工具的用法手册 — Nafx 知识库 · 工具与技能" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link is-active" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>工具与技能</span><span class="sep">/</span><span class="cur">工具调用详解（上）：文件与执行</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="04_%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%A6%E8%A7%A3_%E6%96%87%E4%BB%B6%E4%B8%8E%E6%89%A7%E8%A1%8C.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/04_%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E8%AF%A6%E8%A7%A3_%E6%96%87%E4%BB%B6%E4%B8%8E%E6%89%A7%E8%A1%8C.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：工具与技能</span>
+          <span>约 3,834 字</span>
+          <span>预计阅读 9 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-04-工具调用详解-上-文件类-执行类">04 · 工具调用详解（上）：文件类 + 执行类</h1>
+<blockquote>
+<p>这一篇是&quot;能直接抄&quot;的用法手册。每个工具给出：干什么 / 参数 / 调用示例 / 什么时候别用。
+Nafx 的模型每步只输出一个工具调用，等结果再走下一步。</p>
+</blockquote>
+<hr>
+<h2 id="h-一-调用格式说明">一、调用格式说明</h2>
+<p>模型内部实际输出的是一条 OpenAI 兼容的 function_call：</p>
+<pre><div class="code-head"><span>json</span><button class="code-copy" type="button">复制</button></div><code class="language-json">{
+  &quot;name&quot;: &quot;write_file&quot;,
+  &quot;arguments&quot;: { &quot;path&quot;: &quot;count.txt&quot;, &quot;content&quot;: &quot;订单数：27&quot; }
+}
+</code></pre>
+<p>人看的时候简化成：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>write_file(path=&quot;count.txt&quot;, content=&quot;订单数：27&quot;)
+</code></pre>
+<p><strong>四条通用规则</strong>（来自工具手册）：</p>
+<ol>
+<li>一次一个动作，做完停下等【观察】</li>
+<li>看结果再决定下一步，不要按原计划硬走</li>
+<li>数字必须有出处：写进文件的数字，必须在观察里出现过</li>
+<li>同一个动作不要重复第三次</li>
+</ol>
+<hr>
+<h2 id="h-二-文件类-20-个">二、文件类（20 个）</h2>
+<h3 id="h-1-write_file-新建或整体覆盖">1. write_file —— 新建或整体覆盖</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code> 相对路径，<code>content</code> 完整内容</li>
+<li><strong>何时用</strong>：产生新文件、整份重写</li>
+<li><strong>自动行为</strong>：父目录不存在会自动建</li>
+<li><strong>注意</strong>：覆盖已存在文件会提示；数字必须来自观察</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>write_file(path=&quot;count.txt&quot;, content=&quot;订单数：27&quot;)
+</code></pre>
+<p>模型实际输出的完整 JSON（框架内部会把它整理成这种扁平结构再分发；<code>prompt.md</code> 里要求模型写的是 <code>{&quot;name&quot;:&quot;write_file&quot;,&quot;arguments&quot;:{...}}</code>）：</p>
+<pre><div class="code-head"><span>json</span><button class="code-copy" type="button">复制</button></div><code class="language-json">{&quot;think&quot;:&quot;把查到的结果写进去&quot;,&quot;tool&quot;:&quot;write_file&quot;,&quot;path&quot;:&quot;count.txt&quot;,&quot;content&quot;:&quot;订单数：27&quot;,&quot;find&quot;:&quot;&quot;,&quot;replace&quot;:&quot;&quot;,&quot;command&quot;:&quot;&quot;,&quot;answer&quot;:&quot;&quot;}
+</code></pre>
+<hr>
+<h3 id="h-2-append_file-末尾追加">2. append_file —— 末尾追加</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code> 已存在的文件，<code>content</code> 一行内容</li>
+<li><strong>何时用</strong>：往日志、清单里逐行追加</li>
+<li><strong>注意</strong>：文件不存在会报错，先用 <code>write_file</code> 建</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>append_file(path=&quot;log.txt&quot;, content=&quot;第 2 条：完成&quot;)
+</code></pre>
+<p><strong>什么时候别用</strong>：要改中间某行 → 用 <code>set_line</code> / <code>replace_in_file</code>。</p>
+<hr>
+<h3 id="h-3-set_line-改第-n-行">3. set_line —— 改第 N 行</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code>（行号，写成 <code>4</code>）、<code>content</code>（这一行变成什么）</li>
+<li><strong>何时用</strong>：用户说&quot;把第 4 行改成 X&quot;</li>
+<li><strong>注意</strong>：行号从 1 开始；超过现有行数会报错；正好等于行数+1 等于追加一行</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>set_line(path=&quot;work.txt&quot;, command=&quot;4&quot;, content=&quot;444&quot;)
+</code></pre>
+<blockquote>
+<p>报错提示很贴心：文件不存在时会直接喊&quot;用 write_file，别 make_dir 建同名目录&quot;——这是被小模型坑过才写得出来的文案。</p>
+</blockquote>
+<hr>
+<h3 id="h-4-read_file-读内容">4. read_file —— 读内容</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code></li>
+<li><strong>关键限制</strong>：<strong>只给模型前 550 字符</strong>；&gt; 512KB 只读开头 8 行</li>
+<li><strong>何时用</strong>：要确认文件里到底写了什么</li>
+<li><strong>注意</strong>：不要用它读大文件&quot;通读&quot;，会被截断，应改用 <code>read_lines</code> 或 <code>grep_file</code></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>read_file(path=&quot;data/orders.jsonl&quot;)
+</code></pre>
+<hr>
+<h3 id="h-5-read_lines-按行号读">5. read_lines —— 按行号读</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code>（起始行号）、<code>content</code>（读多少行，默认 40，最多 200）</li>
+<li><strong>何时用</strong>：大文件分段看、只要某几行</li>
+<li><strong>比 read_file 好在</strong>：省 token</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>read_lines(path=&quot;big.log&quot;, command=&quot;100&quot;, content=&quot;20&quot;)
+</code></pre>
+<hr>
+<h3 id="h-6-replace_in_file-替换第一处">6. replace_in_file —— 替换第一处</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>find</code>（原文）、<code>replace</code>（新文）</li>
+<li><strong>何时用</strong>：改文件里某句话</li>
+<li><strong>注意</strong>：精确匹配，找不到就报错，<strong>不会模糊替换</strong></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>replace_in_file(path=&quot;a.txt&quot;, find=&quot;old&quot;, replace=&quot;new&quot;)
+</code></pre>
+<hr>
+<h3 id="h-7-multi_edit-一次改多处">7. multi_edit —— 一次改多处</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、一组 find→replace（按顺序执行）</li>
+<li><strong>何时用</strong>：写代码/改代码要动好几处</li>
+<li><strong>好处</strong>：省掉多次往返（每次往返 = 一次模型调用 ≈ 20 秒）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>multi_edit(path=&quot;app.ps1&quot;, edits=[
+  {&quot;find&quot;:&quot;$a = 1&quot;,&quot;replace&quot;:&quot;$a = 2&quot;},
+  {&quot;find&quot;:&quot;Write-Host &#39;x&#39;&quot;,&quot;replace&quot;:&quot;Write-Output &#39;x&#39;&quot;}
+])
+</code></pre>
+<hr>
+<h3 id="h-8-list_dir-列目录">8. list_dir —— 列目录</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code></li>
+<li><strong>何时用</strong>：真的要看&quot;这个目录里都有什么&quot;</li>
+<li><strong>硬规则</strong>：<strong>找特定文件别用它</strong>，用 <code>run_cmd(command=&quot;dir /b *test*&quot;)</code></li>
+</ul>
+<p><strong>为什么</strong>：<code>list_dir</code> 会把几百个文件名全塞进来，白占上下文；目录很大时直接爆。</p>
+<hr>
+<h3 id="h-9-find_files-按名字找">9. find_files —— 按名字找</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>（从哪找）、<code>command</code>（通配符 <code>*.txt</code>）</li>
+<li><strong>特点</strong>：<strong>会递归</strong>，输出带文件大小</li>
+<li><strong>何时用</strong>：&quot;找一下所有 .log 文件&quot;</li>
+<li><strong>什么时候别用</strong>：只是数个数 → <code>run_cmd(dir /b | find /c /v &quot;&quot;)</code> 更快</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>find_files(path=&quot;.&quot;, command=&quot;*.log&quot;)
+</code></pre>
+<hr>
+<h3 id="h-10-make_dir-建目录">10. make_dir —— 建目录</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>（可多级 <code>a/b/c</code>）</li>
+<li><strong>注意</strong>：<code>write_file</code> 写文件到新目录时会自动建父目录，所以&quot;建目录&quot;往往不必要单独调用</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>make_dir(path=&quot;report/2026-11&quot;)
+</code></pre>
+<hr>
+<h3 id="h-11-delete_path-删除">11. delete_path —— 删除</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code></li>
+<li><strong>行为</strong>：直接 <code>Remove-Item -Recurse -Force</code>，<strong>会连整个目录树一起删</strong></li>
+<li><strong>护栏</strong>：workspace 根目录被保护不许删；删除前会等 180 秒人工确认</li>
+<li><strong>硬规则</strong>：要删东西一律用它，<strong>别用 <code>run_cmd del</code> 绕过</strong>（提示词约束，不是代码约束——见 09 文档 F1）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>delete_path(path=&quot;temp/old.log&quot;)
+</code></pre>
+<hr>
+<h3 id="h-12-move_path-移动-改名">12. move_path —— 移动 / 改名</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code> 源、<code>command</code> 目标</li>
+<li><strong>注意</strong>：目标目录不存在会自动建；<strong>目标已存在会报错</strong>，不会静默覆盖；跨盘移动会变慢（复制+删）</li>
+<li><strong>最常见误用</strong>：用 <code>write_file</code> 当&quot;移动&quot;——<code>write_file</code> 只写内容，源文件不动</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>move_path(path=&quot;a.txt&quot;, command=&quot;archive/a.txt&quot;)
+</code></pre>
+<hr>
+<h3 id="h-13-copy_path-复制">13. copy_path —— 复制</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code> 源、<code>command</code> 目标</li>
+<li><strong>注意</strong>：原文件保留；要移动用 <code>move_path</code></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>copy_path(path=&quot;config.json&quot;, command=&quot;config.backup.json&quot;)
+</code></pre>
+<hr>
+<h3 id="h-14-file_info-看详情">14. file_info —— 看详情</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code></li>
+<li><strong>返回</strong>：文件 → 大小/修改时间/是否只读；目录 → 文件数/总大小</li>
+<li><strong>替代</strong>：<code>run_cmd(dir 文件)</code>，输出更清楚</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>file_info(path=&quot;data/orders.jsonl&quot;)
+</code></pre>
+<hr>
+<h3 id="h-15-grep_file-文件内搜关键词">15. grep_file —— 文件内搜关键词</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code>（关键词）、<code>content</code>（上下文行数 1–5）</li>
+<li>返回行号，命中的行前面标 <code>&gt;</code></li>
+<li><code>path</code> 给目录时跨文件递归搜（关键词仍放 <code>command</code>）</li>
+<li><strong>比 read_file 整读省 token</strong></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>grep_file(path=&quot;app.log&quot;, command=&quot;ERROR&quot;, content=&quot;2&quot;)
+</code></pre>
+<hr>
+<h3 id="h-16-hash_file-算哈希">16. hash_file —— 算哈希</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code></li>
+<li><strong>何时用</strong>：判断两个文件是否完全一样（比 <code>compare_files</code> 更细）</li>
+<li><strong>注意</strong>：大文件较慢</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>hash_file(path=&quot;a.zip&quot;)
+</code></pre>
+<hr>
+<h3 id="h-17-diff_files-两文件逐行比">17. diff_files —— 两文件逐行比</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code>（第二个文件）</li>
+<li><strong>注意</strong>：按行比对，不适合二进制</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>diff_files(path=&quot;a.txt&quot;, command=&quot;a.bak.txt&quot;)
+</code></pre>
+<hr>
+<h3 id="h-18-file_editor-多文件查看-编辑-运行">18. file_editor —— 多文件查看/编辑/运行</h3>
+<ul>
+<li><strong>参数</strong>：<code>action</code> = <code>view</code> / <code>write</code> / <code>replace</code> / <code>append</code> / <code>insert</code> / <code>run</code> / <code>types</code>；多文件用 <code>paths=[&quot;a.ps1&quot;,&quot;b.ps1&quot;]</code></li>
+<li><strong>何时用</strong>：<ul>
+<li><code>view</code>：一次看多个文件（带行号、类型、编辑/运行入口）</li>
+<li><code>run</code>：按后缀运行脚本（<code>.ps1</code>/<code>.py</code>/<code>.js</code>）</li>
+</ul>
+</li>
+<li><strong>模型专用</strong>，是 <code>read_file</code> 的多文件升级版</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>file_editor(action=&quot;view&quot;, paths=[&quot;a.ps1&quot;,&quot;b.ps1&quot;])
+</code></pre>
+<hr>
+<h3 id="h-19-zip_list-看压缩包内容">19. zip_list —— 看压缩包内容</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code></li>
+<li><strong>支持</strong>：zip 系（<code>.zip/.docx/.xlsx/.pptx/.jar/.apk</code>）</li>
+<li><strong>限制</strong>：只列前 40 项；<code>.7z/.rar</code> 不支持列（直接解压）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>zip_list(path=&quot;backup.zip&quot;)
+</code></pre>
+<hr>
+<h3 id="h-20-unzip-解压">20. unzip —— 解压</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code>（目标目录，留空解到同名目录）</li>
+<li><strong>依赖</strong>：<code>.zip</code>/tar 系列不用装；<code>.7z</code>/<code>.rar</code> 要 7-Zip</li>
+<li><strong>顺序</strong>：先 <code>zip_list</code> 看一眼，再解压</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>unzip(path=&quot;data.zip&quot;, command=&quot;data_out&quot;)
+</code></pre>
+<hr>
+<h2 id="h-三-执行类-7-个">三、执行类（7 个）</h2>
+<h3 id="h-1-run_cmd-跑一条-cmd-命令">1. run_cmd —— 跑一条 cmd 命令</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code></li>
+<li><strong>何时用</strong>：一条命令能算完的（<code>dir</code> / <code>find</code> / <code>findstr</code> / <code>type</code>）</li>
+<li><strong>限制</strong>：单条 30 秒超时，输出截到 800 字符</li>
+<li><strong>硬规则</strong>：一条命令能做完就别写脚本</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>run_cmd(command=&quot;dir /b data | find /c /v \&quot;\&quot;&quot;)
+</code></pre>
+<blockquote>
+<p>输出：<code>2</code>（data 目录里有 2 个文件）</p>
+</blockquote>
+<hr>
+<h3 id="h-2-run_ps-跑-powershell-命令">2. run_ps —— 跑 PowerShell 命令</h3>
+<ul>
+<li><strong>参数</strong>：<code>command</code></li>
+<li><strong>何时用</strong>：要算数、处理对象、正则、JSON</li>
+<li><strong>注意</strong>：普通文件操作别用它（有专用工具）</li>
+<li><strong>安全</strong>：走另一张 6 条内联 denylist，<strong>不走</strong> <code>Test-ScriptSafety</code>（这是已知问题 F1）</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>run_ps(command=&quot;Get-ChildItem data | Group-Object Extension | Select-Object Name, Count&quot;)
+</code></pre>
+<hr>
+<h3 id="h-3-run_ps1-跑-ps1-脚本文件">3. run_ps1 —— 跑 .ps1 脚本文件</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>、<code>command</code>（脚本参数）</li>
+<li><strong>安全</strong>：过 <code>Test-ScriptSafety</code>（删盘/关机/改注册表/下载执行会拒）</li>
+<li><strong>硬规则</strong>：要写脚本就用 <code>write_script</code>（写+跑一步完成），别拆成 write_file + run_ps1</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>run_ps1(path=&quot;calc.ps1&quot;, command=&quot;-a 12 -b 3 -op +&quot;)
+</code></pre>
+<hr>
+<h3 id="h-4-run_bat-跑批处理">4. run_bat —— 跑批处理</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code></li>
+<li><strong>注意</strong>：会弹黑窗；建议改用 <code>run_cmd</code></li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>run_bat(path=&quot;setup.bat&quot;)
+</code></pre>
+<hr>
+<h3 id="h-5-run_js-跑-jscript">5. run_js —— 跑 JScript</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code> 或 <code>content</code></li>
+<li><strong>实现</strong>：系统自带 <code>cscript</code> + JScript，<strong>不需要 Node</strong></li>
+<li><strong>限制</strong>：只支持 ES3 老语法，没有 <code>let/const</code>、没有 <code>require</code>、没有 npm 包</li>
+<li><strong>中文脚本</strong>：会自动转 GBK 临时文件</li>
+</ul>
+<pre><div class="code-head"><span>javascript</span><button class="code-copy" type="button">复制</button></div><code class="language-javascript">// 示例：算 1..100 的和
+var s = 0; for (var i = 1; i &lt;= 100; i++) { s += i; } WScript.Echo(s);
+</code></pre>
+<hr>
+<h3 id="h-6-run_python-跑-python">6. run_python —— 跑 Python</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code> 给 <code>.py</code> 文件，或 <code>content</code> 直接给代码</li>
+<li><strong>依赖</strong>：任意 <code>python.exe</code>；没装会报&quot;没找到 Python…用 run_ps 代替&quot;</li>
+<li><strong>环境</strong>：<code>PYTHONIOENCODING</code> 已设 utf-8</li>
+<li><strong>何时用</strong>：复杂计算、解析库多的场景</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>run_python(content=&quot;print(sum(range(1,101)))&quot;)
+</code></pre>
+<hr>
+<h3 id="h-7-write_script-写-ps1-并立刻运行">7. write_script —— 写 .ps1 并立刻运行</h3>
+<ul>
+<li><strong>参数</strong>：<code>path</code>（必须 <code>.ps1</code>）、<code>content</code>（脚本正文）、<code>command</code>（脚本参数，<strong>参数必须写在 command 里</strong>）</li>
+<li><strong>安全</strong>：同样过 <code>Test-ScriptSafety</code>；自带语法检查</li>
+<li><strong>好处</strong>：写 + 跑一步完成，省一次模型往返</li>
+</ul>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>write_script(path=&quot;tool.ps1&quot;, content=&quot;param($a,$b)
+Write-Output ($a+$b)&quot;, command=&quot;-a 12 -b 3&quot;)
+</code></pre>
+<blockquote>
+<p>输出：<code>15</code></p>
+</blockquote>
+<hr>
+<h2 id="h-四-四张-别用错-对照表">四、四张&quot;别用错&quot;对照表</h2>
+<h3 id="h-4-1-想干的活-用哪个">4.1 想干的活 → 用哪个</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>想干的事</th>
+<th>用</th>
+<th>绝对别用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>挪 / 移动 / 重命名</td>
+<td><code>move_path</code></td>
+<td><code>write_file</code></td>
+</tr>
+<tr>
+<td>改文件里的几行</td>
+<td><code>replace_in_file</code> / <code>multi_edit</code> / <code>set_line</code></td>
+<td><code>write_file</code></td>
+</tr>
+<tr>
+<td>末尾追加</td>
+<td><code>append_file</code></td>
+<td><code>write_file</code></td>
+</tr>
+<tr>
+<td>新建文件</td>
+<td><code>write_file</code> / <code>write_script</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>建目录</td>
+<td><code>make_dir</code></td>
+<td><code>run_cmd mkdir</code></td>
+</tr>
+<tr>
+<td>列目录 / 删文件</td>
+<td><code>list_dir</code> / <code>delete_path</code></td>
+<td><code>run_cmd dir</code> / <code>del</code></td>
+</tr>
+<tr>
+<td>看大小</td>
+<td><code>file_info</code></td>
+<td><code>run_cmd dir</code></td>
+</tr>
+<tr>
+<td>查机器配置</td>
+<td><code>sys_info</code></td>
+<td><code>run_cmd wmic</code></td>
+</tr>
+<tr>
+<td>算数 / 处理对象</td>
+<td><code>run_ps</code></td>
+<td><code>run_cmd</code></td>
+</tr>
+<tr>
+<td>今天几号</td>
+<td><code>now</code></td>
+<td>凭记忆猜</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-4-2-命令执行四选一">4.2 命令执行四选一</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用哪个</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数行数、求和、处理文本</td>
+<td><code>run_cmd</code> + <code>find</code> / <code>type</code></td>
+<td>一行搞定，快</td>
+</tr>
+<tr>
+<td>解析 JSON、复杂逻辑</td>
+<td><code>run_ps1</code></td>
+<td>PowerShell 有对象和管道</td>
+</tr>
+<tr>
+<td>需要循环、变量、判断</td>
+<td><code>run_ps1</code> 或 <code>run_bat</code></td>
+<td>别用 <code>run_cmd</code> 硬拼</td>
+</tr>
+<tr>
+<td>系统自带老命令（dir/copy）</td>
+<td><code>run_cmd</code></td>
+<td>直接可用</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-4-3-路径写法">4.3 路径写法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data/x.txt</code></td>
+<td>✅ 推荐，正斜杠最稳</td>
+</tr>
+<tr>
+<td><code>data\x.txt</code></td>
+<td>✅ 也行</td>
+</tr>
+<tr>
+<td><code>C:\Windows\win.ini</code></td>
+<td>❌ 被沙箱拒（除非 <code>allowAnyPath=true</code>）</td>
+</tr>
+<tr>
+<td><code>data/x.txt </code>（带尾空格）</td>
+<td>❌ 会找不到</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-4-4-会卡死的命令-禁止">4.4 会卡死的命令（禁止）</h3>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>Read-Host      pause      timeout /t -1      more
+</code></pre>
+<p>这些会等人按键，30 秒超时后任务失败。</p>
+<hr>
+<h2 id="h-五-一句话总结">五、一句话总结</h2>
+<blockquote>
+<p><strong>文件类工具的核心是&quot;别拿一个工具干另一个工具的活&quot;；执行类工具的核心是&quot;能用一条命令就别写脚本&quot;。</strong>
+这两条守住了，4B 模型的错误率会下降一大半。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="03.html"><span>← 上一篇</span><strong>工具系统总览</strong></a>
+        <a class="pager-link pager-link--next" href="05.html"><span>下一篇 →</span><strong>工具调用详解（下）：系统 / 网络 / 数据</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-调用格式说明" class="lv2">一、调用格式说明</a>
+          <a href="#h-二-文件类-20-个" class="lv2">二、文件类（20 个）</a>
+          <a href="#h-1-write_file-新建或整体覆盖" class="lv3">1. write_file —— 新建或整体覆盖</a>
+          <a href="#h-2-append_file-末尾追加" class="lv3">2. append_file —— 末尾追加</a>
+          <a href="#h-3-set_line-改第-n-行" class="lv3">3. set_line —— 改第 N 行</a>
+          <a href="#h-4-read_file-读内容" class="lv3">4. read_file —— 读内容</a>
+          <a href="#h-5-read_lines-按行号读" class="lv3">5. read_lines —— 按行号读</a>
+          <a href="#h-6-replace_in_file-替换第一处" class="lv3">6. replace_in_file —— 替换第一处</a>
+          <a href="#h-7-multi_edit-一次改多处" class="lv3">7. multi_edit —— 一次改多处</a>
+          <a href="#h-8-list_dir-列目录" class="lv3">8. list_dir —— 列目录</a>
+          <a href="#h-9-find_files-按名字找" class="lv3">9. find_files —— 按名字找</a>
+          <a href="#h-10-make_dir-建目录" class="lv3">10. make_dir —— 建目录</a>
+          <a href="#h-11-delete_path-删除" class="lv3">11. delete_path —— 删除</a>
+          <a href="#h-12-move_path-移动-改名" class="lv3">12. move_path —— 移动 / 改名</a>
+          <a href="#h-13-copy_path-复制" class="lv3">13. copy_path —— 复制</a>
+          <a href="#h-14-file_info-看详情" class="lv3">14. file_info —— 看详情</a>
+          <a href="#h-15-grep_file-文件内搜关键词" class="lv3">15. grep_file —— 文件内搜关键词</a>
+          <a href="#h-16-hash_file-算哈希" class="lv3">16. hash_file —— 算哈希</a>
+          <a href="#h-17-diff_files-两文件逐行比" class="lv3">17. diff_files —— 两文件逐行比</a>
+          <a href="#h-18-file_editor-多文件查看-编辑-运行" class="lv3">18. file_editor —— 多文件查看/编辑/运行</a>
+          <a href="#h-19-zip_list-看压缩包内容" class="lv3">19. zip_list —— 看压缩包内容</a>
+          <a href="#h-20-unzip-解压" class="lv3">20. unzip —— 解压</a>
+          <a href="#h-三-执行类-7-个" class="lv2">三、执行类（7 个）</a>
+          <a href="#h-1-run_cmd-跑一条-cmd-命令" class="lv3">1. run_cmd —— 跑一条 cmd 命令</a>
+          <a href="#h-2-run_ps-跑-powershell-命令" class="lv3">2. run_ps —— 跑 PowerShell 命令</a>
+          <a href="#h-3-run_ps1-跑-ps1-脚本文件" class="lv3">3. run_ps1 —— 跑 .ps1 脚本文件</a>
+          <a href="#h-4-run_bat-跑批处理" class="lv3">4. run_bat —— 跑批处理</a>
+          <a href="#h-5-run_js-跑-jscript" class="lv3">5. run_js —— 跑 JScript</a>
+          <a href="#h-6-run_python-跑-python" class="lv3">6. run_python —— 跑 Python</a>
+          <a href="#h-7-write_script-写-ps1-并立刻运行" class="lv3">7. write_script —— 写 .ps1 并立刻运行</a>
+          <a href="#h-四-四张-别用错-对照表" class="lv2">四、四张&quot;别用错&quot;对照表</a>
+          <a href="#h-4-1-想干的活-用哪个" class="lv3">4.1 想干的活 → 用哪个</a>
+          <a href="#h-4-2-命令执行四选一" class="lv3">4.2 命令执行四选一</a>
+          <a href="#h-4-3-路径写法" class="lv3">4.3 路径写法</a>
+          <a href="#h-4-4-会卡死的命令-禁止" class="lv3">4.4 会卡死的命令（禁止）</a>
+          <a href="#h-五-一句话总结" class="lv2">五、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

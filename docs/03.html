@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>工具系统总览 · Nafx 知识库</title>
+  <meta name="description" content="66 个工具如何被选中、校验与执行 — Nafx 知识库 · 工具与技能" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="../assets/docs.css" />
+  <link rel="stylesheet" href="../assets/docs-static.css" />
+</head>
+<body class="doc-page">
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html">Nafx</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="../index.html#promo">产品</a>
+      <a href="../index.html#feature">特性</a>
+      <a href="../index.html#data">数据</a>
+      <a href="../index.html#themes">主题</a>
+      <a href="../docs.html" class="is-current">知识库</a>
+      <a href="../index.html#cta">上手</a>
+    </nav>
+    <a class="nav__join" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+  </header>
+
+  <main class="docs-main docs-main--doc">
+    <div class="wrap docs-layout">
+      <div class="sidebar-mask" id="sideMask"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="文档目录">
+        <a class="side-search-link" href="../docs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <span>搜索 / 返回知识库首页</span>
+        </a>
+        <div class="side-group"><div class="side-group__title">入门</div><a class="side-link" href="readme.html"><span class="no">导</span><span>知识库导读</span></a><a class="side-link" href="00.html"><span class="no">00</span><span>索引与全景</span></a><a class="side-link" href="12.html"><span class="no">12</span><span>速查卡</span></a></div><div class="side-group"><div class="side-group__title">结构与原理</div><a class="side-link" href="01.html"><span class="no">01</span><span>架构与启动链</span></a><a class="side-link" href="02.html"><span class="no">02</span><span>运行时机制：上下文与记忆</span></a><a class="side-link" href="07.html"><span class="no">07</span><span>PowerShell 在 Nafx 中的作用</span></a><a class="side-link" href="13.html"><span class="no">13</span><span>源码文件地图</span></a></div><div class="side-group"><div class="side-group__title">工具与技能</div><a class="side-link is-active" href="03.html"><span class="no">03</span><span>工具系统总览</span></a><a class="side-link" href="04.html"><span class="no">04</span><span>工具调用详解（上）：文件与执行</span></a><a class="side-link" href="05.html"><span class="no">05</span><span>工具调用详解（下）：系统 / 网络 / 数据</span></a><a class="side-link" href="06.html"><span class="no">06</span><span>工具调用实战剧本</span></a><a class="side-link" href="08.html"><span class="no">08</span><span>技能库与流程模板</span></a></div><div class="side-group"><div class="side-group__title">排障与安全</div><a class="side-link" href="09.html"><span class="no">09</span><span>安全边界与风险清单</span></a><a class="side-link" href="10.html"><span class="no">10</span><span>配置参数与运维手册</span></a><a class="side-link" href="11.html"><span class="no">11</span><span>踩坑与经验教训</span></a></div>
+        <div class="side-hint">
+          <b>想动手改点东西？</b>
+          <a href="10.html">配置参数与运维 → 10</a>
+          <a href="13.html">源码文件地图 → 13</a>
+          <a href="11.html">踩坑与经验教训 → 11</a>
+        </div>
+      </aside>
+
+      <div class="doc-shell">
+        <div class="docs-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button class="sidebar-toggle" id="sideToggle" type="button" aria-label="打开目录">☰ 目录</button>
+            <nav class="crumbs" aria-label="面包屑">
+              <a href="../docs.html">知识库</a><span class="sep">/</span><span>工具与技能</span><span class="sep">/</span><span class="cur">工具系统总览</span>
+            </nav>
+          </div>
+          <div class="doc-actions">
+            <button class="doc-btn doc-btn--primary" type="button" onclick="window.print()">导出 PDF</button>
+            <a class="doc-btn" href="03_%E5%B7%A5%E5%85%B7%E7%B3%BB%E7%BB%9F%E6%80%BB%E8%A7%88.md" download>下载 Markdown</a>
+            <a class="doc-btn" href="https://github.com/SarkNoix/SarkNoix.github.io/blob/main/docs/03_%E5%B7%A5%E5%85%B7%E7%B3%BB%E7%BB%9F%E6%80%BB%E8%A7%88.md" target="_blank" rel="noopener">GitHub 原文</a>
+          </div>
+        </div>
+
+        <div class="doc-info">
+          <span>分区：工具与技能</span>
+          <span>约 3,306 字</span>
+          <span>预计阅读 8 分钟</span>
+          <span>最后整理：2026-11-30</span>
+        </div>
+
+        <article class="doc-card">
+          <div class="md-body" id="article">
+<h1 id="h-03-工具系统总览">03 · 工具系统总览</h1>
+<blockquote>
+<p>Nafx 有 <strong>67 个工具 schema</strong>，<code>tools.ps1</code> 实际分发 <strong>66 个分支</strong>（<code>finish</code> 由主循环单独处理）。
+这一篇讲清楚：工具是怎么被&quot;选中&quot;的、被&quot;执行&quot;的、参数长什么样、怎么分类。</p>
+</blockquote>
+<hr>
+<h2 id="h-一-四道关卡-一个-tool_call-要过几关">一、四道关卡：一个 tool_call 要过几关</h2>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>模型输出 tool_call
+   ↓
+【第 1 关】schema 校验    tools-schema.json 里必须有这个名字、必填参数齐全
+   ↓
+【第 2 关】意图裁剪        本轮只发了 12–16 个工具，不在列表里的调不了
+   ↓
+【第 3 关】路径沙箱        Resolve-AiPath / Test-IsProtectedPath 判断能不能碰这个路径
+   ↓
+【第 4 关】脚本安全        write_script / run_ps1 过 Test-ScriptSafety
+   ↓
+真正执行 → 结果截断到 maxOutputChars（默认 800 字符）→ 回填【观察】
+</code></pre>
+<p><strong>第 2 关是最容易被忽视的</strong>：不是&quot;67 个工具随时可用&quot;，而是&quot;每轮只发你该用的那几个&quot;。这让模型选错的概率大幅下降。</p>
+<hr>
+<h2 id="h-二-统一参数约定-6-个字段打天下">二、统一参数约定：6 个字段打天下</h2>
+<p>这是 Nafx 工具设计里最聪明的一点——<strong>所有工具共用同一套参数名</strong>，模型不用记 67 套签名。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>通用含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>path</code></td>
+<td>主体对象：文件路径 / 目录 / 网址 / 源路径</td>
+<td><code>&quot;data/x.txt&quot;</code></td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td>第二个参数：行号 / 通配符 / 目标路径 / 模式 / 搜索关键词</td>
+<td><code>&quot;4&quot;</code>、<code>&quot;*.txt&quot;</code>、<code>&quot;b.txt&quot;</code></td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>要写入 / 追加的内容</td>
+<td><code>&quot;你好世界&quot;</code></td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>要查找的原文（配合 <code>replace</code>）</td>
+<td><code>&quot;old&quot;</code></td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td>替换成什么</td>
+<td><code>&quot;new&quot;</code></td>
+</tr>
+<tr>
+<td><code>answer</code></td>
+<td>最终答案（只给 <code>finish</code>）</td>
+<td><code>&quot;共 27 条&quot;</code></td>
+</tr>
+</tbody></table></div>
+<p>还有两个只出现在思考类工具里的字段：</p>
+<ul>
+<li><code>think</code>（部分工具里的推理字段）：把推理写给模型自己看</li>
+<li>实际 schema 里 <code>think</code> / <code>plan</code> / <code>note</code> / <code>say</code> / <code>finish</code> 把正文放 <code>content</code> 或 <code>answer</code></li>
+</ul>
+<p><strong>这叫&quot;参数扁平化&quot;</strong>：不搞嵌套对象、不搞数组参数（除了 <code>multi_edit</code> 的 edits），因为 4B 模型写嵌套 JSON 的出错率高得离谱。</p>
+<hr>
+<h2 id="h-三-67-个工具分类总表">三、67 个工具分类总表</h2>
+<p>按面板&quot;工具&quot;侧栏的 9 组分类。</p>
+<h3 id="h-3-1-文件-20-个">3.1 文件（20 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+<th>关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>write_file</code></td>
+<td>新建 / 整体覆盖写文本</td>
+<td><code>path</code>, <code>content</code></td>
+</tr>
+<tr>
+<td><code>append_file</code></td>
+<td>末尾追加，不动原文</td>
+<td><code>path</code>, <code>content</code></td>
+</tr>
+<tr>
+<td><code>read_file</code></td>
+<td>读整个文件（只给前 550 字符）</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>read_lines</code></td>
+<td>读指定行范围</td>
+<td><code>path</code>, <code>command</code>（行范围）</td>
+</tr>
+<tr>
+<td><code>set_line</code></td>
+<td>改第 N 行</td>
+<td><code>path</code>, <code>command</code>（行号）, <code>content</code></td>
+</tr>
+<tr>
+<td><code>replace_in_file</code></td>
+<td>替换第一处文字</td>
+<td><code>path</code>, <code>find</code>, <code>replace</code></td>
+</tr>
+<tr>
+<td><code>multi_edit</code></td>
+<td>一次改多处</td>
+<td><code>path</code>, edits 数组</td>
+</tr>
+<tr>
+<td><code>list_dir</code></td>
+<td>列目录（不递归）</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>find_files</code></td>
+<td>按通配符递归找文件</td>
+<td><code>path</code>, <code>command</code>（<code>*.txt</code>）</td>
+</tr>
+<tr>
+<td><code>make_dir</code></td>
+<td>建目录（含多级）</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>delete_path</code></td>
+<td>删文件/目录（递归，需确认）</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>move_path</code></td>
+<td>移动 / 改名</td>
+<td><code>path</code> 源, <code>command</code> 目标</td>
+</tr>
+<tr>
+<td><code>copy_path</code></td>
+<td>复制</td>
+<td><code>path</code> 源, <code>command</code> 目标</td>
+</tr>
+<tr>
+<td><code>file_info</code></td>
+<td>大小 / 时间 / 只读</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>grep_file</code></td>
+<td>文件内搜关键词</td>
+<td><code>path</code>, <code>find</code></td>
+</tr>
+<tr>
+<td><code>hash_file</code></td>
+<td>算 MD5/SHA</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>diff_files</code></td>
+<td>两文件逐行比</td>
+<td><code>path</code>, <code>command</code>（第二个文件）</td>
+</tr>
+<tr>
+<td><code>file_editor</code></td>
+<td>多文件查看/编辑/运行</td>
+<td><code>action</code> = view/edit/run</td>
+</tr>
+<tr>
+<td><code>zip_list</code></td>
+<td>不解压看压缩包内容</td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>unzip</code></td>
+<td>解压（zip/tar/gz/7z/rar）</td>
+<td><code>path</code>, <code>command</code>（目标目录）</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-3-2-执行-7-个">3.2 执行（7 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run_cmd</code></td>
+<td>跑一条 cmd 命令</td>
+<td>30 秒超时，输出截 800 字符</td>
+</tr>
+<tr>
+<td><code>run_ps</code></td>
+<td>跑 PowerShell 命令</td>
+<td>同上；有内联 denylist</td>
+</tr>
+<tr>
+<td><code>run_ps1</code></td>
+<td>跑 <code>.ps1</code> 脚本文件</td>
+<td>过 <code>Test-ScriptSafety</code></td>
+</tr>
+<tr>
+<td><code>run_bat</code></td>
+<td>跑 <code>.bat</code> / <code>.cmd</code></td>
+<td>会弹黑窗，建议用 <code>run_cmd</code></td>
+</tr>
+<tr>
+<td><code>run_js</code></td>
+<td>跑 JScript（系统 cscript）</td>
+<td>只支持 ES3，无 Node</td>
+</tr>
+<tr>
+<td><code>run_python</code></td>
+<td>跑 Python 文件或代码</td>
+<td>需要 python</td>
+</tr>
+<tr>
+<td><code>write_script</code></td>
+<td>写 <code>.ps1</code> 并立刻运行</td>
+<td>一步到位，自带语法检查</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-3-3-系统-11-个">3.3 系统（11 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sys_info</code></td>
+<td>CPU 核数 / 内存 / 磁盘</td>
+</tr>
+<tr>
+<td><code>ps</code></td>
+<td>进程列表（按内存排序）</td>
+</tr>
+<tr>
+<td><code>kill_process</code></td>
+<td>结束进程（保护进程会被拒）</td>
+</tr>
+<tr>
+<td><code>open_app</code></td>
+<td>打开程序或文件（要桌面会话）</td>
+</tr>
+<tr>
+<td><code>clipboard</code></td>
+<td>读写剪贴板（要桌面会话）</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>托盘气泡提醒（5 秒、250 字）</td>
+</tr>
+<tr>
+<td><code>env_get</code></td>
+<td>查环境变量</td>
+</tr>
+<tr>
+<td><code>install</code></td>
+<td>winget 搜/装软件（要 winget + 联网）</td>
+</tr>
+<tr>
+<td><code>now</code></td>
+<td>当前日期时间（模型不知道今天几号，必须用它）</td>
+</tr>
+<tr>
+<td><code>date_calc</code></td>
+<td>日期加减 / 相差</td>
+</tr>
+<tr>
+<td><code>unit_convert</code></td>
+<td>单位换算（长度/重量/温度/存储）</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-3-4-网络-11-个">3.4 网络（11 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+<th>依赖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>web_search</code></td>
+<td>抓 Bing 结果页</td>
+<td>联网，被反爬会返回空</td>
+</tr>
+<tr>
+<td><code>web_fetch</code></td>
+<td>抓网页正文转文本</td>
+<td>联网，不执行 JS</td>
+</tr>
+<tr>
+<td><code>download_file</code></td>
+<td>按 URL 下文件</td>
+<td>联网，无登录态</td>
+</tr>
+<tr>
+<td><code>http_request</code></td>
+<td>调接口（6 种方法）</td>
+<td>联网，60 秒超时</td>
+</tr>
+<tr>
+<td><code>net_http</code></td>
+<td>调接口，<strong>允许本机/内网</strong>，可走代理</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>net_proxy</code></td>
+<td>本机 HTTP 调试代理（127.0.0.1）</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>net_capture</code></td>
+<td>抓包存 pcapng</td>
+<td>系统 <code>pktmon</code> + <strong>管理员</strong></td>
+</tr>
+<tr>
+<td><code>net_packets</code></td>
+<td>看 pcapng 里的具体包</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>net_rewrite</code></td>
+<td>改 HTTP 请求包并 TCP 重放</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>net_send</code></td>
+<td>发 TCP/UDP 裸包</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>net_ports</code></td>
+<td>查本机端口监听/连接</td>
+<td>无</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-3-5-数据-2-个">3.5 数据（2 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>json_format</code></td>
+<td>美化（pretty）或压缩（compact）JSON</td>
+</tr>
+<tr>
+<td><code>csv_preview</code></td>
+<td>看 CSV 列名 + 前 N 行</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-3-6-文档-查询-5-个">3.6 文档 / 查询（5 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+<th>依赖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>help</code></td>
+<td>查 Nafx 自己的工具手册</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>syshelp</code></td>
+<td>查本机 <code>Get-Help</code> / 命令 <code>/?</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>win_doc</code></td>
+<td>查微软官方文档</td>
+<td>联网</td>
+</tr>
+<tr>
+<td><code>project_doc</code></td>
+<td>读 <code>agent/project.md</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>pdf_read</code></td>
+<td>读 PDF 文字层（默认前 8 页）</td>
+<td>python + pypdf</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-3-7-流程-思考-8-个">3.7 流程 / 思考（8 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+<th>用户看得见？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>think</code></td>
+<td>心里规划（新任务第一个动作）</td>
+<td>看不见</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td>列计划，拆步骤</td>
+<td>看得见</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>进度播报，说完立刻继续</td>
+<td>看得见</td>
+</tr>
+<tr>
+<td><code>say</code></td>
+<td>提问，<strong>会卡住等你回答</strong>（60 秒）</td>
+<td>看得见</td>
+</tr>
+<tr>
+<td><code>rethink</code></td>
+<td>走偏了重来，清空当前推理</td>
+<td>看得见</td>
+</tr>
+<tr>
+<td><code>learn</code></td>
+<td>记教训（写进经验库）</td>
+<td>看不见</td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td>收尾并给最终答案</td>
+<td>看得见（结论）</td>
+</tr>
+<tr>
+<td><code>split_task</code></td>
+<td>把长任务拆成 2–4 片顺序跑</td>
+<td>看得见</td>
+</tr>
+</tbody></table></div>
+<p>**&quot;四张嘴别混&quot;**是这里最重要的一条纪律：</p>
+<ul>
+<li><code>think</code> = 心里规划，用户看不见</li>
+<li><code>note</code> = 进度播报，看得见、不等回答</li>
+<li><code>say</code> = 提问，看得见、<strong>会等 60 秒</strong></li>
+<li><code>finish</code> = 最终答案，<strong>结论只给 finish</strong></li>
+</ul>
+<h3 id="h-3-8-技能-2-个">3.8 技能（2 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>skill</code></td>
+<td>调 <code>skills/</code> 里的现成脚本（先 <code>skill(command=&quot;list&quot;)</code>）</td>
+</tr>
+<tr>
+<td><code>write_skill</code></td>
+<td>把一套做法写成技能文档</td>
+</tr>
+</tbody></table></div>
+<h3 id="h-3-9-版本-1-个">3.9 版本（1 个）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>一句话</th>
+<th>护栏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>git</code></td>
+<td>在 workspace 或指定目录用 Git</td>
+<td>没明确要求不许 init/commit/push</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-四-按依赖分四级-来自-工具与能力边界">四、按依赖分四级（来自《工具与能力边界》）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>级别</th>
+<th>含义</th>
+<th>代表工具</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A 级</strong></td>
+<td>开箱即用，Windows 自带、不联网</td>
+<td>全部文件工具、<code>run_cmd/run_ps</code>、<code>sys_info</code>、<code>skill</code></td>
+</tr>
+<tr>
+<td><strong>B 级</strong></td>
+<td>要联网，不需 key</td>
+<td><code>web_search</code>、<code>web_fetch</code>、<code>http_request</code>、<code>download_file</code></td>
+</tr>
+<tr>
+<td><strong>C 级</strong></td>
+<td>要额外装东西</td>
+<td><code>run_python</code>（python）、<code>pdf_read</code>（pypdf）、<code>unzip</code>（7z/rar 要 7-Zip）、<code>install</code>（winget）</td>
+</tr>
+<tr>
+<td><strong>D 级</strong></td>
+<td>要有人坐在桌面前</td>
+<td><code>open_app</code>、<code>clipboard</code>、<code>notify</code>、<code>kill_process</code></td>
+</tr>
+</tbody></table></div>
+<p>C 级没装东西时会<strong>明确报错，不会假装成功</strong>——这是刻意的设计。</p>
+<hr>
+<h2 id="h-五-工具选错的代价-真实数据">五、工具选错的代价（真实数据）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>错误选择</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用 <code>list_dir</code> 列几百个文件</td>
+<td>直接爆上下文，任务失败</td>
+</tr>
+<tr>
+<td>用 <code>write_file</code> 改文件</td>
+<td>原文被整份冲掉</td>
+</tr>
+<tr>
+<td>用 <code>write_file</code> 做&quot;移动&quot;</td>
+<td>源文件没动，多出一份副本</td>
+</tr>
+<tr>
+<td>用 <code>run_cmd dir</code> 代替 <code>file_info</code></td>
+<td>输出一堆用不上的列</td>
+</tr>
+<tr>
+<td>用 <code>run_cmd wmic</code> 查配置</td>
+<td>慢且格式乱，<code>sys_info</code> 一行搞定</td>
+</tr>
+<tr>
+<td>拿 <code>count_ext</code> 去数订单</td>
+<td>技能名硬套，结果全错</td>
+</tr>
+<tr>
+<td>一次配发 &gt; 15 个工具</td>
+<td>上下文被工具定义吃光</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h-六-怎么知道该用哪个">六、怎么知道该用哪个</h2>
+<p>三条路径，按成本从低到高：</p>
+<ol>
+<li><strong><code>agent/flows.json</code> 的 cheatsheet</strong>：14 条流程，每条都写了&quot;这种情况用什么命令&quot;（见 08 文档）</li>
+<li><strong><code>agent/工具手册.md</code> 的 30 秒速查表</strong>：按&quot;你听到的&quot; → &quot;你要做的&quot; → &quot;典型动作&quot;对照</li>
+<li><strong><code>help(command=&quot;工具名&quot;)</code></strong>：拿不准就查</li>
+</ol>
+<hr>
+<h2 id="h-七-一句话总结">七、一句话总结</h2>
+<blockquote>
+<p><strong>67 个工具不是让你&quot;什么都能干&quot;，而是让模型&quot;不用想就知道该干哪个&quot;。</strong>
+统一参数名 + 按意图裁剪 + 明确的&quot;什么时候别用&quot;，才是这套工具系统真正的设计。</p>
+</blockquote>
+
+          </div>
+        </article>
+
+        <nav class="doc-pager" aria-label="上下篇">
+        <a class="pager-link" href="13.html"><span>← 上一篇</span><strong>源码文件地图</strong></a>
+        <a class="pager-link pager-link--next" href="04.html"><span>下一篇 →</span><strong>工具调用详解（上）：文件与执行</strong></a>
+      </nav>
+      </div>
+
+      <aside class="toc" id="toc" aria-label="本页目录">
+        <div class="toc__title">本页目录</div>
+        <div id="tocList">
+          <a href="#h-一-四道关卡-一个-tool_call-要过几关" class="lv2">一、四道关卡：一个 tool_call 要过几关</a>
+          <a href="#h-二-统一参数约定-6-个字段打天下" class="lv2">二、统一参数约定：6 个字段打天下</a>
+          <a href="#h-三-67-个工具分类总表" class="lv2">三、67 个工具分类总表</a>
+          <a href="#h-3-1-文件-20-个" class="lv3">3.1 文件（20 个）</a>
+          <a href="#h-3-2-执行-7-个" class="lv3">3.2 执行（7 个）</a>
+          <a href="#h-3-3-系统-11-个" class="lv3">3.3 系统（11 个）</a>
+          <a href="#h-3-4-网络-11-个" class="lv3">3.4 网络（11 个）</a>
+          <a href="#h-3-5-数据-2-个" class="lv3">3.5 数据（2 个）</a>
+          <a href="#h-3-6-文档-查询-5-个" class="lv3">3.6 文档 / 查询（5 个）</a>
+          <a href="#h-3-7-流程-思考-8-个" class="lv3">3.7 流程 / 思考（8 个）</a>
+          <a href="#h-3-8-技能-2-个" class="lv3">3.8 技能（2 个）</a>
+          <a href="#h-3-9-版本-1-个" class="lv3">3.9 版本（1 个）</a>
+          <a href="#h-四-按依赖分四级-来自-工具与能力边界" class="lv2">四、按依赖分四级（来自《工具与能力边界》）</a>
+          <a href="#h-五-工具选错的代价-真实数据" class="lv2">五、工具选错的代价（真实数据）</a>
+          <a href="#h-六-怎么知道该用哪个" class="lv2">六、怎么知道该用哪个</a>
+          <a href="#h-七-一句话总结" class="lv2">七、一句话总结</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <nav aria-label="页脚导航">
+        <a href="../index.html">官网首页</a>
+        <a href="../about.html">关于作者</a>
+        <a href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">Nafx 仓库</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var sidebar = document.getElementById('sidebar');
+      var sideMask = document.getElementById('sideMask');
+      var sideToggle = document.getElementById('sideToggle');
+      if (sideToggle) sideToggle.addEventListener('click', function () {
+        sidebar.classList.add('is-open'); sideMask.classList.add('is-open');
+      });
+      if (sideMask) sideMask.addEventListener('click', function () {
+        sidebar.classList.remove('is-open'); sideMask.classList.remove('is-open');
+      });
+
+      // 复制代码
+      document.querySelectorAll('.code-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pre = btn.closest('pre');
+          var code = pre ? pre.querySelector('code') : null;
+          var txt = (code || pre || {}).innerText || '';
+          var done = function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () {});
+          }
+        });
+      });
+
+      // TOC 滚动高亮（渐进增强）
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.classList.remove('is-active'); });
+            var a = map[en.target.id];
+            if (a) a.classList.add('is-active');
+          });
+        }, { rootMargin: '-60px 0px -75% 0px' });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // 导航栏滚动状态
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        if (nav) nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 8);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
