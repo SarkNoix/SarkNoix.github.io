@@ -145,11 +145,6 @@
     .hero .eyebrow { margin-bottom: 18px; }
 
     /* ===== 液态玻璃艺术字 Nafx ===== */
-    @property --write {
-      syntax: "<number>";
-      inherits: false;
-      initial-value: 1.2;
-    }
     .glass-mark {
       --mx: 0;
       --my: 0;
@@ -237,17 +232,10 @@
     }
 
     .gm-letter {
-      --write: 1.2;
       position: relative;
       display: inline-block;
       padding: 0 .015em .04em;
       color: transparent;
-      -webkit-mask-image: linear-gradient(90deg,
-        #000 calc(var(--write) * 100% - 6%),
-        transparent calc(var(--write) * 100% - 1%));
-      mask-image: linear-gradient(90deg,
-        #000 calc(var(--write) * 100% - 6%),
-        transparent calc(var(--write) * 100% - 1%));
       background-image: linear-gradient(155deg,
         rgba(255, 255, 255, .96) 0%,
         var(--c1) 24%,
@@ -265,20 +253,11 @@
       translate: calc(var(--mx) * var(--d) * 1px) calc(var(--my) * var(--d) * 1px);
       transition: translate .25s ease-out;
       animation:
+        gm-fade .85s var(--ease) both,
         gm-breathe var(--dur, 5.4s) ease-in-out infinite,
         gm-flow 7.8s ease-in-out infinite;
       animation-delay:
-        calc(var(--i) * -1.15s),
-        calc(var(--i) * -.8s);
-    }
-    .glass-mark.is-writing .gm-letter {
-      --write: 0;
-      animation:
-        gm-write var(--wdur, .7s) linear both,
-        gm-breathe var(--dur, 5.4s) ease-in-out infinite,
-        gm-flow 7.8s ease-in-out infinite;
-      animation-delay:
-        var(--wdelay, 0s),
+        calc(var(--i) * .09s + .08s),
         calc(var(--i) * -1.15s),
         calc(var(--i) * -.8s);
     }
@@ -348,38 +327,9 @@
       animation: gm-ripple .85s cubic-bezier(.2, .7, .2, 1);
     }
 
-    /* 跟着笔画走的发光笔尖 */
-    .gm-nib {
-      --nib-color: #4aa3ff;
-      --nib-glow: rgba(74, 163, 255, .75);
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 26px;
-      height: 26px;
-      margin: -13px 0 0 -13px;
-      border-radius: 50%;
-      background: radial-gradient(circle,
-        #fff 0 22%,
-        rgba(255, 255, 255, .92) 38%,
-        var(--nib-color) 62%,
-        transparent 78%);
-      box-shadow:
-        0 0 18px 6px var(--nib-glow),
-        0 0 42px 14px rgba(255, 255, 255, .35);
-      filter: saturate(1.15);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .25s var(--ease);
-      z-index: 6;
-    }
-    .glass-mark.is-writing .gm-nib {
-      opacity: 1;
-    }
-
-    @keyframes gm-write {
-      from { --write: 0; }
-      to { --write: 1.16; }
+    @keyframes gm-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
     @keyframes gm-breathe {
       0%, 100% { transform: translateY(0) rotate(calc((var(--i) - 1.5) * .5deg)) scale(1, 1); }
@@ -1628,7 +1578,6 @@
           <i class="gm-orb gm-orb--x"></i>
         </div>
         <div class="gm-word" aria-hidden="true">
-          <span class="gm-nib"></span>
           <span class="gm-letter gm-letter--n" data-char="N" style="--i:0">N</span>
           <span class="gm-letter gm-letter--a" data-char="a" style="--i:1">a</span>
           <span class="gm-letter gm-letter--f" data-char="f" style="--i:2">f</span>
@@ -2158,85 +2107,13 @@
       }
       setTheme('dark');
 
-      // 液态玻璃艺术字：拟手写开场、鼠标倾斜/视差、点击重写并漾开光波
+      // 液态玻璃艺术字：进场、鼠标倾斜/视差、点击光波
       var glassMark = doc.getElementById('glassMark');
       if (glassMark) {
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var gx = 0, gy = 0, glassRaf = 0;
-        var gmWord = glassMark.querySelector('.gm-word');
-        var gmLetters = Array.prototype.slice.call(glassMark.querySelectorAll('.gm-letter'));
-        var gmNib = glassMark.querySelector('.gm-nib');
-        var nibRaf = 0;
-        var writeTimer = 0;
-        var NIB_COLORS = [
-          { c: '#4aa3ff', g: 'rgba(74, 163, 255, .75)' },
-          { c: '#ff6b86', g: 'rgba(255, 107, 134, .75)' },
-          { c: '#24d39a', g: 'rgba(36, 211, 154, .75)' },
-          { c: '#a78bfa', g: 'rgba(167, 139, 250, .75)' }
-        ];
-
-        function playWrite() {
-          if (!gmWord || !gmLetters.length || !gmNib || reduceMotion) {
-            glassMark.classList.remove('is-writing');
-            return;
-          }
-          if (nibRaf) { cancelAnimationFrame(nibRaf); nibRaf = 0; }
-          if (writeTimer) { clearTimeout(writeTimer); writeTimer = 0; }
-
-          glassMark.classList.remove('is-writing');
-          void glassMark.offsetWidth;
-
-          var W = gmWord.offsetWidth || 1;
-          var H = gmWord.offsetHeight || 1;
-          var total = 2500;
-          var baseDelay = 180;
-          var metrics = gmLetters.map(function (el) {
-            return { left: el.offsetLeft, width: el.offsetWidth };
-          });
-
-          gmLetters.forEach(function (el, i) {
-            var m = metrics[i];
-            var start = baseDelay + (m.left / W) * total;
-            var dur = Math.max(320, (m.width / W) * total + 160);
-            el.style.setProperty('--wdelay', start.toFixed(0) + 'ms');
-            el.style.setProperty('--wdur', dur.toFixed(0) + 'ms');
-          });
-
-          gmNib.style.transform = 'translate3d(0,' + (H * .56).toFixed(1) + 'px,0)';
-          glassMark.classList.add('is-writing');
-
-          var startAt = performance.now() + baseDelay;
-          function frame(now) {
-            var t = now - startAt;
-            var p = Math.max(0, Math.min(1, t / total));
-            var x = p * W;
-            var y = H * .56 + Math.sin(p * Math.PI * 2 * metrics.length) * H * .13;
-            gmNib.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-
-            var idx = 0;
-            for (var i = 0; i < metrics.length; i++) {
-              if (x >= metrics[i].left) idx = i;
-            }
-            var col = NIB_COLORS[Math.min(idx, NIB_COLORS.length - 1)];
-            gmNib.style.setProperty('--nib-color', col.c);
-            gmNib.style.setProperty('--nib-glow', col.g);
-
-            if (t < total) {
-              nibRaf = requestAnimationFrame(frame);
-            } else {
-              nibRaf = 0;
-            }
-          }
-          nibRaf = requestAnimationFrame(frame);
-
-          writeTimer = setTimeout(function () {
-            glassMark.classList.remove('is-writing');
-            writeTimer = 0;
-          }, baseDelay + total + 280);
-        }
 
         requestAnimationFrame(function () {
-          if (!reduceMotion) playWrite();
           requestAnimationFrame(function () { glassMark.classList.add('is-in'); });
         });
 
@@ -2271,7 +2148,6 @@
           glassMark.classList.remove('is-pulse');
           void glassMark.offsetWidth;
           glassMark.classList.add('is-pulse');
-          playWrite();
         });
         glassMark.addEventListener('animationend', function (e) {
           if (e.animationName === 'gm-ripple') glassMark.classList.remove('is-pulse');
