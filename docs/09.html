@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：排障与安全</span>
-          <span>约 4,520 字</span>
+          <span>约 4,512 字</span>
           <span>预计阅读 11 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -97,7 +97,7 @@
 <td>模型自觉</td>
 <td>⭐ 弱</td>
 <td>提示词</td>
-<td>4B 模型不可靠</td>
+<td>小模型不可靠</td>
 </tr>
 </tbody></table></div>
 <p><strong>第一层是关键</strong>：就算模型写出恶意脚本，也跑不到系统目录。</p>
@@ -280,7 +280,7 @@ D 绕过技巧   7/7 拦住
 <tbody><tr>
 <td><code>models/</code> 未使用 gguf</td>
 <td><strong>7.98 GB</strong></td>
-<td>6 个模型；当前只用 <code>Qwen3-4B-Instruct-2507-Q4_K_M.gguf</code></td>
+<td>6 个模型；当前只用 <code>gemma-4-E2B-it-Q4_K_M.gguf</code></td>
 </tr>
 <tr>
 <td><code>cache/slots/warmup.bin</code></td>
@@ -328,11 +328,11 @@ D 绕过技巧   7/7 拦住
 <h3 id="h-f8-稳定性-同一道题-3-6-90-9-分-中高">F8 · 稳定性：同一道题 3.6–90.9 分（中高）</h3>
 <p>11/26 四次 <code>proj-ledger-messy</code>：90.9（状态 failed，缺 <code>SELFTEST PASS 9/9</code>）、10.9、3.6、3.6。</p>
 <p>90.9 那次文件都写出来了，卡在&quot;答复里没带自测结论 + 状态没到 done&quot;。</p>
-<p><strong>说明</strong>：本地 4B 在项目型任务上方差极大；判分口径对&quot;结论必须出现在 answer&quot;要求偏硬，会把做对一半的活判成 3 分。</p>
+<p><strong>说明</strong>：本地小模型在项目型任务上方差极大；判分口径对&quot;结论必须出现在 answer&quot;要求偏硬，会把做对一半的活判成 3 分。</p>
 <p><strong>建议</strong>：训练判分把&quot;文件里存在 SELFTEST 结果&quot;也算通过；收尾检查优先看执行痕迹而不是只看答复文本。</p>
 <hr>
 <h3 id="h-f9-单体文件与静默失败-低-中">F9 · 单体文件与静默失败（低–中）</h3>
-<p><code>agent.ps1</code> 5143 行、<code>tools.ps1</code> 3289 行、<code>monitor.ps1</code> 2013 行；空 <code>catch {}</code> 分别 68 / 41 / 97 处。</p>
+<p><code>agent.ps1</code> 5568 行、<code>tools.ps1</code> 3759 行、<code>monitor.ps1</code> 2488 行；空 <code>catch {}</code> 分别 68 / 41 / 97 处。</p>
 <p>多数是有意容错（状态写失败降级、日志写失败忽略），但排障时表现为&quot;什么都没发生&quot;。</p>
 <p><strong>建议</strong>：至少给关键路径的空 catch 加一行 <code>Write-Log</code>；后续按&quot;模型调用 / 工具分发 / 状态落盘&quot;拆文件。</p>
 <hr>
@@ -428,7 +428,7 @@ Nafx 的第一层（路径沙箱）做到了，第二层（脚本检查）做到
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

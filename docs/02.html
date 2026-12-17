@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：结构与原理</span>
-          <span>约 2,705 字</span>
+          <span>约 2,650 字</span>
           <span>预计阅读 6 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -105,7 +105,7 @@ $floor    = 900                                             # system 下限
 <h2 id="h-二-两级检索-历史不是全塞-也不是全砍">二、两级检索：历史不是全塞，也不是全砍</h2>
 <p>这是 <code>docs/上下文两级检索与提速_20261123.md</code> 的核心设计。</p>
 <h3 id="h-2-1-为什么要两级">2.1 为什么要两级</h3>
-<p>如果每轮都把最近 30 条历史全塞进去，第一步 prefill 就要多算几千 token，在 4B CPU 上就是多等几十秒。如果全砍掉，模型又会忘了刚才做过什么、目录名叫什么。</p>
+<p>如果每轮都把最近 30 条历史全塞进去，第一步 prefill 就要多算几千 token，在纯 CPU 上就是多等几十秒。如果全砍掉，模型又会忘了刚才做过什么、目录名叫什么。</p>
 <p>解法：<strong>先比摘要（便宜），再比原文（贵）</strong>。</p>
 <h3 id="h-2-2-具体规则-会话">2.2 具体规则（会话）</h3>
 <p><code>Get-SessionHistory -Task $TaskText</code>：</p>
@@ -182,37 +182,9 @@ $floor    = 900                                             # system 下限
 </code></pre>
 <p>agent 请求显式带 <code>cache_prompt: true</code>（仅本地模式）。</p>
 <h3 id="h-4-4-效果">4.4 效果</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>场景</th>
-<th>改前</th>
-<th>改后</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>同一会话第二步之后的首字</td>
-<td>80 秒级</td>
-<td><strong>5 秒级</strong></td>
-</tr>
-<tr>
-<td>同一任务总耗时（实测）</td>
-<td>197 秒</td>
-<td><strong>56 秒</strong></td>
-</tr>
-<tr>
-<td><code>local-write-simple</code></td>
-<td>约 127 秒</td>
-<td><strong>20 秒</strong></td>
-</tr>
-<tr>
-<td><code>local-mkdir</code></td>
-<td>约 89 秒</td>
-<td><strong>26 秒</strong></td>
-</tr>
-</tbody></table></div>
+<p>开启 <code>cache_prompt</code> 后，同一会话第二步起直接命中 KV cache，首字和整任务耗时都会明显下降。旧版模型时代的秒数已作废，这里不再列具体数据。</p>
 <h3 id="h-4-5-仍然存在的上限">4.5 仍然存在的上限</h3>
-<p>第一次遇到&quot;没预热过的流程&quot;仍然要冷 prefill。4B Q4 在这台机器上约 26–50 tok/s，2000 token 的冷前缀就是 40–75 秒。</p>
+<p>第一次遇到&quot;没预热过的流程&quot;仍然要冷 prefill。本地小模型 Q4 在这台机器上约 26–50 tok/s，2000 token 的冷前缀就是 40–75 秒。</p>
 <p>想继续压，下一步应该做&quot;按流程预热多个前缀&quot;或&quot;进一步精简工具表&quot;，而不是继续裁历史。</p>
 <hr>
 <h2 id="h-五-token-账单-胶囊背后的账">五、token 账单：Σ 胶囊背后的账</h2>
@@ -244,28 +216,28 @@ $floor    = 900                                             # system 下限
 <tr>
 <th>手段</th>
 <th>省在哪</th>
-<th>实测收益</th>
+<th>作用</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>按意图裁剪工具</strong></td>
-<td>不发 66 个，只发 12–16 个</td>
-<td>省约 1000 token，&quot;找出所有 txt&quot; 从 126 秒降到 50 秒</td>
+<td>不发全部工具，只发相关的 12–16 个</td>
+<td>省约 1000 token，减少选错</td>
 </tr>
 <tr>
 <td><strong>精简 system</strong></td>
 <td>每步压到预算内</td>
-<td>日志里 <code>[精简 system] 3182 → 1525 tok</code></td>
+<td>避免撑爆上下文</td>
 </tr>
 <tr>
 <td><strong>两级检索历史</strong></td>
 <td>无关闲聊不进第一步 prefill</td>
-<td>同任务 197 → 56 秒</td>
+<td>减少无效计算</td>
 </tr>
 <tr>
 <td><strong>启动预热</strong></td>
 <td>前缀进 KV cache</td>
-<td>第二步首字 80 → 5 秒</td>
+<td>第二步起命中缓存，首字更快</td>
 </tr>
 </tbody></table></div>
 <h3 id="h-反向教训-不要做的事">反向教训：不要做的事</h3>
@@ -278,11 +250,11 @@ $floor    = 900                                             # system 下限
 </thead>
 <tbody><tr>
 <td>开 KV cache 量化（q8_0 / q4_0）</td>
-<td>CPU 上速度掉一半（68 秒 → 142 秒），反量化要额外算力</td>
+<td>CPU 上速度明显变慢，反量化要额外算力</td>
 </tr>
 <tr>
 <td>上下文贪大（6144 + f16）</td>
-<td>8 GB 机器装不下，只能上量化，prefill 掉到 13 tok/s</td>
+<td>8 GB 机器装不下，只能上量化，prefill 变慢</td>
 </tr>
 <tr>
 <td>把整个大文件读进来</td>
@@ -343,7 +315,7 @@ $floor    = 900                                             # system 下限
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：入门</span>
-          <span>约 2,051 字</span>
+          <span>约 2,066 字</span>
           <span>预计阅读 5 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -173,7 +173,7 @@
 </tr>
 <tr>
 <td><code>agent/tools-schema.json</code></td>
-<td>工具 schema（67 个）</td>
+<td>工具 schema（68 个）</td>
 </tr>
 <tr>
 <td><code>agent/state.json</code></td>
@@ -564,7 +564,7 @@ $md = &quot;| 文件 | 行数 |`n|---|---|`n&quot; + ($rows -join &quot;`n&quot;
 </thead>
 <tbody><tr>
 <td>工具</td>
-<td>67 schema / 66 分发</td>
+<td>68 schema / 66 分发（含 subagent）</td>
 </tr>
 <tr>
 <td>技能</td>
@@ -573,6 +573,10 @@ $md = &quot;| 文件 | 行数 |`n|---|---|`n&quot; + ($rows -join &quot;`n&quot;
 <tr>
 <td>流程</td>
 <td>14（含 3 个场景包）</td>
+</tr>
+<tr>
+<td>默认模型</td>
+<td>Gemma-4-E2B-it（Q4_K_M，本地 CPU）</td>
 </tr>
 <tr>
 <td>上下文</td>
@@ -603,20 +607,8 @@ $md = &quot;| 文件 | 行数 |`n|---|---|`n&quot; + ($rows -join &quot;`n&quot;
 <td>1</td>
 </tr>
 <tr>
-<td>生成速度</td>
-<td>0.8–3.7 tok/s</td>
-</tr>
-<tr>
-<td>首 token</td>
-<td>70–190 秒</td>
-</tr>
-<tr>
-<td>9 任务平均</td>
-<td>45 秒</td>
-</tr>
-<tr>
-<td>烟测</td>
-<td>49 用例 / 3.2 秒</td>
+<td>子智能体</td>
+<td>每个最多 4096 token，按可用内存限额</td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -658,7 +650,7 @@ $md = &quot;| 文件 | 行数 |`n|---|---|`n&quot; + ($rows -join &quot;`n&quot;
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

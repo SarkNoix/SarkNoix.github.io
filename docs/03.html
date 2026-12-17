@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>工具系统总览 · Nafx 知识库</title>
-  <meta name="description" content="66 个工具如何被选中、校验与执行 — Nafx 知识库 · 工具与技能" />
+  <meta name="description" content="68 个工具如何被选中、校验与执行 — Nafx 知识库 · 工具与技能" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../assets/docs.css" />
   <link rel="stylesheet" href="../assets/docs-static.css" />
@@ -58,16 +58,16 @@
 
         <div class="doc-info">
           <span>分区：工具与技能</span>
-          <span>约 3,306 字</span>
+          <span>约 3,523 字</span>
           <span>预计阅读 8 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
           <div class="md-body" id="article">
 <h1 id="h-03-工具系统总览">03 · 工具系统总览</h1>
 <blockquote>
-<p>Nafx 有 <strong>67 个工具 schema</strong>，<code>tools.ps1</code> 实际分发 <strong>66 个分支</strong>（<code>finish</code> 由主循环单独处理）。
+<p>Nafx 有 <strong>68 个工具 schema</strong>，<code>tools.ps1</code> 实际分发 <strong>66 个分支</strong>（<code>run_ps1</code>、<code>finish</code> 由主循环单独处理）。
 这一篇讲清楚：工具是怎么被&quot;选中&quot;的、被&quot;执行&quot;的、参数长什么样、怎么分类。</p>
 </blockquote>
 <hr>
@@ -84,10 +84,10 @@
    ↓
 真正执行 → 结果截断到 maxOutputChars（默认 800 字符）→ 回填【观察】
 </code></pre>
-<p><strong>第 2 关是最容易被忽视的</strong>：不是&quot;67 个工具随时可用&quot;，而是&quot;每轮只发你该用的那几个&quot;。这让模型选错的概率大幅下降。</p>
+<p><strong>第 2 关是最容易被忽视的</strong>：不是&quot;68 个工具随时可用&quot;，而是&quot;每轮只发你该用的那几个&quot;。这让模型选错的概率大幅下降。</p>
 <hr>
 <h2 id="h-二-统一参数约定-6-个字段打天下">二、统一参数约定：6 个字段打天下</h2>
-<p>这是 Nafx 工具设计里最聪明的一点——<strong>所有工具共用同一套参数名</strong>，模型不用记 67 套签名。</p>
+<p>这是 Nafx 工具设计里最聪明的一点——<strong>所有工具共用同一套参数名</strong>，模型不用记 68 套签名。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -132,9 +132,9 @@
 <li><code>think</code>（部分工具里的推理字段）：把推理写给模型自己看</li>
 <li>实际 schema 里 <code>think</code> / <code>plan</code> / <code>note</code> / <code>say</code> / <code>finish</code> 把正文放 <code>content</code> 或 <code>answer</code></li>
 </ul>
-<p><strong>这叫&quot;参数扁平化&quot;</strong>：不搞嵌套对象、不搞数组参数（除了 <code>multi_edit</code> 的 edits），因为 4B 模型写嵌套 JSON 的出错率高得离谱。</p>
+<p><strong>这叫&quot;参数扁平化&quot;</strong>：不搞嵌套对象、不搞数组参数（除了 <code>multi_edit</code> 的 edits），因为 小模型写嵌套 JSON 的出错率高得离谱。</p>
 <hr>
-<h2 id="h-三-67-个工具分类总表">三、67 个工具分类总表</h2>
+<h2 id="h-三-68-个工具分类总表">三、68 个工具分类总表</h2>
 <p>按面板&quot;工具&quot;侧栏的 9 组分类。</p>
 <h3 id="h-3-1-文件-20-个">3.1 文件（20 个）</h3>
 <div class="table-wrap"><table>
@@ -461,7 +461,7 @@
 <td>python + pypdf</td>
 </tr>
 </tbody></table></div>
-<h3 id="h-3-7-流程-思考-8-个">3.7 流程 / 思考（8 个）</h3>
+<h3 id="h-3-7-流程-思考-9-个">3.7 流程 / 思考（9 个）</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -510,6 +510,11 @@
 <td>把长任务拆成 2–4 片顺序跑</td>
 <td>看得见</td>
 </tr>
+<tr>
+<td><code>subagent</code></td>
+<td>子智能体：新建 / 下令 / 查状态 / 停用 / 关闭，独立上下文、只思考不动手，每个最多 4096 token，数量按可用内存限制</td>
+<td>面板可看</td>
+</tr>
 </tbody></table></div>
 <p>**&quot;四张嘴别混&quot;**是这里最重要的一条纪律：</p>
 <ul>
@@ -518,6 +523,7 @@
 <li><code>say</code> = 提问，看得见、<strong>会等 60 秒</strong></li>
 <li><code>finish</code> = 最终答案，<strong>结论只给 finish</strong></li>
 </ul>
+<p><strong>子智能体（2026-12 新增）</strong>：父智能体用 subagent 管理若干独立上下文的子智能体（start / order / status / list / stop / close）。子智能体没有工具，只能思考与回答，适合把分析、起草、评审、总结这类独立子任务派出去；面板里有「子智能体」标签可查看数量与输出。</p>
 <h3 id="h-3-8-技能-2-个">3.8 技能（2 个）</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -631,7 +637,7 @@
 <hr>
 <h2 id="h-七-一句话总结">七、一句话总结</h2>
 <blockquote>
-<p><strong>67 个工具不是让你&quot;什么都能干&quot;，而是让模型&quot;不用想就知道该干哪个&quot;。</strong>
+<p><strong>68 个工具不是让你&quot;什么都能干&quot;，而是让模型&quot;不用想就知道该干哪个&quot;。</strong>
 统一参数名 + 按意图裁剪 + 明确的&quot;什么时候别用&quot;，才是这套工具系统真正的设计。</p>
 </blockquote>
 
@@ -649,14 +655,14 @@
         <div id="tocList">
           <a href="#h-一-四道关卡-一个-tool_call-要过几关" class="lv2">一、四道关卡：一个 tool_call 要过几关</a>
           <a href="#h-二-统一参数约定-6-个字段打天下" class="lv2">二、统一参数约定：6 个字段打天下</a>
-          <a href="#h-三-67-个工具分类总表" class="lv2">三、67 个工具分类总表</a>
+          <a href="#h-三-68-个工具分类总表" class="lv2">三、68 个工具分类总表</a>
           <a href="#h-3-1-文件-20-个" class="lv3">3.1 文件（20 个）</a>
           <a href="#h-3-2-执行-7-个" class="lv3">3.2 执行（7 个）</a>
           <a href="#h-3-3-系统-11-个" class="lv3">3.3 系统（11 个）</a>
           <a href="#h-3-4-网络-11-个" class="lv3">3.4 网络（11 个）</a>
           <a href="#h-3-5-数据-2-个" class="lv3">3.5 数据（2 个）</a>
           <a href="#h-3-6-文档-查询-5-个" class="lv3">3.6 文档 / 查询（5 个）</a>
-          <a href="#h-3-7-流程-思考-8-个" class="lv3">3.7 流程 / 思考（8 个）</a>
+          <a href="#h-3-7-流程-思考-9-个" class="lv3">3.7 流程 / 思考（9 个）</a>
           <a href="#h-3-8-技能-2-个" class="lv3">3.8 技能（2 个）</a>
           <a href="#h-3-9-版本-1-个" class="lv3">3.9 版本（1 个）</a>
           <a href="#h-四-按依赖分四级-来自-工具与能力边界" class="lv2">四、按依赖分四级（来自《工具与能力边界》）</a>
@@ -670,7 +676,7 @@
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

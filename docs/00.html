@@ -58,16 +58,16 @@
 
         <div class="doc-info">
           <span>分区：入门</span>
-          <span>约 2,663 字</span>
-          <span>预计阅读 6 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>约 2,758 字</span>
+          <span>预计阅读 7 分钟</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
           <div class="md-body" id="article">
 <h1 id="h-nafx-知识库-索引与全景">Nafx 知识库 · 索引与全景</h1>
 <blockquote>
-<p>整理时间：2026-11-30
+<p>整理时间：2026-12-18（按当前 Nafx 现状更新）
 整理对象：<code>E:\Nafx</code>（本地工程）
 依据：<code>README.md</code>、<code>docs/*</code>、<code>agent/工具手册.md</code>、<code>agent/shell手册.md</code>、<code>agent/tools-schema.json</code>、<code>skills/skill.json</code>、<code>agent/flows.json</code>、<code>config.json</code>、<code>jobs.json</code>
 说明：本文档只做<strong>知识梳理</strong>，不改动任何业务代码。</p>
@@ -76,7 +76,7 @@
 <h2 id="h-一-nafx-到底是什么">一、Nafx 到底是什么</h2>
 <p>一句话：<strong>一台普通 Windows 电脑上，纯 PowerShell 实现的、能自己动手干活的本地 AI Agent。</strong></p>
 <p>核心矛盾（所有设计都围绕它）：</p>
-<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>4B 小模型  +  7.85 GB 内存  +  纯 CPU 推理
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>本地小模型  +  7.85 GB 内存  +  纯 CPU 推理
 </code></pre>
 <p>一句话概括它的设计取向：<strong>模型只管判断，干活交给技能。</strong></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>用户说：&quot;帮我找出这个文件夹里重复的文件&quot;
@@ -84,7 +84,7 @@
 模型做的：判断该用哪个技能   → find_duplicates
 技能做的：真正的活（算哈希、分组）→ 直接出结果
 </code></pre>
-<p>模型不需要会写代码，只需要会<strong>选</strong>。这是 4B 模型能在四核老机器上干出像样活的根本原因。</p>
+<p>模型不需要会写代码，只需要会<strong>选</strong>。这是 小模型能在四核老机器上干出像样活的根本原因。</p>
 <h3 id="h-它和主流-agent-框架的差别">它和主流 agent 框架的差别</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -133,13 +133,18 @@
 </tr>
 </thead>
 <tbody><tr>
+<td>默认本地模型</td>
+<td><strong>Gemma-4-E2B-it（Q4_K_M，CPU 推理）</strong></td>
+<td><code>config.json</code> → <code>model</code></td>
+</tr>
+<tr>
 <td>工具 schema 数量</td>
-<td><strong>67</strong></td>
+<td><strong>68</strong></td>
 <td><code>agent/tools-schema.json</code></td>
 </tr>
 <tr>
 <td>tools.ps1 实际分发分支</td>
-<td><strong>66</strong>（<code>finish</code> 由主循环单独处理）</td>
+<td><strong>66</strong>（<code>run_ps1</code>、<code>finish</code> 由主循环单独处理）</td>
 <td><code>agent/tools.ps1</code></td>
 </tr>
 <tr>
@@ -193,44 +198,39 @@
 <td><code>parallel</code></td>
 </tr>
 <tr>
+<td>子智能体</td>
+<td>每个上下文最多 4096 token，数量按当前可用内存限制</td>
+<td><code>subagent</code> 工具</td>
+</tr>
+<tr>
+<td>面板</td>
+<td>5 套主题；子智能体抽屉 + 后台程序列表，可终止工具任务</td>
+<td><code>agent/dashboard.html</code></td>
+</tr>
+<tr>
 <td>agent.ps1 行数</td>
-<td>5143 行</td>
-<td>全面调查报告</td>
+<td>5568 行 / 312 KB</td>
+<td>当前源码</td>
 </tr>
 <tr>
 <td>tools.ps1 行数</td>
-<td>3289 行</td>
-<td>全面调查报告</td>
+<td>3759 行 / 221 KB</td>
+<td>当前源码</td>
 </tr>
 <tr>
 <td>monitor.ps1 行数</td>
-<td>2013 行</td>
-<td>全面调查报告</td>
+<td>2488 行</td>
+<td>当前源码</td>
 </tr>
 <tr>
-<td>冒烟回归</td>
-<td>49 个用例、3.22 秒、断言失败 0</td>
-<td><code>scripts/tools-smoke.ps1</code></td>
-</tr>
-<tr>
-<td>本地实测生成速度</td>
-<td>0.8–3.7 tok/s</td>
-<td>交接报告</td>
-</tr>
-<tr>
-<td>首 token 延迟</td>
-<td>70–190 秒（冷启动）</td>
-<td>交接报告</td>
-</tr>
-<tr>
-<td>简单任务耗时</td>
-<td>24–93 秒（预热后）</td>
-<td>README 实测</td>
+<td>dashboard.html</td>
+<td>9714 行 / 460 KB</td>
+<td>当前源码</td>
 </tr>
 <tr>
 <td>经验记忆</td>
-<td><code>tasks.jsonl</code> 1059 条、<code>lessons.jsonl</code> 10 条</td>
-<td>全面调查报告</td>
+<td><code>tasks.jsonl</code> 1069 条、<code>lessons.jsonl</code> 10 条</td>
+<td><code>agent/memory/</code></td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -247,7 +247,7 @@
 </thead>
 <tbody><tr>
 <td><strong>执行档</strong></td>
-<td>本地 4B</td>
+<td>本地小模型（Gemma-4-E2B-it）</td>
 <td>具体操作、场景模板、已给明确步骤</td>
 <td>system 1.5k + tools 1.5k + 历史 1k + 任务 0.5k</td>
 </tr>
@@ -301,7 +301,7 @@
 </tr>
 <tr>
 <td><code>03_工具系统总览.md</code></td>
-<td>67 个工具的分类、四道关卡、统一参数约定</td>
+<td>68 个工具的分类、四道关卡、统一参数约定</td>
 <td>想快速建立工具地图</td>
 </tr>
 <tr>
@@ -354,7 +354,7 @@
 <h2 id="h-五-五分钟理解-nafx-的一句话版本">五、五分钟理解 Nafx 的一句话版本</h2>
 <p>如果只能记三句话，记这三句：</p>
 <ol>
-<li><strong>它是&quot;技能的调度器&quot;，不是&quot;会写代码的大脑&quot;</strong>——29 个技能 + 14 条流程模板 + 67 个工具，把&quot;怎么干&quot;提前写死，模型只负责挑。</li>
+<li><strong>它是&quot;技能的调度器&quot;，不是&quot;会写代码的大脑&quot;</strong>——29 个技能 + 14 条流程模板 + 68 个工具，把&quot;怎么干&quot;提前写死，模型只负责挑。</li>
 <li><strong>它把每个能省的地方都省了</strong>——按意图只发 12–16 个工具（全量 11.8k token 会直接撑爆 6144）、system 精简到 1500 token、历史两级检索、启动预热重放请求体。</li>
 <li><strong>它在极限上跑，所以处处有兜底</strong>——原子写状态、L1 自愈、连续空转 3 次收尾、删除要人工确认、脚本过安全拦截。</li>
 </ol>
@@ -364,7 +364,7 @@
 <li>仓库：<a href="https://gitee.com/nutty-delights/nafx-agent" target="_blank" rel="noopener">https://gitee.com/nutty-delights/nafx-agent</a></li>
 <li>许可：MIT</li>
 <li>开发机：i3-10105F / 7.85 GB / GT 730（无 CUDA）/ Windows 10.0.19044 / PowerShell 5.1</li>
-<li>作者自述：一个初中生用四核旧电脑 + 4B 小模型 + 一堆 PowerShell 写出来的</li>
+<li>作者自述：一个初中生用四核旧电脑 + 本地小模型 + 一堆 PowerShell 写出来的</li>
 </ul>
 <blockquote>
 <p>&quot;算力不够，架构来凑。&quot;</p>
@@ -396,7 +396,7 @@
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

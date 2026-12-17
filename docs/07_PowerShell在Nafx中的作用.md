@@ -64,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File "monitor.ps1"
 
 ### 角色二：66 个工具的实现语言
 
-`agent/tools.ps1`（3289 行）里，每个工具就是一个 `switch` 分支：
+`agent/tools.ps1`（3759 行）里，每个工具就是一个 `switch` 分支：
 
 ```powershell
 switch ($Name) {
@@ -119,7 +119,7 @@ Get-ChildItem $Path -File -Recurse |
 
 | | 让模型自己写 | 用技能库 |
 |---|---|---|
-| 找重复文件 | 700 秒，超时，结果错 | 204 秒，结果对 |
+| 找重复文件 | 容易超时，结果错 | 直接跑验证过的脚本，结果对 |
 
 模型自己写会犯的错：用哈希当键存文件名（同哈希互相覆盖）、发现不了自己的 bug、干脆放弃计划改成手动读文件。
 **这不是提示词能修的，是模型规模的问题。** 所以把"怎么干"提前写成脚本，模型只负责挑。
@@ -176,7 +176,7 @@ Nafx 的三层防线，前两层都是 PowerShell 实现的：
 ```
 第一层  Test-IsProtectedPath   只允许动工作区和桌面        ⭐⭐⭐ 强
 第二层  Test-ScriptSafety      24–33 条规则，黑名单         ⭐⭐ 中
-第三层  模型自觉               4B 模型不可靠                ⭐ 弱
+第三层  模型自觉               小模型不可靠                ⭐ 弱
 ```
 
 #### 防线 1：路径沙箱 `Resolve-AiPath`
@@ -372,7 +372,7 @@ for ($i=0; $i -lt $lines.Count; $i++) { $lines.Insert($i, $new); $i++ }
 
 | 不能做 | 原因 | 替代 |
 |---|---|---|
-| 图像处理 / OCR | 4B 是文本模型 + 无视觉库 | 外部工具 |
+| 图像处理 / OCR | 本地模型是文本模型 + 无视觉库 | 外部工具 |
 | 视频音频 | 无编解码器 | ffmpeg |
 | 浏览器自动化 | 无 DOM 控制 | Playwright / 手动 |
 | 无窗口 GUI 程序 | `Write-Host` 静默退出 | Python / C# |

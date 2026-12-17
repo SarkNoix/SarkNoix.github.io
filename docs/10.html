@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：排障与安全</span>
-          <span>约 4,159 字</span>
+          <span>约 4,177 字</span>
           <span>预计阅读 10 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -121,12 +121,12 @@
 </thead>
 <tbody><tr>
 <td><code>model</code></td>
-<td><code>models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf</code></td>
+<td><code>models/gemma-4-E2B-it-Q4_K_M.gguf</code></td>
 <td>模型路径（相对或绝对），换模型推荐用 <code>切换模型.bat</code></td>
 </tr>
 <tr>
 <td><code>modelLabel</code></td>
-<td><code>Qwen3-4B-Instruct-2507</code></td>
+<td><code>Gemma-4-E2B-it</code></td>
 <td>面板顶部显示名，不影响功能</td>
 </tr>
 <tr>
@@ -353,7 +353,7 @@
 <td>模型启动参数；换模型跑不起来先看这里</td>
 </tr>
 </tbody></table></div>
-<p><strong>关键教训</strong>：纯 CPU 跑<strong>别开 KV 量化</strong>。实测速度掉一半（68 秒 → 142 秒），因为反量化要额外算力。</p>
+<p><strong>关键教训</strong>：纯 CPU 跑<strong>别开 KV 量化</strong>。实测会明显变慢，因为反量化要额外算力。</p>
 <hr>
 <h2 id="h-三-调参-换电脑了怎么办">三、调参：换电脑了怎么办</h2>
 <h3 id="h-3-1-自动调参">3.1 自动调参</h3>
@@ -375,11 +375,11 @@ stepTimeoutSeconds      180 →     240   核少的机器超时给够
 <h3 id="h-3-2-推荐值的公式">3.2 推荐值的公式</h3>
 <pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># 留给系统的：Windows + 浏览器 + agent，实测约 2.5 GB
 # 安全余量：512 MB（吃满内存反而更慢）
-# 每 token 的 KV cache：4B Q4 实测约 0.4 MB，按模型大小缩放
+# 每 token 的 KV cache：本地小模型 Q4 实测约 0.4 MB，按模型大小缩放
 
 context = (总内存 - 2.5 - 模型大小 - 0.5) * 1024 / 每token内存
 </code></pre>
-<p>这套公式在 8 GB / 16 GB / 32 GB 上都对过，8 GB 跑 4B 算出来正好是 6144——和实测能吃住的值一致。</p>
+<p>这套公式在 8 GB / 16 GB / 32 GB 上都对过，8 GB 跑本地小模型算出来正好是 6144——和实测能吃住的值一致。</p>
 <h3 id="h-3-3-内存自动降-context-scripts-nafx-memory-ps">3.3 内存自动降 context（<code>scripts/nafx-memory.ps1</code>）</h3>
 <p>launcher 会用它<strong>无条件覆盖</strong> config 里的 context：</p>
 <pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">$ctxSize = [int]$Cfg.context
@@ -440,6 +440,9 @@ $KV_PER_TOKEN = @{
 </tbody></table></div>
 <p>脚本会看可用内存，模型太大时自动把上下文降下来。</p>
 <h3 id="h-试过的模型-结论-换模型效果有限">试过的模型（结论：换模型效果有限）</h3>
+<blockquote>
+<p>Gemma-4-E2B-it 下载地址（国内镜像）：<a href="https://hf-mirror.com/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf" target="_blank" rel="noopener">https://hf-mirror.com/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf</a></p>
+</blockquote>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -448,20 +451,8 @@ $KV_PER_TOKEN = @{
 </tr>
 </thead>
 <tbody><tr>
-<td>Qwen3.8-4B-Distill</td>
-<td>中文退化，&quot;一打鸡蛋加三个&quot;答成 13 个</td>
-</tr>
-<tr>
-<td>xLAM-2-3B</td>
-<td>工具调用格式不稳，会编出不存在的路径</td>
-</tr>
-<tr>
-<td>Qwen3-1.7B</td>
-<td>简单任务准，真实环境会幻觉路径</td>
-</tr>
-<tr>
-<td><strong>Qwen3-4B-Instruct-2507</strong></td>
-<td><strong>能干活，就它了</strong></td>
+<td><strong>Gemma-4-E2B-it（Q4_K_M）</strong></td>
+<td><strong>当前最佳适配，就它了</strong></td>
 </tr>
 </tbody></table></div>
 <blockquote>
@@ -544,7 +535,7 @@ $KV_PER_TOKEN = @{
 <li>有任务在跑就等下一轮，不插队</li>
 <li>面板活着走队列；面板死了直接拉 <code>agent.ps1</code></li>
 <li>每次触发写 <code>logs/jobs.log</code>；提交后 45 分钟没结果标成「中断」</li>
-<li><code>readonly: true</code> <strong>只是标记</strong>，不会自动加&quot;只读&quot;前缀（实测会把 4B 带偏）</li>
+<li><code>readonly: true</code> <strong>只是标记</strong>，不会自动加&quot;只读&quot;前缀（实测会把 小模型带偏）</li>
 </ul>
 <hr>
 <h2 id="h-六-日志体系">六、日志体系</h2>
@@ -613,8 +604,8 @@ $KV_PER_TOKEN = @{
 </tr>
 </tbody></table></div>
 <h3 id="h-agent-monitor-的事件格式">Agent monitor 的事件格式</h3>
-<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>[2026-11-25 15:48:18][状态　][Agent monitor ]面板=在线，PID 11560，
-    模型=Qwen3-4B-Instruct-2507（local）正常，llama=PID 8784
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>[2026-12-18 15:48:18][状态　][Agent monitor ]面板=在线，PID 11560，
+    模型=Gemma-4-E2B-it（local）正常，llama=PID 8784
 </code></pre>
 <ul>
 <li>类型只有 11 种：任务 / 模型 / 工具 / 完成 / 故障 / 警告 / 生命周期 / 状态 / 信息 / 系统 / 错误</li>
@@ -691,7 +682,7 @@ dist\（27.4 MB）
 <pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">powershell -ExecutionPolicy Bypass -File scripts\tools-smoke.ps1
 </code></pre>
 <ul>
-<li>49 个用例</li>
+<li>冒烟回归脚本 <code>scripts/tools-smoke.ps1</code></li>
 <li>覆盖：编码、大文件流式、引号参数、备份、二进制识别</li>
 <li>正常结果：断言失败 0，总耗时约 3.2 秒，PASS</li>
 </ul>
@@ -786,7 +777,7 @@ $b = [IO.File]::ReadAllBytes($f); ($b[0] -eq 239)
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：结构与原理</span>
-          <span>约 2,416 字</span>
+          <span>约 2,511 字</span>
           <span>预计阅读 6 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -76,7 +76,7 @@
  ├─ ② launcher.ps1           llama-server 起服务、压 BelowNormal 优先级、预热、挂 watchdog
  └─ ③ monitor.ps1            127.0.0.1:8090 面板 + 队列 + 调度 + 自动化任务
         └─ 每个任务：Start-Process agent.ps1
-              ├─ dot-source tools.ps1        → 66 个工具分发分支
+              ├─ dot-source tools.ps1        → 66 个工具分发分支（schema 68 个）
               ├─ 读 skills/skill.json        → 29 个预置技能
               ├─ 读 agent/flows.json         → 14 条流程模板
               ├─ 调 memory.ps1               → 经验记忆（tasks / lessons）
@@ -114,7 +114,7 @@
 agent.ps1     真正干活的，每任务一个新进程，负责一轮完整对话
 </code></pre>
 <p><strong>原因：agent 跑崩了不能把面板一起带走。</strong></p>
-<p>4B 模型在 8 GB 机器上跑偏一次能烧几分钟 CPU，甚至把内存吃满。如果 agent 和面板在同一个进程里，一次 OOM 或一次死循环就会让整个面板卡死，用户连&quot;停止任务&quot;都点不了。</p>
+<p>小模型在 8 GB 机器上跑偏一次能烧几分钟 CPU，甚至把内存吃满。如果 agent 和面板在同一个进程里，一次 OOM 或一次死循环就会让整个面板卡死，用户连&quot;停止任务&quot;都点不了。</p>
 <p><strong>通信只走文件</strong>，不走内存共享、不走管道：</p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>state.json      当前任务状态（阶段、步数、上下文占用、工具调用记录）
 state.hb.json   心跳（单独一个文件，避免和 state.json 抢写）
@@ -230,7 +230,7 @@ agent/logs/run_*.txt   每个任务的完整运行日志（保留最近 200 份�
 </ol>
 <hr>
 <h2 id="h-五-面板-monitor-ps1-一个文件-几个-api">五、面板（monitor.ps1）：一个文件 + 几个 API</h2>
-<p>面板就是 <code>agent/dashboard.html</code> 一个文件（440 KB），数据走 HTTP。</p>
+<p>面板就是 <code>agent/dashboard.html</code> 一个文件（约 460 KB / 9714 行），数据走 HTTP。右侧抽屉含模型、队列、历史、设置；「模型在干什么」会把工具调用翻译成卡片并保留原始 JSON 折叠，「子智能体」标签展示当前子智能体数量与输出，「后台程序」列表可查看并终止由工具拉起的任务。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -314,15 +314,15 @@ health        → 探针失败才跑：probe: disk / model / panel
                  below（磁盘阈值 GB）、failAfter（连续失败几次）、cooldownMin（冷却分钟）
 </code></pre>
 <p>自动化任务一律 <code>mode=auto</code>（无人值守、不许提问）、<code>priority=8</code>。</p>
-<p><code>readonly: true</code> <strong>只是面板上的标记</strong>，不会自动往任务前面加&quot;只读&quot;前缀——实测加了前缀反而把 4B 带偏（&quot;2 加 2 等于几&quot;会跑去 <code>find_files</code> 找 zip）。真正的只读约束写在任务文字里。</p>
+<p><code>readonly: true</code> <strong>只是面板上的标记</strong>，不会自动往任务前面加&quot;只读&quot;前缀——实测加了前缀反而把 小模型带偏（&quot;2 加 2 等于几&quot;会跑去 <code>find_files</code> 找 zip）。真正的只读约束写在任务文字里。</p>
 <hr>
 <h2 id="h-八-总结-这套架构的三个赌注">八、总结：这套架构的三个赌注</h2>
 <ol>
-<li><strong>赌&quot;选&quot;比&quot;写&quot;容易</strong>——所以有 29 技能 + 16 流程模板，模型只做选择题。</li>
+<li><strong>赌&quot;选&quot;比&quot;写&quot;容易</strong>——所以有 29 技能 + 14 条流程模板，模型只做选择题。</li>
 <li><strong>赌&quot;文件通信&quot;比&quot;进程内通信&quot;可靠</strong>——所以面板和 agent 分开，崩了互不牵连。</li>
 <li><strong>赌&quot;少发一点&quot;比&quot;发全&quot;快</strong>——所以工具按意图裁剪、system 精简、历史两级检索。</li>
 </ol>
-<p>这三条赌注在 8 GB / 4B 的机器上全部兑现了，代价是：<strong>慢</strong>（首 token 70–190 秒）、<strong>不能做复杂项目</strong>、<strong>上下文只有 5k 左右可用</strong>。</p>
+<p>这三条赌注在 8 GB / 小模型的机器上仍然成立，代价是：<strong>纯 CPU 推理慢</strong>、<strong>不能一次做很大的项目</strong>、<strong>上下文只有 5k 左右可用</strong>。</p>
 
           </div>
         </article>
@@ -353,7 +353,7 @@ health        → 探针失败才跑：probe: disk / model / panel
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

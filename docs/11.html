@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：排障与安全</span>
-          <span>约 3,051 字</span>
+          <span>约 3,055 字</span>
           <span>预计阅读 7 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -208,13 +208,13 @@ Move-Item -LiteralPath $tmp -Destination $StateFile -Force
 <p><strong>心跳单独写 <code>state.hb.json</code></strong>：两个进程同时 Replace 同一个文件，必然有一边失败。</p>
 <hr>
 <h2 id="h-五-模型行为的坑">五、模型行为的坑</h2>
-<h3 id="h-5-1-加-只读-前缀会把-4b-带偏">5.1 加&quot;只读&quot;前缀会把 4B 带偏</h3>
+<h3 id="h-5-1-加-只读-前缀会把-小模型带偏">5.1 加&quot;只读&quot;前缀会把 小模型带偏</h3>
 <p>实测：加 40 字前缀后，&quot;2 加 2 等于几&quot;跑了 7 步去 <code>find_files</code> 找 <code>*.zip</code>。</p>
 <p><strong>结论</strong>：<code>readonly</code> 只是标记，约束写进任务文字本身。</p>
 <h3 id="h-5-2-同一道题方差极大">5.2 同一道题方差极大</h3>
 <p>11/26 四次 <code>proj-ledger-messy</code>：<strong>90.9 / 10.9 / 3.6 / 3.6</strong>。</p>
 <p>90.9 那次文件都写出来了，卡在&quot;答复里没带自测结论 + 状态没到 done&quot;。</p>
-<p><strong>结论</strong>：本地 4B 在项目型任务上方差极大；判分口径对&quot;结论必须出现在 answer&quot;要求偏硬。</p>
+<p><strong>结论</strong>：本地小模型在项目型任务上方差极大；判分口径对&quot;结论必须出现在 answer&quot;要求偏硬。</p>
 <h3 id="h-5-3-同一个动作重复第三次-空转">5.3 同一个动作重复第三次 = 空转</h3>
 <p>L1 自愈的触发条件就是这个。处理方式：把&quot;已试过的 3 个动作&quot;列给它，要求换一条路。</p>
 <hr>
@@ -252,18 +252,18 @@ Move-Item -LiteralPath $tmp -Destination $StateFile -Force
 <thead>
 <tr>
 <th>配置</th>
-<th>单步耗时</th>
+<th>速度</th>
 <th>内存</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>不量化，context 6144</td>
-<td><strong>68 秒</strong></td>
+<td>正常</td>
 <td>1.36 GB</td>
 </tr>
 <tr>
 <td>量化 q8_0/q4_0，context 8192</td>
-<td>142 秒</td>
+<td>明显变慢</td>
 <td>1.24 GB</td>
 </tr>
 </tbody></table></div>
@@ -323,11 +323,11 @@ llama 启动后：
 <h2 id="h-九-工程上做得好的地方-值得学">九、工程上做得好的地方（值得学）</h2>
 <ol>
 <li><strong>设计取向是写死的，不是喊口号</strong>：意图路由只给相关工具；连续空转 3 次收尾。</li>
-<li><strong>注释带实测数据</strong>：首字 119 秒、日志堆到 560 个、<code>6144</code> 上下文估 5111 实发 5962 直接 400。</li>
+<li><strong>注释带实测数据</strong>：首字延迟、日志条数、上下文估算偏差，都是踩过坑才写下的。</li>
 <li><strong>可靠性细节到位</strong>：state.json 原子写、<code>run_*.txt</code> 保留 200 份、按 <code>maxOutputChars</code> 截断、UTF-8 严格解码失败回退 GBK、按真实 <code>prompt_n</code> 反推 token 校准系数并指数平滑。</li>
 <li><strong>错误信息指向正确工具</strong>：<code>set_line</code> 文件不存在时直接喊&quot;用 write_file，别 make_dir 建同名目录&quot;——这是被小模型坑过才写得出来的文案。</li>
-<li><strong>冒烟回归是硬通货</strong>：49 个断言，3.22 秒跑完。</li>
-<li><strong>技能库方向对</strong>：把&quot;4B 不会写代码&quot;转成&quot;4B 会选工具&quot;。</li>
+<li><strong>冒烟回归是硬通货</strong>：改完工具先跑 <code>scripts/tools-smoke.ps1</code>。</li>
+<li><strong>技能库方向对</strong>：把&quot;小模型不会写代码&quot;转成&quot;小模型会选工具&quot;。</li>
 </ol>
 <hr>
 <h2 id="h-十-沉淀下来的-12-条可迁移原则">十、沉淀下来的 12 条可迁移原则</h2>
@@ -384,7 +384,7 @@ llama 启动后：
           <a href="#h-4-2-闪烁-签名里不能带会变的值" class="lv3">4.2 闪烁：签名里不能带会变的值</a>
           <a href="#h-4-3-状态文件必须原子写" class="lv3">4.3 状态文件必须原子写</a>
           <a href="#h-五-模型行为的坑" class="lv2">五、模型行为的坑</a>
-          <a href="#h-5-1-加-只读-前缀会把-4b-带偏" class="lv3">5.1 加&quot;只读&quot;前缀会把 4B 带偏</a>
+          <a href="#h-5-1-加-只读-前缀会把-小模型带偏" class="lv3">5.1 加&quot;只读&quot;前缀会把 小模型带偏</a>
           <a href="#h-5-2-同一道题方差极大" class="lv3">5.2 同一道题方差极大</a>
           <a href="#h-5-3-同一个动作重复第三次-空转" class="lv3">5.3 同一个动作重复第三次 = 空转</a>
           <a href="#h-六-llama-server-参数的坑" class="lv2">六、llama-server 参数的坑</a>
@@ -400,7 +400,7 @@ llama 启动后：
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

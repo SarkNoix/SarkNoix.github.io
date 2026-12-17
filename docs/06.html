@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：工具与技能</span>
-          <span>约 2,465 字</span>
+          <span>约 2,386 字</span>
           <span>预计阅读 6 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -68,39 +68,35 @@
 <h1 id="h-06-工具调用实战剧本">06 · 工具调用实战剧本</h1>
 <blockquote>
 <p>这一篇是&quot;标准答案&quot;：典型任务的完整调用序列。
-序列取自 <code>README.md</code> 实测记录、<code>agent/flows.json</code> 的 example、<code>agent/工具手册.md</code> 的标准流程，全部是真实跑通过的。</p>
+序列取自 <code>README.md</code>、<code>agent/flows.json</code> 的 example、<code>agent/工具手册.md</code> 的标准流程，按当前版本整理。</p>
 </blockquote>
 <hr>
 <h2 id="h-一-先看一个反直觉的事实">一、先看一个反直觉的事实</h2>
-<p><strong>总耗时 ≈ 步数 × 30 秒</strong>，不是由任务难度决定的。</p>
+<p><strong>步数越多越慢</strong>：每一步都要重新过一次上下文。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>步数</th>
-<th>总耗时</th>
 <th>典型任务</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>1 步</td>
-<td>25–31 秒</td>
 <td>数文件、求和、压缩</td>
 </tr>
 <tr>
 <td>2 步</td>
-<td>44–93 秒</td>
 <td>新建文件、找大文件</td>
 </tr>
 <tr>
 <td>4 步</td>
-<td>68 秒</td>
 <td>改文件（读→改→验证→收尾）</td>
 </tr>
 </tbody></table></div>
-<p>30 秒里绝大部分是<strong>处理提示词</strong>，不是生成回答。所以优化方向永远是&quot;<strong>少一步</strong>&quot;和&quot;<strong>提示词更短</strong>&quot;。</p>
+<p>耗时大部分花在<strong>处理提示词</strong>，不是生成回答。所以优化方向永远是&quot;<strong>少一步</strong>&quot;和&quot;<strong>提示词更短</strong>&quot;。</p>
 <hr>
-<h2 id="h-二-9-个基础任务的完整序列-实测数据">二、9 个基础任务的完整序列（实测数据）</h2>
-<h3 id="h-剧本-1-数文件-25-秒">剧本 1：数文件（25 秒）</h3>
+<h2 id="h-二-9-个基础任务的完整序列">二、9 个基础任务的完整序列</h2>
+<h3 id="h-剧本-1-数文件">剧本 1：数文件</h3>
 <p><strong>任务</strong>：<code>data 目录里有几个文件</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① think(&quot;统计数量，run_cmd 一条命令就够&quot;)
 ② run_cmd(command=&quot;dir /b data | find /c /v \&quot;\&quot;&quot;)     → 2
@@ -108,7 +104,7 @@
 </code></pre>
 <p><strong>为什么不用 <code>list_dir</code></strong>：目录一大会爆上下文。这是硬规则。</p>
 <hr>
-<h3 id="h-剧本-2-按扩展名统计-31-秒">剧本 2：按扩展名统计（31 秒）</h3>
+<h3 id="h-剧本-2-按扩展名统计">剧本 2：按扩展名统计</h3>
 <p><strong>任务</strong>：<code>统计各种文件类型各多少个</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① skill(command=&quot;count_ext -Path data&quot;)   → .txt: 5 / .log: 3 / .json: 1
 ② finish(answer=&quot;txt 5 个、log 3 个、json 1 个&quot;)
@@ -117,19 +113,19 @@
 <p>省一步的关键：直接用技能，不自己写 <code>Group-Object</code> 脚本。</p>
 </blockquote>
 <hr>
-<h3 id="h-剧本-3-字段求和-24-秒">剧本 3：字段求和（24 秒）</h3>
+<h3 id="h-剧本-3-字段求和">剧本 3：字段求和</h3>
 <p><strong>任务</strong>：<code>订单金额加起来多少</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① skill(command=&quot;sum_field -Path data/orders.jsonl -Field amount&quot;)   → 合计 7486
 ② finish(answer=&quot;订单金额合计 7486&quot;)
 </code></pre>
 <hr>
-<h3 id="h-剧本-4-找重复文件-43-秒">剧本 4：找重复文件（43 秒）</h3>
+<h3 id="h-剧本-4-找重复文件">剧本 4：找重复文件</h3>
 <p><strong>任务</strong>：<code>test 里有没有重复文件</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① skill(command=&quot;find_duplicates -Path test&quot;)   → 2 组重复
 ② finish(answer=&quot;找到 2 组重复文件：a.txt/b.txt、c.log/c_copy.log&quot;)
 </code></pre>
 <hr>
-<h3 id="h-剧本-5-改文件里的一个词-68-秒-4-步">剧本 5：改文件里的一个词（68 秒，4 步）</h3>
+<h3 id="h-剧本-5-改文件里的一个词">剧本 5：改文件里的一个词</h3>
 <p><strong>任务</strong>：<code>把 hello.txt 里的 hello 改成 HELLO</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① read_file(path=&quot;hello.txt&quot;)                       → &quot;hello world&quot;
 ② replace_in_file(path=&quot;hello.txt&quot;, find=&quot;hello&quot;, replace=&quot;HELLO&quot;)
@@ -138,7 +134,7 @@
 </code></pre>
 <p><strong>为什么必须 4 步</strong>：读 → 改 → 验 → 答。<strong>改完不验证等于没改</strong>，这是工具手册里的死规矩。</p>
 <hr>
-<h3 id="h-剧本-6-新建文件-44-秒">剧本 6：新建文件（44 秒）</h3>
+<h3 id="h-剧本-6-新建文件">剧本 6：新建文件</h3>
 <p><strong>任务</strong>：<code>新建 note.txt 写「你好世界」</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① write_file(path=&quot;note.txt&quot;, content=&quot;你好世界&quot;)
 ② finish(answer=&quot;写好了 note.txt&quot;)
@@ -147,19 +143,19 @@
 <p>注意：新建文件不需要 read_file 验证（write_file 会返回成功）。改文件才需要。</p>
 </blockquote>
 <hr>
-<h3 id="h-剧本-7-找大文件-93-秒">剧本 7：找大文件（93 秒）</h3>
+<h3 id="h-剧本-7-找大文件">剧本 7：找大文件</h3>
 <p><strong>任务</strong>：<code>看看有没有特别大的文件</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① skill(command=&quot;find_large -Path . -MinMB 10&quot;)   → 3 个文件 &gt; 10 MB
 ② finish(answer=&quot;有 3 个超过 10 MB：video.mp4 88 MB、backup.zip 45 MB、log.txt 12 MB&quot;)
 </code></pre>
 <hr>
-<h3 id="h-剧本-8-压缩目录-31-秒">剧本 8：压缩目录（31 秒）</h3>
+<h3 id="h-剧本-8-压缩目录">剧本 8：压缩目录</h3>
 <p><strong>任务</strong>：<code>把 data 压缩成 zip</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① skill(command=&quot;zip_dir -Path data&quot;)   → 生成 data.zip
 ② finish(answer=&quot;压好了 data.zip&quot;)
 </code></pre>
 <hr>
-<h3 id="h-剧本-9-数行数-43-秒">剧本 9：数行数（43 秒）</h3>
+<h3 id="h-剧本-9-数行数">剧本 9：数行数</h3>
 <p><strong>任务</strong>：<code>orders.jsonl 有多少行</code></p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① run_cmd(command=&quot;find /c /v \&quot;\&quot; data/orders.jsonl&quot;)   → 27
 ② finish(answer=&quot;27 行&quot;)
@@ -217,10 +213,10 @@ switch ($op) {
 <p><strong>红线</strong>：任务没说删就自己删 = 严重违规。</p>
 <hr>
 <h3 id="h-剧本-13-上网查资料">剧本 13：上网查资料</h3>
-<p><strong>任务</strong>：<code>Qwen3-4B 的上下文长度是多少</code></p>
-<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① web_search(command=&quot;Qwen3-4B 上下文长度&quot;)
+<p><strong>任务</strong>：<code>Gemma-4-E2B 的上下文长度是多少</code></p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① web_search(command=&quot;Gemma-4-E2B 上下文长度&quot;)
 ② web_fetch(path=&quot;&lt;搜索结果里最相关的那条链接&gt;&quot;)
-③ finish(answer=&quot;Qwen3-4B-Instruct-2507 原生上下文 262144 token，但 Nafx 里按内存压到 6144&quot;)
+③ finish(answer=&quot;Gemma-4-E2B-it 在 Nafx 里按内存设为 6144 token&quot;)
 </code></pre>
 <p><strong>纪律</strong>：只打开搜索结果里的链接，别自己按印象拼网址；打不开就换一条，同一个网址别反复试。</p>
 <hr>
@@ -399,16 +395,16 @@ param([string]$Path)
         <div class="toc__title">本页目录</div>
         <div id="tocList">
           <a href="#h-一-先看一个反直觉的事实" class="lv2">一、先看一个反直觉的事实</a>
-          <a href="#h-二-9-个基础任务的完整序列-实测数据" class="lv2">二、9 个基础任务的完整序列（实测数据）</a>
-          <a href="#h-剧本-1-数文件-25-秒" class="lv3">剧本 1：数文件（25 秒）</a>
-          <a href="#h-剧本-2-按扩展名统计-31-秒" class="lv3">剧本 2：按扩展名统计（31 秒）</a>
-          <a href="#h-剧本-3-字段求和-24-秒" class="lv3">剧本 3：字段求和（24 秒）</a>
-          <a href="#h-剧本-4-找重复文件-43-秒" class="lv3">剧本 4：找重复文件（43 秒）</a>
-          <a href="#h-剧本-5-改文件里的一个词-68-秒-4-步" class="lv3">剧本 5：改文件里的一个词（68 秒，4 步）</a>
-          <a href="#h-剧本-6-新建文件-44-秒" class="lv3">剧本 6：新建文件（44 秒）</a>
-          <a href="#h-剧本-7-找大文件-93-秒" class="lv3">剧本 7：找大文件（93 秒）</a>
-          <a href="#h-剧本-8-压缩目录-31-秒" class="lv3">剧本 8：压缩目录（31 秒）</a>
-          <a href="#h-剧本-9-数行数-43-秒" class="lv3">剧本 9：数行数（43 秒）</a>
+          <a href="#h-二-9-个基础任务的完整序列" class="lv2">二、9 个基础任务的完整序列</a>
+          <a href="#h-剧本-1-数文件" class="lv3">剧本 1：数文件</a>
+          <a href="#h-剧本-2-按扩展名统计" class="lv3">剧本 2：按扩展名统计</a>
+          <a href="#h-剧本-3-字段求和" class="lv3">剧本 3：字段求和</a>
+          <a href="#h-剧本-4-找重复文件" class="lv3">剧本 4：找重复文件</a>
+          <a href="#h-剧本-5-改文件里的一个词" class="lv3">剧本 5：改文件里的一个词</a>
+          <a href="#h-剧本-6-新建文件" class="lv3">剧本 6：新建文件</a>
+          <a href="#h-剧本-7-找大文件" class="lv3">剧本 7：找大文件</a>
+          <a href="#h-剧本-8-压缩目录" class="lv3">剧本 8：压缩目录</a>
+          <a href="#h-剧本-9-数行数" class="lv3">剧本 9：数行数</a>
           <a href="#h-三-复杂任务的序列" class="lv2">三、复杂任务的序列</a>
           <a href="#h-剧本-10-写一个计算器脚本-写作类-8-15-分钟" class="lv3">剧本 10：写一个计算器脚本（写作类，8–15 分钟）</a>
           <a href="#h-剧本-11-整理桌面-场景包-命中-tidy_desktop" class="lv3">剧本 11：整理桌面（场景包，命中 tidy_desktop）</a>
@@ -433,7 +429,7 @@ param([string]$Path)
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

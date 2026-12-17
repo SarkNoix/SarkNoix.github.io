@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：结构与原理</span>
-          <span>约 4,253 字</span>
+          <span>约 4,257 字</span>
           <span>预计阅读 10 分钟</span>
-          <span>最后整理：2026-11-30</span>
+          <span>最后整理：2026-12-18</span>
         </div>
 
         <article class="doc-card">
@@ -144,7 +144,7 @@ powershell -ExecutionPolicy Bypass -File &quot;monitor.ps1&quot;
 <p><strong>压低优先级这一手很关键</strong>：<code>llama-server</code> 吃满 4 核时，如果还是 Normal 优先级，面板和系统会一起卡。设成 BelowNormal，用户还能正常点鼠标。</p>
 <hr>
 <h3 id="h-角色二-66-个工具的实现语言">角色二：66 个工具的实现语言</h3>
-<p><code>agent/tools.ps1</code>（3289 行）里，每个工具就是一个 <code>switch</code> 分支：</p>
+<p><code>agent/tools.ps1</code>（3759 行）里，每个工具就是一个 <code>switch</code> 分支：</p>
 <pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">switch ($Name) {
   &#39;write_file&#39;  { ... [IO.File]::WriteAllText(...) ... }
   &#39;read_file&#39;   { ... Get-Content -Raw ... }
@@ -191,8 +191,8 @@ Get-ChildItem $Path -File -Recurse |
 </thead>
 <tbody><tr>
 <td>找重复文件</td>
-<td>700 秒，超时，结果错</td>
-<td>204 秒，结果对</td>
+<td>容易超时，结果错</td>
+<td>直接跑验证过的脚本，结果对</td>
 </tr>
 </tbody></table></div>
 <p>模型自己写会犯的错：用哈希当键存文件名（同哈希互相覆盖）、发现不了自己的 bug、干脆放弃计划改成手动读文件。
@@ -271,7 +271,7 @@ while ($listener.IsListening) {
 <p>Nafx 的三层防线，前两层都是 PowerShell 实现的：</p>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>第一层  Test-IsProtectedPath   只允许动工作区和桌面        ⭐⭐⭐ 强
 第二层  Test-ScriptSafety      24–33 条规则，黑名单         ⭐⭐ 中
-第三层  模型自觉               4B 模型不可靠                ⭐ 弱
+第三层  模型自觉               小模型不可靠                ⭐ 弱
 </code></pre>
 <h4 id="h-防线-1-路径沙箱-resolve-aipath">防线 1：路径沙箱 <code>Resolve-AiPath</code></h4>
 <p>位置：<code>agent/tools.ps1:199–218</code></p>
@@ -487,7 +487,7 @@ for ($i=0; $i -lt $lines.Count; $i++) { $lines.Insert($i, $new); $i++ }
 </thead>
 <tbody><tr>
 <td>图像处理 / OCR</td>
-<td>4B 是文本模型 + 无视觉库</td>
+<td>本地模型是文本模型 + 无视觉库</td>
 <td>外部工具</td>
 </tr>
 <tr>
@@ -558,7 +558,7 @@ for ($i=0; $i -lt $lines.Count; $i++) { $lines.Insert($i, $new); $i++ }
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-11-30</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

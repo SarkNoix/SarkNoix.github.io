@@ -20,11 +20,11 @@ const DOCS = [
   { id: '07', no: '07', file: '07_PowerShell在Nafx中的作用.md', title: 'PowerShell 在 Nafx 中的作用', group: '结构与原理', desc: '为什么整个项目是纯 PowerShell 写的' },
   { id: '13', no: '13', file: '13_源码文件地图.md', title: '源码文件地图', group: '结构与原理', desc: '想改功能？先在这里找文件' },
 
-  { id: '03', no: '03', file: '03_工具系统总览.md', title: '工具系统总览', group: '工具与技能', desc: '66 个工具如何被选中、校验与执行' },
+  { id: '03', no: '03', file: '03_工具系统总览.md', title: '工具系统总览', group: '工具与技能', desc: '68 个工具如何被选中、校验与执行' },
   { id: '04', no: '04', file: '04_工具调用详解_文件与执行.md', title: '工具调用详解（上）：文件与执行', group: '工具与技能', desc: '文件类、执行类工具的用法手册' },
   { id: '05', no: '05', file: '05_工具调用详解_系统网络数据流程.md', title: '工具调用详解（下）：系统 / 网络 / 数据', group: '工具与技能', desc: '系统、网络、数据、文档、流程、Git' },
   { id: '06', no: '06', file: '06_工具调用实战剧本.md', title: '工具调用实战剧本', group: '工具与技能', desc: '典型任务的完整调用序列' },
-  { id: '08', no: '08', file: '08_技能库与流程模板.md', title: '技能库与流程模板', group: '工具与技能', desc: '29 个技能 + 14 条流程，4B 也能干活的底气' },
+  { id: '08', no: '08', file: '08_技能库与流程模板.md', title: '技能库与流程模板', group: '工具与技能', desc: '29 个技能 + 14 条流程，小模型也能干活的底气' },
 
   { id: '09', no: '09', file: '09_安全边界与风险清单.md', title: '安全边界与风险清单', group: '排障与安全', desc: '哪些事能做、哪些机器上别直接开' },
   { id: '10', no: '10', file: '10_配置参数与运维手册.md', title: '配置参数与运维手册', group: '排障与安全', desc: 'config 每一项、卡了怎么查、怎么调参' },
@@ -33,7 +33,7 @@ const DOCS = [
 const GROUPS = ['入门', '结构与原理', '工具与技能', '排障与安全'];
 const SITE = 'https://sarknoix.github.io';
 const GITHUB_REPO = 'https://github.com/SarkNoix/SarkNoix.github.io';
-const UPDATED = '2026-11-30';
+const UPDATED = '2026-12-18';
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
