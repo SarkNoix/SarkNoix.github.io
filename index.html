@@ -226,26 +226,280 @@
       white-space: nowrap;
     }
     .hero-window__body {
-      display: grid;
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-      gap: 18px;
-      padding: 18px 20px 20px;
-      align-items: start;
+      display: flex;
+      align-items: stretch;
+      padding: 0;
     }
-    .hero-side {
+    /* Hero 里的 DSH 素色面板静态示例 */
+    .hd-side {
+      width: 178px;
+      flex: none;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
+      padding: 14px 10px 10px;
+      background: #f7f7f8;
+      border-right: 1px solid #e8e9ed;
+    }
+    .hd-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 6px 11px;
+      font-size: .82rem;
+      font-weight: 650;
+      color: #1f2329;
+    }
+    .hd-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: #111113;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+      flex: none;
+    }
+    .hd-logo svg { width: 15px; height: 15px; display: block; }
+    .hd-brand em {
+      font-style: normal;
+      font-size: .55rem;
+      letter-spacing: .06em;
+      padding: 1px 4px;
+      border: 1px solid #e8e9ed;
+      border-radius: 4px;
+      color: #9aa0ab;
+      font-weight: 500;
+    }
+    .hd-new {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e8e9ed;
+      border-radius: 10px;
+      background: #fff;
+      color: #1f2329;
+      font-size: .74rem;
+      font-weight: 500;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    }
+    .hd-nav { display: flex; flex-direction: column; gap: 1px; margin-top: 10px; }
+    .hd-nav span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: .72rem;
+      color: #5f6570;
+    }
+    .hd-nav span::before { content: '◇'; width: 12px; text-align: center; color: #9aa0ab; font-size: .64rem; }
+    .hd-nav span:nth-child(2)::before { content: '◷'; }
+    .hd-nav span:nth-child(3)::before { content: '⁂'; }
+    .hd-nav span:nth-child(4)::before { content: '↺'; }
+    .hd-nav span:nth-child(5)::before { content: '···'; }
+    .hd-ws-t { margin: 12px 8px 3px; font-size: .61rem; letter-spacing: .02em; color: #9aa0ab; }
+    .hd-ws { display: flex; flex-direction: column; gap: 1px; }
+    .hd-ws span { padding: 4px 8px; border-radius: 7px; font-size: .7rem; color: #5f6570; }
+    .hd-ws span::before { content: '▸'; display: inline-block; width: 12px; font-size: .56rem; color: #9aa0ab; }
+    .hd-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #e8e9ed;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .hd-foot span { padding: 5px 8px; font-size: .72rem; color: #5f6570; }
+    .hd-foot span::before { content: '⚙'; margin-right: 7px; font-size: .64rem; color: #9aa0ab; }
+    .hd-foot span:last-child::before { content: '⌘'; }
+    .hd-main {
+      flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 18px 13px;
+      background: #fff;
     }
-    .hero-side .mock-steps,
-    .hero-side .mock-result { width: 100%; align-self: stretch; }
-    .hero-side + .hero-side {
-      padding-left: 18px;
-      border-left: 1px solid rgba(0, 0, 0, .07);
+    .hd-head {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e8e9ed;
     }
-    .hero-side .mock-foot { margin-top: 0; }
+    .hd-headtop { display: flex; align-items: center; gap: 10px; }
+    .hd-title {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #1f2329;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hd-title em {
+      font-style: normal;
+      flex: none;
+      font-size: .6rem;
+      font-weight: 500;
+      padding: 1px 5px;
+      border: 1px solid #e8e9ed;
+      border-radius: 5px;
+      color: #9aa0ab;
+    }
+    .hd-themes {
+      display: inline-flex;
+      gap: 1px;
+      padding: 2px;
+      border-radius: 9px;
+      background: #f0f1f4;
+      flex: none;
+    }
+    .hd-themes span { padding: 2px 8px; border-radius: 7px; font-size: .62rem; color: #5f6570; }
+    .hd-themes .on {
+      background: #fff;
+      color: #1f2329;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .08), inset 0 0 0 1px #e8e9ed;
+    }
+    .hd-tabs { display: flex; gap: 18px; font-size: .7rem; color: #9aa0ab; }
+    .hd-tabs .on { position: relative; color: #1f2329; font-weight: 600; }
+    .hd-tabs .on::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -9px;
+      height: 2px;
+      border-radius: 2px;
+      background: #4666f6;
+    }
+    .hd-thread {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 13px 0 8px;
+    }
+    .hd-u { display: flex; justify-content: flex-end; }
+    .hd-u p {
+      max-width: 78%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #edf2fb;
+      border: 1px solid rgba(70, 102, 246, .10);
+      color: #1f2329;
+      font-size: .76rem;
+      line-height: 1.55;
+    }
+    .hd-think {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 3px 6px;
+      border-radius: 7px;
+      font-size: .7rem;
+      color: #5f6570;
+    }
+    .hd-think i { font-style: normal; color: #9aa0ab; font-size: .64rem; }
+    .hd-step { display: flex; align-items: center; gap: 7px; padding: 3px 6px; min-width: 0; }
+    .hd-tag {
+      flex: none;
+      padding: 1px 7px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: .62rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hd-tag--read { background: #eef4ff; border-color: #dbe7ff; color: #2f63d6; }
+    .hd-tag--run { background: #f1edff; border-color: #e0d7ff; color: #6246c9; }
+    .hd-step code {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: .66rem;
+      color: #5f6570;
+    }
+    .hd-ok { color: #1f9d63; font-size: .66rem; flex: none; }
+    .hd-diff { color: #1f9d63; font-family: var(--mono); font-size: .62rem; flex: none; }
+    .hd-say { padding: 5px 6px 0; font-size: .82rem; font-weight: 500; line-height: 1.7; color: #1f2329; }
+    .hd-say b { font-weight: 650; }
+    .hd-meta { padding: 0 6px; font-family: var(--mono); font-size: .6rem; color: #9aa0ab; }
+    .hd-compose { margin-top: auto; padding-top: 6px; }
+    .hd-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding: 0 4px;
+      font-size: .66rem;
+      color: #9aa0ab;
+    }
+    .hd-select span:first-child { color: #5f6570; }
+    .hd-select span::after { content: ' ▾'; color: #9aa0ab; font-size: .54rem; }
+    .hd-input {
+      padding: 9px 10px 8px;
+      border: 1px solid #4666f6;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(70, 102, 246, .12), 0 6px 22px rgba(15, 23, 42, .06);
+    }
+    .hd-ph { min-height: 23px; padding: 1px 5px 6px; font-size: .78rem; color: #9aa0ab; }
+    .hd-tools { display: flex; align-items: center; gap: 6px; }
+    .hd-tools i {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 1px solid #e8e9ed;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: normal;
+      font-size: .66rem;
+      color: #5f6570;
+    }
+    .hd-model {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .68rem;
+      color: #5f6570;
+      white-space: nowrap;
+    }
+    .hd-model b {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #4666f6;
+      font-size: .6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hd-send {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      margin-left: 4px;
+      border-radius: 50%;
+      background: #4666f6;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .68rem;
+      box-shadow: 0 2px 8px rgba(70, 102, 246, .26);
+    }
 
     /* ===== 双卡片展示 ===== */
     .promo { padding: 0 0 clamp(80px, 11vw, 128px); }
@@ -1071,15 +1325,50 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--dpv-line);
     }
-    .pv-dsh-title { display: flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--dpv-text); }
+    .pv-dsh-headtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pv-dsh-title {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--dpv-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .pv-dsh-title em {
       font-style: normal;
+      flex: none;
       font-size: .6rem;
       font-weight: 500;
       padding: 1px 5px;
       border: 1px solid var(--dpv-line);
       border-radius: 5px;
       color: var(--dpv-faint);
+    }
+    .pv-dsh-themes {
+      display: inline-flex;
+      gap: 1px;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--dpv-hover);
+      flex: none;
+    }
+    .pv-dsh-themes span { padding: 2px 6px; border-radius: 6px; font-size: .58rem; color: var(--dpv-dim); }
+    .nfx-preview[data-pv="su"] .pv-dsh-themes span:first-child,
+    .nfx-preview[data-pv="mo"] .pv-dsh-themes span:last-child {
+      background: var(--dpv-card);
+      color: var(--dpv-text);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .08), inset 0 0 0 1px var(--dpv-line);
+    }
+    .nfx-preview[data-pv="mo"] .pv-dsh-themes span:last-child {
+      background: #2c2c33;
+      color: #f2f2f4;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .35), inset 0 0 0 1px #3d3d46;
     }
     .pv-dsh-tabs { display: flex; gap: 16px; font-size: .68rem; color: var(--dpv-faint); }
     .pv-dsh-tabs .on { position: relative; color: var(--dpv-text); font-weight: 600; }
@@ -1111,32 +1400,54 @@
       font-size: .72rem;
       line-height: 1.55;
     }
-    .pv-dsh-a { display: flex; flex-direction: column; gap: 5px; }
-    .pv-dsh-done {
+    .pv-dsh-process { display: flex; flex-direction: column; gap: 4px; }
+    .pv-dsh-think {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--dpv-line);
-      font-size: .66rem;
+      align-items: baseline;
+      gap: 5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: .67rem;
+      line-height: 1.55;
       color: var(--dpv-dim);
     }
-    .pv-dsh-done i {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--dpv-soft);
-      color: var(--dpv-accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-style: normal;
-      font-size: .55rem;
+    .pv-dsh-think i { font-style: normal; flex: none; font-size: .6rem; color: var(--dpv-faint); }
+    .pv-dsh-step { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 2px 6px; }
+    .pv-dsh-step .pv-tag {
+      flex: none;
+      padding: 1px 6px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      font-size: .58rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
-    .pv-dsh-done span { margin-left: auto; color: var(--dpv-faint); }
-    .pv-dsh-a p { margin: 0; font-size: .76rem; line-height: 1.65; color: var(--dpv-text); }
-    .pv-dsh-meter { font-family: var(--mono); font-size: .59rem; color: var(--dpv-faint); }
-    .pv-dsh-ops { display: flex; gap: 8px; font-size: .58rem; color: var(--dpv-faint); }
+    .nfx-preview[data-pv="su"] .pv-tag--read { background: #eef4ff; border-color: #dbe7ff; color: #2f63d6; }
+    .nfx-preview[data-pv="su"] .pv-tag--write { background: #ecf8f1; border-color: #d6efe0; color: #1f8a57; }
+    .nfx-preview[data-pv="mo"] .pv-tag--read { background: #182238; border-color: #263758; color: #8fa8ff; }
+    .nfx-preview[data-pv="mo"] .pv-tag--write { background: #14261e; border-color: #234235; color: #72d39f; }
+    .pv-dsh-step code {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: .61rem;
+      color: var(--dpv-dim);
+    }
+    .pv-dsh-step em {
+      flex: none;
+      margin-left: auto;
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: .58rem;
+      color: var(--dpv-faint);
+    }
+    .pv-dsh-step em.ok { color: var(--dpv-ok, #1f9d63); }
+    .nfx-preview[data-pv="mo"] .pv-dsh-step em.ok { color: #72d39f; }
+    .pv-dsh-say { padding: 4px 6px 0; font-size: .77rem; font-weight: 500; line-height: 1.65; color: var(--dpv-text); }
+    .pv-dsh-say b { font-weight: 650; }
+    .pv-dsh-meter { padding: 0 6px; font-family: var(--mono); font-size: .58rem; color: var(--dpv-faint); }
     .pv-dsh-compose-wrap { margin-top: auto; padding-top: 6px; }
     .pv-dsh-selectors {
       display: flex;
@@ -1149,10 +1460,13 @@
     .pv-dsh-selectors span::after { content: ' ▾'; color: var(--dpv-faint); font-size: .55rem; }
     .pv-dsh-compose {
       padding: 8px 9px 7px;
-      border: 1px solid var(--dpv-line);
-      border-radius: 15px;
+      border: 1px solid var(--dpv-accent);
+      border-radius: 17px;
       background: var(--dpv-card);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+      box-shadow: 0 0 0 2px rgba(70, 102, 246, .12), 0 2px 10px rgba(15, 23, 42, .04);
+    }
+    .nfx-preview[data-pv="mo"] .pv-dsh-compose {
+      box-shadow: 0 0 0 2px rgba(91, 124, 255, .20), 0 2px 10px rgba(0, 0, 0, .18);
     }
     .pv-dsh-ph { min-height: 22px; padding: 1px 4px 5px; font-size: .74rem; color: var(--dpv-faint); }
     .pv-dsh-tools { display: flex; align-items: center; gap: 6px; }
@@ -1526,13 +1840,12 @@
       .nav__links { display: none; }
       .hero { padding-top: calc(var(--nav-h) + 60px); }
       .hero__stage { padding: 14px; }
-      .hero-window__body { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
-      .hero-side + .hero-side {
-        padding-left: 0;
-        padding-top: 14px;
-        border-left: none;
-        border-top: 1px solid rgba(0, 0, 0, .07);
-      }
+      .hd-side { display: none; }
+      .hd-main { padding: 12px 14px 13px; }
+      .hd-title em { display: none; }
+      .hd-u p { max-width: 88%; }
+      .hd-say { font-size: .78rem; }
+      .hd-model { font-size: .64rem; }
       .hero-window__badge { display: none; }
       .stats__grid { grid-template-columns: 1fr; gap: 36px; }
       .stats__head { padding: 14px 16px; }
@@ -1622,7 +1935,7 @@
         <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
 
-      <div class="hero__stage reveal" role="img" aria-label="Nafx 面板任务示例：帮我找出 data 目录里重复的文件，模型识别意图并匹配 find_duplicates 技能，扫描目录、计算哈希、比对分组并返回结果">
+      <div class="hero__stage reveal" role="img" aria-label="Nafx 面板任务示例：帮我找出 data 目录里重复的文件，模型识别意图并匹配 find_duplicates 技能，读取文件、运行命令并返回结果">
         <div class="hero-window">
           <div class="hero-window__bar">
             <span class="hero-dots"><i></i><i></i><i></i></span>
@@ -1630,30 +1943,57 @@
             <span class="hero-window__badge">本地 · Gemma-4-E2B</span>
           </div>
           <div class="hero-window__body">
-            <div class="hero-side">
-              <span class="mock-pill">你</span>
-              <p class="mock-prompt">帮我找出 data 目录里重复的文件</p>
-              <div class="mock-foot"><span>不用写命令</span><span>·</span><span>不用装 Python</span></div>
-            </div>
-            <div class="hero-side">
-              <div class="mock-steps">
-                <div class="mock-step">
-                  <span class="mock-idx">1</span>
-                  <span class="mock-label">识别意图 <span class="mock-k">→ 查重复</span></span>
-                </div>
-                <div class="mock-step">
-                  <span class="mock-idx">2</span>
-                  <span class="mock-label">匹配技能 <span class="mock-k">find_duplicates</span></span>
-                </div>
-                <div class="mock-step mock-step--done">
-                  <span class="mock-idx">✓</span>
-                  <span class="mock-label">扫描目录 · 计算哈希 · 比对分组</span>
-                  <span class="mock-v">已完成</span>
-                </div>
+            <aside class="hd-side">
+              <div class="hd-brand">
+                <span class="hd-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17L12 12zM20 3.5v17L12 12z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/></svg></span>
+                Nafx <em>Agent</em>
               </div>
-              <div class="mock-result">
-                <div class="mock-result__head">skill · find_duplicates</div>
-                <div class="mock-result__body">重复文件按组列出，结果直接返回 · 本地运行 0 元</div>
+              <div class="hd-new">＋ 新会话</div>
+              <div class="hd-nav">
+                <span>模型</span>
+                <span>自动化任务</span>
+                <span>子智能体</span>
+                <span>历史记录</span>
+                <span>更多</span>
+              </div>
+              <div class="hd-ws-t">工作区</div>
+              <div class="hd-ws">
+                <span>脚本</span>
+                <span>data</span>
+                <span>文档</span>
+                <span>其他</span>
+              </div>
+              <div class="hd-foot">
+                <span>设置</span>
+                <span>配置</span>
+              </div>
+            </aside>
+            <div class="hd-main">
+              <div class="hd-head">
+                <div class="hd-headtop">
+                  <div class="hd-title">帮我找出 data 目录里重复的文件 <em>标准模式</em></div>
+                  <div class="hd-themes"><span class="on">素</span><span>墨</span></div>
+                </div>
+                <div class="hd-tabs"><span class="on">对话</span><span>上下文</span><span>编队</span></div>
+              </div>
+              <div class="hd-thread">
+                <div class="hd-u"><p>帮我找出 data 目录里重复的文件</p></div>
+                <div class="hd-think"><i>❋</i>思考 · 先看一下 data 目录里都有什么文件。</div>
+                <div class="hd-step"><span class="hd-tag hd-tag--read">▤ 读取文件</span><code>data\files.log</code><span class="hd-ok">✓</span></div>
+                <div class="hd-step"><span class="hd-tag hd-tag--run">▶ 运行命令</span><code>find_duplicates.ps1</code><span class="hd-diff">+38</span></div>
+                <div class="hd-say">重复文件按组列出，结果直接返回；本地运行，不用写命令。</div>
+                <div class="hd-meta">↯ 18.4 tok/s · 缓存 96% · 上下文 2467 / 4737</div>
+              </div>
+              <div class="hd-compose">
+                <div class="hd-select"><span>默认工作区</span><span>常规</span><span>工作</span></div>
+                <div class="hd-input">
+                  <div class="hd-ph">说点什么，让它去做…</div>
+                  <div class="hd-tools">
+                    <i>⚡</i><i>✦</i><i>⌀</i>
+                    <span class="hd-model"><b>N</b>Gemma-4-E2B-it</span>
+                    <span class="hd-send">➤</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1958,21 +2298,21 @@
   <section class="section" id="themes">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow reveal">五套主题</p>
-        <h2 class="section-title reveal">换一套主题，换一种心情。</h2>
-        <p class="section-sub reveal">浅色、深色、玻璃、素、墨——面板里点一下就能换，不用重启。</p>
+        <p class="eyebrow reveal">素 / 墨 双主题</p>
+        <h2 class="section-title reveal">浅色是素，深色是墨。</h2>
+        <p class="section-sub reveal">两套 DSH 主界面，外加浅色、深色、玻璃三种备选——面板里点一下就能换，不用重启。</p>
       </header>
 
       <div class="theme-stage reveal">
         <div class="theme-bar" role="tablist" aria-label="选择主题预览">
-          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="light"><i class="sw sw--light"></i>浅色</button>
-          <button class="theme-chip is-active" type="button" role="tab" aria-selected="true" data-theme="dark"><i class="sw sw--dark"></i>深色</button>
-          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="glass"><i class="sw sw--glass"></i>玻璃</button>
-          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="su"><i class="sw sw--su"></i>素</button>
+          <button class="theme-chip is-active" type="button" role="tab" aria-selected="true" data-theme="su"><i class="sw sw--su"></i>素</button>
           <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="mo"><i class="sw sw--mo"></i>墨</button>
+          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="light"><i class="sw sw--light"></i>浅色</button>
+          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="dark"><i class="sw sw--dark"></i>深色</button>
+          <button class="theme-chip" type="button" role="tab" aria-selected="false" data-theme="glass"><i class="sw sw--glass"></i>玻璃</button>
         </div>
 
-        <div class="nfx-preview" id="nfxPreview" data-pv="dark" role="img" aria-label="Nafx 面板主题预览：深色主题下的对话界面">
+        <div class="nfx-preview" id="nfxPreview" data-pv="su" role="img" aria-label="Nafx 面板主题预览：素主题下的对话界面">
           <div class="pv-dsh" aria-hidden="true">
             <aside class="pv-dsh-side">
               <div class="pv-dsh-brand">
@@ -1992,6 +2332,7 @@
                 <span>脚本</span>
                 <span>数据</span>
                 <span>文档</span>
+                <span>其他</span>
               </div>
               <div class="pv-dsh-foot">
                 <span>设置</span>
@@ -2000,39 +2341,42 @@
             </aside>
             <div class="pv-dsh-main">
               <div class="pv-dsh-head">
-                <div class="pv-dsh-title">整理工作区文件 <em>标准模式</em></div>
+                <div class="pv-dsh-headtop">
+                  <div class="pv-dsh-title">整理工作区文件 <em>标准模式</em></div>
+                  <div class="pv-dsh-themes"><span>素</span><span>墨</span></div>
+                </div>
                 <div class="pv-dsh-tabs"><span class="on">对话</span><span>上下文</span><span>编队</span></div>
               </div>
               <div class="pv-dsh-thread">
                 <div class="pv-dsh-u">
                   <p>帮我把工作区里的文件按扩展名分类整理一下，重名不要覆盖。</p>
-                  <div class="pv-dsh-ops"><span>复制</span><span>重答</span><span>原输出</span></div>
                 </div>
-                <div class="pv-dsh-a">
-                  <div class="pv-dsh-done"><i>✓</i>完成 · 3 步 · 用时 1.4 秒<span>▸</span></div>
-                  <p>已经整理好了，文件按 <b>脚本 / 数据 / 文档 / 其他</b> 分到了四个子目录，重名文件保留了两份。</p>
-                  <div class="pv-dsh-meter">↯ 127.0 tok/s · 缓存 86% · 上下文 21500 / 1000000 · Σ 21500 tok</div>
-                  <div class="pv-dsh-ops"><span>复制</span><span>原输出</span></div>
+                <div class="pv-dsh-process">
+                  <div class="pv-dsh-think"><i>❋</i><span>思考 · 先检查工作区里现有文件，再按扩展名分类。</span></div>
+                  <div class="pv-dsh-step"><span class="pv-tag pv-tag--read">▤ 读取文件</span><code>data\files.log</code><em class="ok">✓</em></div>
+                  <div class="pv-dsh-step"><span class="pv-tag pv-tag--write">✎ 写入文件</span><code>scripts\sort-files.ps1</code><em>+42</em></div>
+                  <div class="pv-dsh-say">已经整理好了，文件按 <b>脚本 / 数据 / 文档 / 其他</b> 分到了四个子目录，重名文件保留了两份。</div>
                 </div>
+                <div class="pv-dsh-meter">↯ 18.4 tok/s · 缓存 96% · 上下文 2467 / 4737</div>
               </div>
               <div class="pv-dsh-compose-wrap">
                 <div class="pv-dsh-selectors"><span>默认工作区</span><span>常规</span><span>工作</span></div>
                 <div class="pv-dsh-compose">
                   <div class="pv-dsh-ph">说点什么，让它去做…</div>
                   <div class="pv-dsh-tools">
-                    <i>⚡</i><i>✦</i><i>⌫</i>
-                    <span class="pv-dsh-model"><b>N</b>Gemma 3 12B</span>
+                    <i>⚡</i><i>✦</i><i>⌀</i>
+                    <span class="pv-dsh-model"><b>N</b>Gemma-4-E2B-it</span>
                     <span class="pv-dsh-send">➤</span>
                   </div>
                 </div>
-                <div class="pv-dsh-status">1 轮 1 步 · 127 tok/s ｜ 21.5K tok · 缓存命中 86% ｜ 2%</div>
+                <div class="pv-dsh-status">1 轮 1 步 · 18.4 tok/s ｜ 缓存命中 96% ｜ 上下文 52%</div>
               </div>
             </div>
           </div>
           <div class="pv-top">
             <span class="pv-dots"><i></i><i></i><i></i></span>
             <span class="pv-title">Nafx 面板 · 127.0.0.1:8090</span>
-            <span class="pv-theme-name" id="pvThemeName">深色</span>
+            <span class="pv-theme-name" id="pvThemeName">素</span>
           </div>
           <div class="pv-body">
             <aside class="pv-side">
@@ -2066,7 +2410,7 @@
           </div>
         </div>
 
-        <p class="theme-note"><strong>当前预览</strong><span id="pvNote">深色 · 默认主题：低亮度、简约，夜里不刺眼</span></p>
+        <p class="theme-note"><strong>当前预览</strong><span id="pvNote">素 · 浅色 DSH 界面：窄侧栏、过程流单行展示、大圆角输入卡片，左下角设置 / 配置</span></p>
       </div>
     </div>
   </section>
@@ -2163,8 +2507,8 @@
         light: { name: '浅色', desc: '白底 + 蓝色强调，白天看最清爽' },
         dark: { name: '深色', desc: '默认主题：低亮度、简约，夜里不刺眼' },
         glass: { name: '玻璃', desc: '液态玻璃：粉紫渐变 + 毛玻璃，文字带暗影压得住' },
-        su: { name: '素', desc: 'DSH 布局：窄侧栏、居中消息列、大圆角输入卡片，左下角设置 / 配置' },
-        mo: { name: '墨', desc: '素主题的深色版，同一套 DSH 布局换成墨黑配色' }
+        su: { name: '素', desc: '浅色 DSH 界面：窄侧栏、过程流单行展示、大圆角输入卡片，左下角设置 / 配置' },
+        mo: { name: '墨', desc: '深色 DSH 界面：同一套布局换成墨黑配色，过程分类标签在暗色下更醒目' }
       };
 
       function setTheme(t) {
@@ -2185,7 +2529,7 @@
           setTheme(this.getAttribute('data-theme'));
         });
       }
-      setTheme('dark');
+      setTheme('su');
 
       update();
     })();
