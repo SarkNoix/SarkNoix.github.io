@@ -667,7 +667,7 @@
       color: rgba(255, 255, 255, .55);
     }
 
-    /* 当前状态数据表 */
+    /* 9 个实测任务明细 */
     .stats__board {
       margin-top: clamp(36px, 5vw, 56px);
       border: 1px solid rgba(255, 255, 255, .12);
@@ -937,6 +937,262 @@
     .nfx-preview[data-pv="mo"] .pv-msg--ai p { color: var(--pv-fg); }
     .nfx-preview[data-pv="su"] .pv-step,
     .nfx-preview[data-pv="mo"] .pv-step { padding-left: 0; }
+
+    /* ===== 素 / 墨：DSH 新界面预览 ===== */
+    .pv-dsh { display: none; min-height: 360px; background: var(--dpv-main); color: var(--dpv-text); }
+    .nfx-preview[data-pv="su"] {
+      --dpv-side: #f7f7f8;
+      --dpv-main: #ffffff;
+      --dpv-card: #ffffff;
+      --dpv-line: #e8e9ed;
+      --dpv-hover: #f0f1f4;
+      --dpv-text: #1f2329;
+      --dpv-dim: #5f6570;
+      --dpv-faint: #9aa0ab;
+      --dpv-accent: #4666f6;
+      --dpv-soft: #eef2ff;
+      --dpv-user: #edf2fb;
+    }
+    .nfx-preview[data-pv="mo"] {
+      --dpv-side: #111113;
+      --dpv-main: #171719;
+      --dpv-card: #1d1d20;
+      --dpv-line: #27272b;
+      --dpv-hover: #232327;
+      --dpv-text: #ececee;
+      --dpv-dim: #a3a3ab;
+      --dpv-faint: #70707a;
+      --dpv-accent: #5b7cff;
+      --dpv-soft: #1c2338;
+      --dpv-user: #1e2432;
+    }
+    .nfx-preview[data-pv="su"] .pv-top,
+    .nfx-preview[data-pv="su"] .pv-body,
+    .nfx-preview[data-pv="mo"] .pv-top,
+    .nfx-preview[data-pv="mo"] .pv-body { display: none; }
+    .nfx-preview[data-pv="su"] .pv-dsh,
+    .nfx-preview[data-pv="mo"] .pv-dsh { display: flex; }
+    .pv-dsh-side {
+      width: 186px;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 10px 10px;
+      background: var(--dpv-side);
+      border-right: 1px solid var(--dpv-line);
+    }
+    .pv-dsh-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 6px 10px;
+      font-size: .82rem;
+      font-weight: 650;
+      color: var(--dpv-text);
+    }
+    .pv-dsh-logo {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: #111113;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+      flex: none;
+    }
+    .pv-dsh-logo svg { width: 14px; height: 14px; display: block; }
+    .pv-dsh-brand em {
+      font-style: normal;
+      font-size: .56rem;
+      letter-spacing: .06em;
+      padding: 1px 4px;
+      border: 1px solid var(--dpv-line);
+      border-radius: 4px;
+      color: var(--dpv-faint);
+      font-weight: 500;
+    }
+    .pv-dsh-new {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      border: 1px solid var(--dpv-line);
+      border-radius: 9px;
+      background: var(--dpv-card);
+      color: var(--dpv-text);
+      font-size: .74rem;
+      font-weight: 500;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    }
+    .pv-dsh-nav { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }
+    .pv-dsh-nav span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: .72rem;
+      color: var(--dpv-dim);
+    }
+    .pv-dsh-nav span::before { content: '◇'; font-size: .64rem; color: var(--dpv-faint); width: 12px; text-align: center; }
+    .pv-dsh-nav span:nth-child(2)::before { content: '◷'; }
+    .pv-dsh-nav span:nth-child(3)::before { content: '⁂'; }
+    .pv-dsh-nav span:nth-child(4)::before { content: '↺'; }
+    .pv-dsh-nav span:nth-child(5)::before { content: '···'; }
+    .pv-dsh-ws-t { margin: 12px 8px 4px; font-size: .62rem; color: var(--dpv-faint); }
+    .pv-dsh-ws { display: flex; flex-direction: column; gap: 2px; }
+    .pv-dsh-ws span { padding: 4px 8px; font-size: .68rem; color: var(--dpv-dim); }
+    .pv-dsh-ws span::before { content: '▸ '; color: var(--dpv-faint); font-size: .58rem; }
+    .pv-dsh-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--dpv-line);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pv-dsh-foot span { padding: 5px 8px; font-size: .72rem; color: var(--dpv-dim); }
+    .pv-dsh-foot span::before { content: '⚙'; margin-right: 7px; font-size: .64rem; color: var(--dpv-faint); }
+    .pv-dsh-foot span:last-child::before { content: '⌘'; }
+    .pv-dsh-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 11px 18px 12px;
+      background: var(--dpv-main);
+    }
+    .pv-dsh-head {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--dpv-line);
+    }
+    .pv-dsh-title { display: flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--dpv-text); }
+    .pv-dsh-title em {
+      font-style: normal;
+      font-size: .6rem;
+      font-weight: 500;
+      padding: 1px 5px;
+      border: 1px solid var(--dpv-line);
+      border-radius: 5px;
+      color: var(--dpv-faint);
+    }
+    .pv-dsh-tabs { display: flex; gap: 16px; font-size: .68rem; color: var(--dpv-faint); }
+    .pv-dsh-tabs .on { position: relative; color: var(--dpv-text); font-weight: 600; }
+    .pv-dsh-tabs .on::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--dpv-accent);
+    }
+    .pv-dsh-thread {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 0 6px;
+    }
+    .pv-dsh-u { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .pv-dsh-u p {
+      margin: 0;
+      max-width: 76%;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: var(--dpv-user);
+      color: var(--dpv-text);
+      font-size: .72rem;
+      line-height: 1.55;
+    }
+    .pv-dsh-a { display: flex; flex-direction: column; gap: 5px; }
+    .pv-dsh-done {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--dpv-line);
+      font-size: .66rem;
+      color: var(--dpv-dim);
+    }
+    .pv-dsh-done i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--dpv-soft);
+      color: var(--dpv-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: normal;
+      font-size: .55rem;
+    }
+    .pv-dsh-done span { margin-left: auto; color: var(--dpv-faint); }
+    .pv-dsh-a p { margin: 0; font-size: .76rem; line-height: 1.65; color: var(--dpv-text); }
+    .pv-dsh-meter { font-family: var(--mono); font-size: .59rem; color: var(--dpv-faint); }
+    .pv-dsh-ops { display: flex; gap: 8px; font-size: .58rem; color: var(--dpv-faint); }
+    .pv-dsh-compose-wrap { margin-top: auto; padding-top: 6px; }
+    .pv-dsh-selectors {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: .64rem;
+      color: var(--dpv-dim);
+    }
+    .pv-dsh-selectors span::after { content: ' ▾'; color: var(--dpv-faint); font-size: .55rem; }
+    .pv-dsh-compose {
+      padding: 8px 9px 7px;
+      border: 1px solid var(--dpv-line);
+      border-radius: 15px;
+      background: var(--dpv-card);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+    }
+    .pv-dsh-ph { min-height: 22px; padding: 1px 4px 5px; font-size: .74rem; color: var(--dpv-faint); }
+    .pv-dsh-tools { display: flex; align-items: center; gap: 6px; }
+    .pv-dsh-tools i {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      border: 1px solid var(--dpv-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: normal;
+      font-size: .62rem;
+      color: var(--dpv-dim);
+    }
+    .pv-dsh-model { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: .64rem; color: var(--dpv-dim); white-space: nowrap; }
+    .pv-dsh-model b {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      background: var(--dpv-soft);
+      color: var(--dpv-accent);
+      font-size: .55rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pv-dsh-send {
+      width: 25px;
+      height: 25px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--dpv-accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .64rem;
+    }
+    .pv-dsh-status { margin-top: 6px; text-align: center; font-size: .58rem; color: var(--dpv-faint); }
 
     .pv-top {
       display: flex;
@@ -1306,6 +1562,24 @@
       .pv-status { margin-top: 0; margin-left: auto; }
       .pv-main { padding: 14px; }
       .nfx-preview { border-radius: 18px; }
+      .pv-dsh { flex-direction: column; min-height: 0; }
+      .pv-dsh-side {
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        padding: 10px 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--dpv-line);
+      }
+      .pv-dsh-brand { padding: 0; }
+      .pv-dsh-new, .pv-dsh-ws-t, .pv-dsh-ws, .pv-dsh-foot { display: none; }
+      .pv-dsh-nav { flex-direction: row; flex-wrap: wrap; gap: 3px; margin: 0 0 0 auto; }
+      .pv-dsh-nav span { padding: 4px 7px; font-size: .68rem; }
+      .pv-dsh-nav span::before { display: none; }
+      .pv-dsh-main { padding: 12px 14px; }
+      .pv-dsh-u p { max-width: 88%; }
     }
 
     /* ===== 减少动效 ===== */
@@ -1348,12 +1622,12 @@
         <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
 
-      <div class="hero__stage reveal" role="img" aria-label="Nafx 面板任务示例：帮我找出 data 目录里重复的文件，模型识别意图并匹配 find_duplicates 技能，扫描目录、计算哈希、比对分组并返回结果">
+      <div class="hero__stage reveal" role="img" aria-label="Nafx 面板任务示例：帮我找出 data 目录里重复的文件，模型识别意图并匹配 find_duplicates 技能，扫描目录、计算哈希、比对分组，43 秒返回结果">
         <div class="hero-window">
           <div class="hero-window__bar">
             <span class="hero-dots"><i></i><i></i><i></i></span>
             <span class="hero-window__title">Nafx 面板 · 127.0.0.1:8090</span>
-            <span class="hero-window__badge">本地 · Gemma-4-E2B</span>
+            <span class="hero-window__badge">本地 · 4B 模型</span>
           </div>
           <div class="hero-window__body">
             <div class="hero-side">
@@ -1374,7 +1648,7 @@
                 <div class="mock-step mock-step--done">
                   <span class="mock-idx">✓</span>
                   <span class="mock-label">扫描目录 · 计算哈希 · 比对分组</span>
-                  <span class="mock-v">已完成</span>
+                  <span class="mock-v">43 秒</span>
                 </div>
               </div>
               <div class="mock-result">
@@ -1401,7 +1675,7 @@
         </div>
         <div class="promo__art promo__art--a" aria-hidden="true">
           <div class="mock-top">
-            <span class="mock-pill">本地 · llama.cpp · Gemma</span>
+            <span class="mock-pill">本地 · llama.cpp 4B</span>
             <span class="mock-pill mock-pill--ok">本地运行 · 免费</span>
           </div>
           <p class="mock-prompt">把 data 压缩成 zip</p>
@@ -1417,7 +1691,7 @@
             <div class="mock-step mock-step--done">
               <span class="mock-idx">✓</span>
               <span class="mock-label">执行脚本并校验输出</span>
-              <span class="mock-v">已完成</span>
+              <span class="mock-v">31 秒</span>
             </div>
           </div>
           <div class="mock-foot"><span>1 步完成</span><span>·</span><span>不联网</span><span>·</span><span>不花钱</span></div>
@@ -1429,7 +1703,7 @@
         <h2 class="promo__title">想快，就切云端。</h2>
         <p class="promo__sub">本地 llama.cpp 默认不花钱；想更快可以接 DeepSeek、智谱、百炼或自建中转，面板里能看到累计花费。</p>
         <div class="promo__links">
-          <a class="link" href="#data">看当前数据</a>
+          <a class="link" href="#data">看实测数据</a>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">看文档</a>
         </div>
         <div class="promo__art promo__art--b" aria-hidden="true">
@@ -1450,7 +1724,7 @@
             <div class="mock-step mock-step--done">
               <span class="mock-idx">✓</span>
               <span class="mock-label">汇总并返回数字</span>
-              <span class="mock-v">已完成</span>
+              <span class="mock-v">24 秒</span>
             </div>
           </div>
           <div class="mock-foot"><span>本地 / 云端一键切换</span><span>·</span><span>用量记在面板里</span></div>
@@ -1472,15 +1746,15 @@
         <div class="feature__text">
           <p class="eyebrow">架构</p>
           <h3>模型只管判断，干活交给技能。</h3>
-          <p>把验证过的做法提前写成脚本，模型只负责挑。本地 Gemma 小模型，也能干出像样的活。</p>
+          <p>把验证过的做法提前写成脚本，模型只负责挑。一个 4B 的小模型，也能干出像样的活。</p>
           <ul class="feature__list">
-            <li>68 个工具 · 29 个预设技能 · 14 条流程模板</li>
-            <li>纯 PowerShell，不用装 Python / Node / Docker；8 GB 内存、没显卡也能跑</li>
-            <li>支持子智能体分工（每个 4K 上下文）与后台进程管理</li>
+            <li>29 个预设技能 · 66 个内置工具</li>
+            <li>找重复文件：让模型自己写 700 秒超时还出错，交给技能 204 秒出对结果</li>
+            <li>9 个常见任务实测全对，平均 45 秒</li>
           </ul>
-          <a class="link" href="#data">看当前数据</a>
+          <a class="link" href="#data">看实测数据</a>
         </div>
-        <div class="feature__art feature__art--a" role="img" aria-label="技能调用示例：find_duplicates 扫描目录、计算哈希，找出重复文件">
+        <div class="feature__art feature__art--a" role="img" aria-label="技能调用示例：find_duplicates 扫描目录、计算哈希，43 秒找出重复文件">
           <div class="mock-panel">
             <div class="mock-top">
               <span class="mock-pill">本地 · 1 步完成</span>
@@ -1511,11 +1785,11 @@
           </ul>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 看看</a>
         </div>
-        <div class="feature__art feature__art--b" role="img" aria-label="面板里每一步都可见：读取、修改、回读验证、收尾，改文件标出 +3 / -2 行">
+        <div class="feature__art feature__art--b" role="img" aria-label="面板里每一步都可见：读取、修改、回读验证、收尾，共 4 步 68 秒，改文件标出 +3 / -2 行">
           <div class="mock-panel">
             <div class="mock-top">
               <span class="mock-pill">面板 · 每一步可见</span>
-              <span class="mock-time">4 步 · 每步可见</span>
+              <span class="mock-time">4 步 · 68 秒</span>
             </div>
             <p class="mock-prompt">把 hello.txt 里的 hello 改成 HELLO</p>
             <div class="mock-steps">
@@ -1555,51 +1829,55 @@
   <section class="section stats" id="data">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow reveal">当前状态</p>
-        <h2 class="section-title reveal">现在的 Nafx，几个关键数字。</h2>
-        <p class="section-sub reveal">四核 i3、8 GB 内存、没有显卡的老机器，本地 Gemma-4-E2B-it 模型。</p>
+        <p class="eyebrow reveal">实测数据</p>
+        <h2 class="section-title reveal">几个数字，都是真跑出来的。</h2>
+        <p class="section-sub reveal">四核 i3、8 GB 内存、没有显卡的老机器，本地 4B 模型。</p>
       </header>
 
       <div class="stats__grid">
-        <div class="stat reveal">
-          <strong>68</strong>
-          <span>内置工具 schema</span>
-        </div>
         <div class="stat reveal">
           <strong>29</strong>
           <span>预设技能</span>
         </div>
         <div class="stat reveal">
-          <strong>14</strong>
-          <span>流程模板</span>
+          <strong>66</strong>
+          <span>内置工具</span>
+        </div>
+        <div class="stat reveal">
+          <strong>45s</strong>
+          <span>平均任务耗时 · 9 个实测任务</span>
         </div>
       </div>
 
       <div class="stats__board reveal">
         <div class="stats__head">
-          <h3>2026-12 现状一览</h3>
-          <span>数据来源：E:\Nafx 当前源码与配置</span>
+          <h3>9 个实测任务，全部做对</h3>
+          <span>i3-10105F · 8 GB 内存 · 无显卡 · 本地 4B 模型</span>
         </div>
         <table class="stats-table">
           <thead>
-            <tr><th>项</th><th>当前值</th><th>说明</th></tr>
+            <tr><th>任务</th><th>耗时</th><th>走的路子</th></tr>
           </thead>
           <tbody>
-            <tr><td>默认本地模型</td><td><b>Gemma-4-E2B-it-Q4_K_M</b></td><td>本地 llama.cpp，纯 CPU 推理</td></tr>
-            <tr><td>上下文 / 步数</td><td>6144 token · 单步 1200 · 最多 25 步</td><td>单步超时 240 秒</td></tr>
-            <tr><td>工具系统</td><td>68 个 schema / 66 个分发</td><td>含 subagent 子智能体</td></tr>
-            <tr><td>技能与流程</td><td>29 个技能 · 14 条流程模板</td><td>含 3 个场景包</td></tr>
-            <tr><td>子智能体</td><td>每个最多 4096 token</td><td>独立上下文，数量按当前可用内存限制</td></tr>
-            <tr><td>面板</td><td>5 套主题</td><td>子智能体抽屉、后台程序列表（可终止）、模型输出翻译与原始 JSON</td></tr>
+            <tr><td>data 目录里有几个文件</td><td>25 秒</td><td>run_cmd</td></tr>
+            <tr><td>统计各种文件类型各多少个</td><td>31 秒</td><td>skill count_ext</td></tr>
+            <tr><td>订单金额加起来多少</td><td><b>24 秒</b></td><td>skill sum_field</td></tr>
+            <tr><td>test 里有没有重复文件</td><td>43 秒</td><td>skill find_duplicates</td></tr>
+            <tr><td>把 hello.txt 里的 hello 改成 HELLO</td><td>68 秒</td><td>read → replace → read → finish</td></tr>
+            <tr><td>orders.jsonl 有多少行</td><td>43 秒</td><td>run_cmd</td></tr>
+            <tr><td>新建 note.txt 写「你好世界」</td><td>44 秒</td><td>write_file → finish</td></tr>
+            <tr><td>看看有没有特别大的文件</td><td>93 秒</td><td>skill find_large</td></tr>
+            <tr><td>把 data 压缩成 zip</td><td>31 秒</td><td>skill zip_dir</td></tr>
           </tbody>
         </table>
         <div class="stats__meta">
-          <span>核心源码 <strong>agent.ps1 5568 行</strong> · <strong>tools.ps1 3759 行</strong> · <strong>monitor.ps1 2488 行</strong> · <strong>dashboard.html 9714 行</strong></span>
-          <span>2026-12-18 更新，旧版实测数据已移除。</span>
+          <span>最快 <strong>24 秒</strong> · 最慢 <strong>93 秒</strong> · 平均 <strong>45 秒</strong> · <strong>9 / 9 全对</strong></span>
+          <span>2026-11 上旬数据，提示词未精简、未预热；之后同任务从 197 秒降到 56 秒。</span>
         </div>
       </div>
     </div>
   </section>
+
   <!-- ===== 知识库入口 ===== -->
   <section class="section" id="docs">
     <div class="wrap">
@@ -1620,7 +1898,7 @@
         <article class="doc-tile reveal">
           <p class="no">03 · 工具与技能</p>
           <h3>工具系统总览</h3>
-          <p>68 个工具怎么被模型选中、怎么校验执行，附 5 篇调用详解与实战剧本。</p>
+          <p>66 个工具怎么被模型选中、怎么校验执行，附 5 篇调用详解与实战剧本。</p>
           <a class="link" href="docs/03.html">读 03 →</a>
         </article>
 
@@ -1673,7 +1951,7 @@
         <article class="card reveal">
           <p class="eyebrow">改文本</p>
           <h3>读文件、改内容、回读确认</h3>
-          <p>把 hello.txt 里的 hello 改成 HELLO，读→改→验证→收尾，每一步都能在面板看到。</p>
+          <p>把 hello.txt 里的 hello 改成 HELLO，读→改→验证→收尾，四步，68 秒。</p>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 看看</a>
         </article>
       </div>
@@ -1699,6 +1977,62 @@
         </div>
 
         <div class="nfx-preview" id="nfxPreview" data-pv="dark" role="img" aria-label="Nafx 面板主题预览：深色主题下的对话界面">
+          <div class="pv-dsh" aria-hidden="true">
+            <aside class="pv-dsh-side">
+              <div class="pv-dsh-brand">
+                <span class="pv-dsh-logo"><svg viewBox="0 0 24 24"><path d="M4 3.5v17L12 12zM20 3.5v17L12 12z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/></svg></span>
+                Nafx <em>Agent</em>
+              </div>
+              <div class="pv-dsh-new">＋ 新会话</div>
+              <nav class="pv-dsh-nav">
+                <span>模型</span>
+                <span>自动化任务</span>
+                <span>子智能体</span>
+                <span>历史记录</span>
+                <span>更多</span>
+              </nav>
+              <div class="pv-dsh-ws-t">工作区</div>
+              <div class="pv-dsh-ws">
+                <span>脚本</span>
+                <span>数据</span>
+                <span>文档</span>
+              </div>
+              <div class="pv-dsh-foot">
+                <span>设置</span>
+                <span>配置</span>
+              </div>
+            </aside>
+            <div class="pv-dsh-main">
+              <div class="pv-dsh-head">
+                <div class="pv-dsh-title">整理工作区文件 <em>标准模式</em></div>
+                <div class="pv-dsh-tabs"><span class="on">对话</span><span>上下文</span><span>编队</span></div>
+              </div>
+              <div class="pv-dsh-thread">
+                <div class="pv-dsh-u">
+                  <p>帮我把工作区里的文件按扩展名分类整理一下，重名不要覆盖。</p>
+                  <div class="pv-dsh-ops"><span>复制</span><span>重答</span><span>原输出</span></div>
+                </div>
+                <div class="pv-dsh-a">
+                  <div class="pv-dsh-done"><i>✓</i>完成 · 3 步 · 用时 1.4 秒<span>▸</span></div>
+                  <p>已经整理好了，文件按 <b>脚本 / 数据 / 文档 / 其他</b> 分到了四个子目录，重名文件保留了两份。</p>
+                  <div class="pv-dsh-meter">↯ 127.0 tok/s · 缓存 86% · 上下文 21500 / 1000000 · Σ 21500 tok</div>
+                  <div class="pv-dsh-ops"><span>复制</span><span>原输出</span></div>
+                </div>
+              </div>
+              <div class="pv-dsh-compose-wrap">
+                <div class="pv-dsh-selectors"><span>默认工作区</span><span>常规</span><span>工作</span></div>
+                <div class="pv-dsh-compose">
+                  <div class="pv-dsh-ph">说点什么，让它去做…</div>
+                  <div class="pv-dsh-tools">
+                    <i>⚡</i><i>✦</i><i>⌫</i>
+                    <span class="pv-dsh-model"><b>N</b>Gemma 3 12B</span>
+                    <span class="pv-dsh-send">➤</span>
+                  </div>
+                </div>
+                <div class="pv-dsh-status">1 轮 1 步 · 127 tok/s ｜ 21.5K tok · 缓存命中 86% ｜ 2%</div>
+              </div>
+            </div>
+          </div>
           <div class="pv-top">
             <span class="pv-dots"><i></i><i></i><i></i></span>
             <span class="pv-title">Nafx 面板 · 127.0.0.1:8090</span>
@@ -1713,7 +2047,7 @@
                 <span>历史</span>
                 <span>设置</span>
               </nav>
-              <div class="pv-status"><i></i>llama.cpp · Gemma</div>
+              <div class="pv-status"><i></i>llama.cpp · 4B</div>
             </aside>
             <div class="pv-main">
               <div class="pv-thread">
@@ -1723,7 +2057,7 @@
                 </div>
                 <div class="pv-msg pv-msg--ai">
                   <span class="who">Nafx</span>
-                  <div class="pv-tool"><span class="pv-tag">skill</span>find_duplicates<span class="pv-ok">✓ 完成</span></div>
+                  <div class="pv-tool"><span class="pv-tag">skill</span>find_duplicates<span class="pv-ok">✓ 43 秒</span></div>
                   <div class="pv-step">扫描目录 → 计算哈希 → 比对分组</div>
                   <p>重复文件按组列出，结果直接返回。</p>
                 </div>
@@ -1833,8 +2167,8 @@
         light: { name: '浅色', desc: '白底 + 蓝色强调，白天看最清爽' },
         dark: { name: '深色', desc: '默认主题：低亮度、简约，夜里不刺眼' },
         glass: { name: '玻璃', desc: '液态玻璃：粉紫渐变 + 毛玻璃，文字带暗影压得住' },
-        su: { name: '素', desc: '中性灰阶、消息平铺无气泡，只把蓝色留给交互' },
-        mo: { name: '墨', desc: '素主题的深色版，同一套排布换深色配色' }
+        su: { name: '素', desc: 'DSH 布局：窄侧栏、居中消息列、大圆角输入卡片，左下角设置 / 配置' },
+        mo: { name: '墨', desc: '素主题的深色版，同一套 DSH 布局换成墨黑配色' }
       };
 
       function setTheme(t) {
