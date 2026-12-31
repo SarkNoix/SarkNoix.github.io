@@ -2727,6 +2727,10 @@
     @media (prefers-reduced-motion: reduce) {
       .hero__art { animation: none !important; }
     }
+
+    /* 第五层补充：艺术字轮换语录时的淡入淡出 */
+    .hero__art { transition: opacity .45s ease; }
+    .hero__art.is-swap { opacity: 0; }
   </style>
 </head>
 <body>
@@ -2751,7 +2755,7 @@
 
   <!-- ===== Hero ===== -->
   <section class="hero" id="top">
-    <span class="hero__art" aria-hidden="true">无限进步</span>
+    <span class="hero__art" id="heroArt" aria-hidden="true">无限进步</span>
     <div class="wrap">
       <p class="eyebrow reveal">本地 AI 助手 · Windows 原生</p>
       <h1 class="hero__title reveal">让所有电脑都能跑上本地Agent</h1>
@@ -3529,5 +3533,28 @@
     })();
   </script>
 
-</body>
+
+  <script>
+    /* 首屏艺术字：随机轮换语录 */
+    (function () {
+      var el = document.getElementById('heroArt');
+      if (!el) return;
+      var quotes = ['无限进步', '自己动手', '本地优先', '小步快跑', '少说多做', '离线可用', '能跑就行', '本地运行'];
+      var last = 0;
+      function pick() {
+        var i = Math.floor(Math.random() * quotes.length);
+        if (i === last) i = (i + 1) % quotes.length;
+        last = i;
+        return quotes[i];
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      setInterval(function () {
+        el.classList.add('is-swap');
+        setTimeout(function () {
+          el.textContent = pick();
+          el.classList.remove('is-swap');
+        }, 460);
+      }, 5000);
+    })();
+  </script></body>
 </html>
