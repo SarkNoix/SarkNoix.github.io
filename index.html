@@ -2661,6 +2661,21 @@
       .nfx-preview[data-pv="su"] .pv-dsh-side,
       .nfx-preview[data-pv="mo"] .pv-dsh-side { border-right: none; border-bottom: 1px solid var(--dpv-line); }
     }
+
+    /* ============================================================
+       第四层：微调 —— 关掉滚动进场、鼠标追光调淡
+       ============================================================ */
+    html.js .reveal,
+    html.js .reveal.in {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+      transition-delay: 0ms !important;
+    }
+    .spot::after {
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 62%);
+    }
   </style>
 </head>
 <body>
