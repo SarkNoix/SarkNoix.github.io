@@ -2280,9 +2280,179 @@
       -webkit-backdrop-filter: blur(22px) saturate(160%);
       backdrop-filter: blur(22px) saturate(160%);
     }
+
+    /* ============================================================
+       第二层：动效（GLM 渐变 + DeepSeek 蓝 + Apple 滚动动效 + Fluent 玻璃）
+       ============================================================ */
+    ::selection { background: rgba(70, 102, 246, .25); }
+
+    /* 背景极光：四团慢慢飘的色块 */
+    .aurora {
+      position: fixed;
+      inset: -14%;
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(70px) saturate(140%);
+      opacity: .55;
+    }
+    .aurora i {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .aurora i:nth-child(1) { width: 46vw; height: 46vw; left: 2%; top: 0;
+      background: radial-gradient(circle at 35% 35%, rgba(118, 166, 255, .90), rgba(118, 166, 255, 0) 68%);
+      animation: auroraA 22s ease-in-out infinite alternate; }
+    .aurora i:nth-child(2) { width: 42vw; height: 42vw; right: -4%; top: 6%;
+      background: radial-gradient(circle at 60% 40%, rgba(255, 150, 208, .85), rgba(255, 150, 208, 0) 68%);
+      animation: auroraB 26s ease-in-out infinite alternate; }
+    .aurora i:nth-child(3) { width: 44vw; height: 44vw; left: 28%; bottom: -8%;
+      background: radial-gradient(circle at 50% 50%, rgba(130, 228, 190, .80), rgba(130, 228, 190, 0) 68%);
+      animation: auroraC 30s ease-in-out infinite alternate; }
+    .aurora i:nth-child(4) { width: 38vw; height: 38vw; right: 18%; top: 38%;
+      background: radial-gradient(circle at 45% 55%, rgba(190, 160, 255, .75), rgba(190, 160, 255, 0) 68%);
+      animation: auroraD 24s ease-in-out infinite alternate; }
+    @keyframes auroraA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(9vw, 6vh, 0) scale(1.15); } }
+    @keyframes auroraB { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-8vw, 8vh, 0) scale(.92); } }
+    @keyframes auroraC { from { transform: translate3d(0, 0, 0) scale(.95); } to { transform: translate3d(6vw, -7vh, 0) scale(1.12); } }
+    @keyframes auroraD { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-5vw, -6vh, 0) scale(1.1); } }
+
+    /* 顶部滚动进度条 */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 30;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: var(--spectrum);
+      box-shadow: 0 0 12px rgba(108, 199, 255, .8);
+      pointer-events: none;
+    }
+
+    /* 滚动进场 */
+    html.js .reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(.985);
+      filter: blur(6px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease);
+      transition-delay: var(--rd, 0ms);
+    }
+    html.js .reveal.in { opacity: 1; transform: none; filter: none; }
+
+    /* 鼠标跟着走的卡片高光 */
+    .spot { position: relative; }
+    .spot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 2;
+      transition: opacity .4s var(--ease);
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 62%);
+    }
+    .spot:hover::after { opacity: 1; }
+
+    /* 主标题：慢慢流动的渐变字 */
+    .hero__title {
+      background: linear-gradient(100deg, #16161a 0%, #1d1d1f 30%, #2f55f0 44%, #8a3dff 56%, #ff4f9e 66%, #1d1d1f 80%, #1d1d1f 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: titleFlow 10s ease-in-out infinite alternate;
+    }
+    @keyframes titleFlow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+    /* 按钮：悬停上浮 + 扫光 */
+    .btn { transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: -30%; bottom: -30%;
+      left: -70%;
+      width: 38%;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0));
+      transform: skewX(-18deg);
+      transition: left .65s var(--ease);
+      pointer-events: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover::before { left: 135%; }
+    .btn:active { transform: translateY(0) scale(.98); }
+
+    /* 导航链接 hover 出小玻璃片 */
+    .nav__links a {
+      padding: 6px 11px;
+      border-radius: 980px;
+      transition: opacity .25s var(--ease), background-color .25s var(--ease);
+    }
+    .nav__links a:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, .60);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+    }
+
+    /* 卡片 hover 轻微上浮 */
+    .card { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+    .card:hover { transform: translateY(-4px); }
+
+    /* Hero 窗口 3D 倾斜 */
+    .hero__stage { perspective: 1200px; }
+    .hero-window { transform-style: preserve-3d; transition: transform .25s ease-out; }
+
+    /* 回到顶部 */
+    .to-top {
+      position: fixed;
+      right: clamp(16px, 3vw, 32px);
+      bottom: clamp(16px, 3vw, 32px);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .85);
+      background: linear-gradient(160deg, rgba(255, 255, 255, .80), rgba(255, 255, 255, .45));
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: inset 0 1px 0 #fff, 0 12px 28px -12px rgba(40, 60, 120, .45);
+      color: var(--ink);
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(14px) scale(.9);
+      pointer-events: none;
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+      z-index: 25;
+    }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top:hover { transform: translateY(-2px); }
+
+    /* 减少动效时全部关掉 */
+    @media (prefers-reduced-motion: reduce) {
+      html.js .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+      .aurora i { animation: none !important; }
+      .hero__title {
+        animation: none !important;
+        background: none !important;
+        -webkit-text-fill-color: currentColor !important;
+        color: var(--ink) !important;
+      }
+      .btn::before { display: none; }
+      .scroll-progress { display: none; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <a class="brand" href="#top"><img class="brand__logo" src="assets/nafx-logo.png" alt="" width="20" height="20">Nafx</a>
@@ -2907,9 +3077,176 @@
         });
       }
       setTheme('su');
+      window.__nfxSetTheme = setTheme;
 
       update();
     })();
+  </script>  <script>
+    (function () {
+      'use strict';
+      var doc = document;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var root = doc.documentElement;
+      root.classList.add('js');
+
+      /* 滚动进度条 + 回到顶部 */
+      var progress = doc.querySelector('.scroll-progress');
+      var toTop = doc.createElement('button');
+      toTop.className = 'to-top';
+      toTop.type = 'button';
+      toTop.setAttribute('aria-label', '回到顶部');
+      toTop.textContent = '↑';
+      doc.body.appendChild(toTop);
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var y = window.pageYOffset || root.scrollTop || 0;
+          var h = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
+          if (progress) progress.style.transform = 'scaleX(' + Math.min(1, y / h).toFixed(4) + ')';
+          toTop.classList.toggle('show', y > 720);
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      onScroll();
+
+      /* 滚动进场 */
+      var revealEls = Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+      function stagger(sel, step) {
+        Array.prototype.forEach.call(doc.querySelectorAll(sel), function (group) {
+          var kids = group.querySelectorAll(':scope > .reveal');
+          Array.prototype.forEach.call(kids, function (el, i) {
+            el.style.setProperty('--rd', (i * step) + 'ms');
+          });
+        });
+      }
+      stagger('.promo__grid', 120);
+      stagger('.docs-grid', 90);
+      stagger('.cards__grid', 110);
+      stagger('.stats__grid', 110);
+      var heroDelays = [0, 80, 160, 240, 320];
+      Array.prototype.forEach.call(doc.querySelectorAll('.hero .reveal'), function (el, i) {
+        el.style.setProperty('--rd', (heroDelays[i] || 320) + 'ms');
+      });
+
+      function reveal(el) {
+        if (el.classList.contains('in')) return;
+        el.classList.add('in');
+        var cleaned = false;
+        function clean() {
+          if (cleaned) return;
+          cleaned = true;
+          el.classList.remove('reveal', 'in');
+          el.style.removeProperty('--rd');
+        }
+        el.addEventListener('transitionend', function h(ev) {
+          if (ev.target === el && ev.propertyName === 'opacity') {
+            el.removeEventListener('transitionend', h);
+            clean();
+          }
+        });
+        setTimeout(clean, 1700);
+      }
+      if (reduce || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.remove('reveal'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
+
+      /* 数字滚动 */
+      function countUp(el) {
+        var target = parseInt(el.textContent.trim(), 10);
+        if (isNaN(target)) return;
+        var start = Date.now(), dur = 1100, finished = false;
+        function finish() {
+          if (finished) return;
+          finished = true;
+          el.textContent = String(target);
+        }
+        function step() {
+          if (finished) return;
+          var p = Math.min(1, (Date.now() - start) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * e));
+          if (p < 1) requestAnimationFrame(step);
+          else finish();
+        }
+        requestAnimationFrame(step);
+        setTimeout(finish, dur + 400);
+      }
+      var nums = doc.querySelectorAll('.stat strong');
+      if (!reduce && nums.length && 'IntersectionObserver' in window) {
+        var io2 = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { io2.unobserve(e.target); countUp(e.target); }
+          });
+        }, { threshold: 0.6 });
+        Array.prototype.forEach.call(nums, function (el) { io2.observe(el); });
+      }
+
+      /* 卡片上的鼠标追光 */
+      Array.prototype.forEach.call(
+        doc.querySelectorAll('.promo__card, .card, .doc-tile, .feature__art, .theme-stage, .stats__board'),
+        function (el) {
+          el.classList.add('spot');
+          el.addEventListener('pointermove', function (ev) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (((ev.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+            el.style.setProperty('--my', (((ev.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+          });
+        }
+      );
+
+      /* Hero 窗口跟着鼠标微微倾斜 */
+      var stage = doc.querySelector('.hero__stage');
+      var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!reduce && stage && fine) {
+        var win = stage.querySelector('.hero-window');
+        stage.addEventListener('pointermove', function (ev) {
+          var r = stage.getBoundingClientRect();
+          var px = (ev.clientX - r.left) / r.width - .5;
+          var py = (ev.clientY - r.top) / r.height - .5;
+          win.style.transform = 'rotateX(' + (-py * 3.5).toFixed(2) + 'deg) rotateY(' + (px * 5).toFixed(2) + 'deg)';
+        });
+        stage.addEventListener('pointerleave', function () { win.style.transform = ''; });
+      }
+
+      /* 主题预览轮播，点过就停 */
+      var preview = doc.getElementById('nfxPreview');
+      var themeOrder = ['su', 'mo', 'glass', 'light', 'dark'];
+      var themeTimer = null;
+      var themeStopped = false;
+      var themeStage = doc.querySelector('.theme-stage');
+      var setT = window.__nfxSetTheme || null;
+      function stopTheme() { if (themeTimer) { clearInterval(themeTimer); themeTimer = null; } }
+      function playTheme() {
+        if (themeStopped || reduce || !setT || themeTimer) return;
+        themeTimer = setInterval(function () {
+          if (themeStopped || doc.hidden || !preview) return;
+          var cur = preview.getAttribute('data-pv') || 'su';
+          var i = themeOrder.indexOf(cur);
+          setT(themeOrder[(i + 1) % themeOrder.length]);
+        }, 3600);
+      }
+      if (themeStage && setT && !reduce && 'IntersectionObserver' in window) {
+        var io3 = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) playTheme(); else stopTheme(); });
+        }, { threshold: 0.35 });
+        io3.observe(themeStage);
+        themeStage.addEventListener('click', function () { themeStopped = true; stopTheme(); }, true);
+      }
+    })();
   </script>
+
 </body>
 </html>
