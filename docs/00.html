@@ -58,16 +58,16 @@
 
         <div class="doc-info">
           <span>分区：入门</span>
-          <span>约 2,758 字</span>
+          <span>约 2,747 字</span>
           <span>预计阅读 7 分钟</span>
-          <span>最后整理：2026-12-18</span>
+          <span>最后整理：2026-12-31</span>
         </div>
 
         <article class="doc-card">
           <div class="md-body" id="article">
 <h1 id="h-nafx-知识库-索引与全景">Nafx 知识库 · 索引与全景</h1>
 <blockquote>
-<p>整理时间：2026-12-18（按当前 Nafx 现状更新）
+<p>整理时间：2026-12-31（按当前 Nafx 现状更新）
 整理对象：<code>E:\Nafx</code>（本地工程）
 依据：<code>README.md</code>、<code>docs/*</code>、<code>agent/工具手册.md</code>、<code>agent/shell手册.md</code>、<code>agent/tools-schema.json</code>、<code>skills/skill.json</code>、<code>agent/flows.json</code>、<code>config.json</code>、<code>jobs.json</code>
 说明：本文档只做<strong>知识梳理</strong>，不改动任何业务代码。</p>
@@ -134,7 +134,7 @@
 </thead>
 <tbody><tr>
 <td>默认本地模型</td>
-<td><strong>Gemma-4-E2B-it（Q4_K_M，CPU 推理）</strong></td>
+<td><strong>Nafx-1.7B-Q8_0（本地 CPU 推理）</strong></td>
 <td><code>config.json</code> → <code>model</code></td>
 </tr>
 <tr>
@@ -144,17 +144,17 @@
 </tr>
 <tr>
 <td>tools.ps1 实际分发分支</td>
-<td><strong>66</strong>（<code>run_ps1</code>、<code>finish</code> 由主循环单独处理）</td>
+<td><strong>67</strong>（<code>finish</code> 由主循环单独处理）</td>
 <td><code>agent/tools.ps1</code></td>
 </tr>
 <tr>
 <td>预置技能数量</td>
-<td><strong>29</strong></td>
+<td><strong>30</strong></td>
 <td><code>skills/skill.json</code></td>
 </tr>
 <tr>
 <td>流程模板数量</td>
-<td><strong>14</strong></td>
+<td><strong>15</strong></td>
 <td><code>agent/flows.json</code></td>
 </tr>
 <tr>
@@ -164,12 +164,12 @@
 </tr>
 <tr>
 <td>默认上下文</td>
-<td>6144 token（8 GB 机器自动压到 5120 甚至更低）</td>
+<td>9216 token（8 GB 机器自动压到 5120 甚至更低）</td>
 <td><code>config.json</code> → <code>context</code></td>
 </tr>
 <tr>
 <td>单步生成上限</td>
-<td>1200 token</td>
+<td>2000 token</td>
 <td><code>maxTokens</code></td>
 </tr>
 <tr>
@@ -209,22 +209,22 @@
 </tr>
 <tr>
 <td>agent.ps1 行数</td>
-<td>5568 行 / 312 KB</td>
+<td>5639 行 / 341 KB</td>
 <td>当前源码</td>
 </tr>
 <tr>
 <td>tools.ps1 行数</td>
-<td>3759 行 / 221 KB</td>
+<td>3620 行 / 227 KB</td>
 <td>当前源码</td>
 </tr>
 <tr>
 <td>monitor.ps1 行数</td>
-<td>2488 行</td>
+<td>2352 行</td>
 <td>当前源码</td>
 </tr>
 <tr>
 <td>dashboard.html</td>
-<td>9714 行 / 460 KB</td>
+<td>11325 行 / 607 KB</td>
 <td>当前源码</td>
 </tr>
 <tr>
@@ -247,7 +247,7 @@
 </thead>
 <tbody><tr>
 <td><strong>执行档</strong></td>
-<td>本地小模型（Gemma-4-E2B-it）</td>
+<td>本地小模型（Nafx-1.7B-Q8_0）</td>
 <td>具体操作、场景模板、已给明确步骤</td>
 <td>system 1.5k + tools 1.5k + 历史 1k + 任务 0.5k</td>
 </tr>
@@ -326,7 +326,7 @@
 </tr>
 <tr>
 <td><code>08_技能库与流程模板.md</code></td>
-<td>29 个技能全表、14 条流程模板、技能编写规范</td>
+<td>30 个技能全表、15 条流程模板、技能编写规范</td>
 <td>想扩展能力</td>
 </tr>
 <tr>
@@ -354,8 +354,8 @@
 <h2 id="h-五-五分钟理解-nafx-的一句话版本">五、五分钟理解 Nafx 的一句话版本</h2>
 <p>如果只能记三句话，记这三句：</p>
 <ol>
-<li><strong>它是&quot;技能的调度器&quot;，不是&quot;会写代码的大脑&quot;</strong>——29 个技能 + 14 条流程模板 + 68 个工具，把&quot;怎么干&quot;提前写死，模型只负责挑。</li>
-<li><strong>它把每个能省的地方都省了</strong>——按意图只发 12–16 个工具（全量 11.8k token 会直接撑爆 6144）、system 精简到 1500 token、历史两级检索、启动预热重放请求体。</li>
+<li><strong>它是&quot;技能的调度器&quot;，不是&quot;会写代码的大脑&quot;</strong>——30 个技能 + 15 条流程模板 + 68 个工具，把&quot;怎么干&quot;提前写死，模型只负责挑。</li>
+<li><strong>它把每个能省的地方都省了</strong>——按意图只发 12–16 个工具（全量 12k token 会直接撑爆 9216）、system 精简到 1500 token、历史两级检索、启动预热重放请求体。</li>
 <li><strong>它在极限上跑，所以处处有兜底</strong>——原子写状态、L1 自愈、连续空转 3 次收尾、删除要人工确认、脚本过安全拦截。</li>
 </ol>
 <hr>
@@ -396,7 +396,7 @@
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-31</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

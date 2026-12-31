@@ -62,9 +62,9 @@ powershell -ExecutionPolicy Bypass -File "monitor.ps1"
 
 ---
 
-### 角色二：66 个工具的实现语言
+### 角色二：67 个工具的实现语言
 
-`agent/tools.ps1`（3759 行）里，每个工具就是一个 `switch` 分支：
+`agent/tools.ps1`（3620 行）里，每个工具就是一个 `switch` 分支：
 
 ```powershell
 switch ($Name) {
@@ -100,9 +100,9 @@ switch ($Name) {
 
 ---
 
-### 角色三：29 个技能的实现语言
+### 角色三：30 个技能的实现语言
 
-`skills/` 下 29 个 `.ps1`，每个是一个"验证过的做法"：
+`skills/` 下 30 个 `.ps1`，每个是一个"验证过的做法"：
 
 ```powershell
 # skills/find_duplicates.ps1（示意）

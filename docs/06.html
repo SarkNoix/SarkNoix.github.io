@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：工具与技能</span>
-          <span>约 2,386 字</span>
+          <span>约 2,388 字</span>
           <span>预计阅读 6 分钟</span>
-          <span>最后整理：2026-12-18</span>
+          <span>最后整理：2026-12-31</span>
         </div>
 
         <article class="doc-card">
@@ -213,10 +213,10 @@ switch ($op) {
 <p><strong>红线</strong>：任务没说删就自己删 = 严重违规。</p>
 <hr>
 <h3 id="h-剧本-13-上网查资料">剧本 13：上网查资料</h3>
-<p><strong>任务</strong>：<code>Gemma-4-E2B 的上下文长度是多少</code></p>
-<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① web_search(command=&quot;Gemma-4-E2B 上下文长度&quot;)
+<p><strong>任务</strong>：<code>Nafx-1.7B-Q8_0 的上下文长度是多少</code></p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>① web_search(command=&quot;Nafx-1.7B-Q8_0 上下文长度&quot;)
 ② web_fetch(path=&quot;&lt;搜索结果里最相关的那条链接&gt;&quot;)
-③ finish(answer=&quot;Gemma-4-E2B-it 在 Nafx 里按内存设为 6144 token&quot;)
+③ finish(answer=&quot;Nafx-1.7B-Q8_0 在 Nafx 里按内存设为 9216 token&quot;)
 </code></pre>
 <p><strong>纪律</strong>：只打开搜索结果里的链接，别自己按印象拼网址；打不开就换一条，同一个网址别反复试。</p>
 <hr>
@@ -272,8 +272,8 @@ switch ($op) {
 <td>如实说&quot;卡在 X&quot;</td>
 </tr>
 <tr>
-<td>一次发 66 个工具</td>
-<td>撑爆 6144 上下文</td>
+<td>一次发 68 个工具</td>
+<td>撑爆 9216 上下文</td>
 <td>按意图只发 12–16 个</td>
 </tr>
 </tbody></table></div>
@@ -429,7 +429,7 @@ param([string]$Path)
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-31</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

@@ -60,7 +60,7 @@
           <span>分区：结构与原理</span>
           <span>约 3,430 字</span>
           <span>预计阅读 8 分钟</span>
-          <span>最后整理：2026-12-18</span>
+          <span>最后整理：2026-12-31</span>
         </div>
 
         <article class="doc-card">
@@ -132,7 +132,7 @@
 </tr>
 <tr>
 <td><code>monitor.ps1</code></td>
-<td>面板 + HttpListener + 队列 + 调度 + 自动化（2488 行）</td>
+<td>面板 + HttpListener + 队列 + 调度 + 自动化（2352 行）</td>
 <td><code>[核心]</code></td>
 </tr>
 <tr>
@@ -274,17 +274,17 @@ _hosts_backup_20261125_211126.txt
 <tbody><tr>
 <td><code>agent.ps1</code></td>
 <td><strong>主循环</strong>：请求、工具分发、上下文裁剪、累计用量、收尾检查</td>
-<td>5568 行 / 311 KB <code>[核心]</code></td>
+<td>5639 行 / 341 KB <code>[核心]</code></td>
 </tr>
 <tr>
 <td><code>tools.ps1</code></td>
-<td><strong>66 个工具实现</strong>，文件操作被限制在 <code>$AiRoot</code> 沙箱内</td>
-<td>3759 行 / 209 KB <code>[核心]</code></td>
+<td><strong>67 个工具实现</strong>，文件操作被限制在 <code>$AiRoot</code> 沙箱内</td>
+<td>3620 行 / 227 KB <code>[核心]</code></td>
 </tr>
 <tr>
 <td><code>tools-schema.json</code></td>
 <td>给模型看的工具定义（68 个，含 subagent）</td>
-<td>51 KB <code>[核心]</code></td>
+<td>53 KB <code>[核心]</code></td>
 </tr>
 <tr>
 <td><code>prompt.md</code></td>
@@ -298,8 +298,8 @@ _hosts_backup_20261125_211126.txt
 </tr>
 <tr>
 <td><code>flows.json</code></td>
-<td>14 条流程模板（match / tools / cheatsheet / forbid / example）</td>
-<td>34 KB <code>[核心]</code></td>
+<td>15 条流程模板（match / tools / cheatsheet / forbid / example）</td>
+<td>35 KB <code>[核心]</code></td>
 </tr>
 <tr>
 <td><code>flows.ps1</code></td>
@@ -344,7 +344,7 @@ _hosts_backup_20261125_211126.txt
 <tr>
 <td><code>dashboard.html</code></td>
 <td>面板前端（单文件，5 套主题）</td>
-<td>440 KB <code>[核心]</code></td>
+<td>607 KB <code>[核心]</code></td>
 </tr>
 <tr>
 <td><code>工具手册.md</code></td>
@@ -375,7 +375,7 @@ panel.pid           面板 PID
 logs/run_*.txt      任务日志（200 份）
 </code></pre>
 <hr>
-<h2 id="h-三-skills-29-个技能">三、skills/：29 个技能</h2>
+<h2 id="h-三-skills-30-个技能">三、skills/：30 个技能</h2>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>skills/
 ├── skill.json              索引（name / title / desc / triggers / params / example）
 ├── find_duplicates.ps1     找重复（按哈希）
@@ -407,6 +407,7 @@ logs/run_*.txt      任务日志（200 份）
 ├── port_check.ps1          测端口
 ├── dns_lookup.ps1          查 DNS
 ├── health_check.ps1        本机安全体检（23 KB，最复杂的一个）
+├── sort_by_ext.ps1         按扩展名分到子目录（-Apply 才移）
 └── 本机体检.md              技能说明文档
 </code></pre>
 <hr>
@@ -699,7 +700,7 @@ run-mod-editor.bat / stop-mod-editor.bat
           <a href="#h-遗留物-建议归档到-_archive_20261129" class="lv3">遗留物（建议归档到 _archive_20261129/）</a>
           <a href="#h-二-agent-大脑" class="lv2">二、agent/：大脑</a>
           <a href="#h-运行时文件-不进-git" class="lv3">运行时文件（不进 git）</a>
-          <a href="#h-三-skills-29-个技能" class="lv2">三、skills/：29 个技能</a>
+          <a href="#h-三-skills-30-个技能" class="lv2">三、skills/：30 个技能</a>
           <a href="#h-四-scripts-运维与调度" class="lv2">四、scripts/：运维与调度</a>
           <a href="#h-五-mod-插件" class="lv2">五、mod/：插件</a>
           <a href="#h-六-docs-文档" class="lv2">六、docs/：文档</a>
@@ -714,7 +715,7 @@ run-mod-editor.bat / stop-mod-editor.bat
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-31</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

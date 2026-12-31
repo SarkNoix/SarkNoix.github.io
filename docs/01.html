@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：结构与原理</span>
-          <span>约 2,511 字</span>
+          <span>约 2,512 字</span>
           <span>预计阅读 6 分钟</span>
-          <span>最后整理：2026-12-18</span>
+          <span>最后整理：2026-12-31</span>
         </div>
 
         <article class="doc-card">
@@ -76,9 +76,9 @@
  ├─ ② launcher.ps1           llama-server 起服务、压 BelowNormal 优先级、预热、挂 watchdog
  └─ ③ monitor.ps1            127.0.0.1:8090 面板 + 队列 + 调度 + 自动化任务
         └─ 每个任务：Start-Process agent.ps1
-              ├─ dot-source tools.ps1        → 66 个工具分发分支（schema 68 个）
-              ├─ 读 skills/skill.json        → 29 个预置技能
-              ├─ 读 agent/flows.json         → 14 条流程模板
+              ├─ dot-source tools.ps1        → 67 个工具分发分支（schema 68 个）
+              ├─ 读 skills/skill.json        → 30 个预置技能
+              ├─ 读 agent/flows.json         → 15 条流程模板
               ├─ 调 memory.ps1               → 经验记忆（tasks / lessons）
               └─ 写 state.json / session.jsonl / history.jsonl / usage.json
 </code></pre>
@@ -230,7 +230,7 @@ agent/logs/run_*.txt   每个任务的完整运行日志（保留最近 200 份�
 </ol>
 <hr>
 <h2 id="h-五-面板-monitor-ps1-一个文件-几个-api">五、面板（monitor.ps1）：一个文件 + 几个 API</h2>
-<p>面板就是 <code>agent/dashboard.html</code> 一个文件（约 460 KB / 9714 行），数据走 HTTP。右侧抽屉含模型、队列、历史、设置；「模型在干什么」会把工具调用翻译成卡片并保留原始 JSON 折叠，「子智能体」标签展示当前子智能体数量与输出，「后台程序」列表可查看并终止由工具拉起的任务。</p>
+<p>面板就是 <code>agent/dashboard.html</code> 一个文件（约 607 KB / 11325 行），数据走 HTTP。右侧抽屉含模型、队列、历史、设置；「模型在干什么」会把工具调用翻译成卡片并保留原始 JSON 折叠，「子智能体」标签展示当前子智能体数量与输出，「后台程序」列表可查看并终止由工具拉起的任务。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -318,7 +318,7 @@ health        → 探针失败才跑：probe: disk / model / panel
 <hr>
 <h2 id="h-八-总结-这套架构的三个赌注">八、总结：这套架构的三个赌注</h2>
 <ol>
-<li><strong>赌&quot;选&quot;比&quot;写&quot;容易</strong>——所以有 29 技能 + 14 条流程模板，模型只做选择题。</li>
+<li><strong>赌&quot;选&quot;比&quot;写&quot;容易</strong>——所以有 30 技能 + 15 条流程模板，模型只做选择题。</li>
 <li><strong>赌&quot;文件通信&quot;比&quot;进程内通信&quot;可靠</strong>——所以面板和 agent 分开，崩了互不牵连。</li>
 <li><strong>赌&quot;少发一点&quot;比&quot;发全&quot;快</strong>——所以工具按意图裁剪、system 精简、历史两级检索。</li>
 </ol>
@@ -353,7 +353,7 @@ health        → 探针失败才跑：probe: disk / model / panel
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-31</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

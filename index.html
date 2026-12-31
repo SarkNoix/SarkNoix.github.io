@@ -1940,7 +1940,7 @@
           <div class="hero-window__bar">
             <span class="hero-dots"><i></i><i></i><i></i></span>
             <span class="hero-window__title">Nafx 面板 · 127.0.0.1:8090</span>
-            <span class="hero-window__badge">本地 · Gemma-4-E2B</span>
+            <span class="hero-window__badge">本地 · Nafx-1.7B</span>
           </div>
           <div class="hero-window__body">
             <aside class="hd-side">
@@ -1990,7 +1990,7 @@
                   <div class="hd-ph">说点什么，让它去做…</div>
                   <div class="hd-tools">
                     <i>⚡</i><i>✦</i><i>⌀</i>
-                    <span class="hd-model"><b>N</b>Gemma-4-E2B-it</span>
+                    <span class="hd-model"><b>N</b>Nafx-1.7B-Q8_0</span>
                     <span class="hd-send">➤</span>
                   </div>
                 </div>
@@ -2015,7 +2015,7 @@
         </div>
         <div class="promo__art promo__art--a" aria-hidden="true">
           <div class="mock-top">
-            <span class="mock-pill">本地 · llama.cpp · Gemma</span>
+            <span class="mock-pill">本地 · llama.cpp · Nafx-1.7B</span>
             <span class="mock-pill mock-pill--ok">本地运行 · 免费</span>
           </div>
           <p class="mock-prompt">把 data 压缩成 zip</p>
@@ -2086,9 +2086,9 @@
         <div class="feature__text">
           <p class="eyebrow">架构</p>
           <h3>模型只管判断，干活交给技能。</h3>
-          <p>把验证过的做法提前写成脚本，模型只负责挑。本地 Gemma 小模型，也能干出像样的活。</p>
+          <p>把验证过的做法提前写成脚本，模型只负责挑。本地 Nafx 小模型，也能干出像样的活。</p>
           <ul class="feature__list">
-            <li>68 个工具 · 29 个预设技能 · 14 条流程模板</li>
+            <li>68 个工具 · 30 个预设技能 · 15 条流程模板</li>
             <li>纯 PowerShell，不用装 Python / Node / Docker；8 GB 内存、没显卡也能跑</li>
             <li>支持子智能体分工（每个 4K 上下文）与后台进程管理</li>
           </ul>
@@ -2171,7 +2171,7 @@
       <header class="section-head">
         <p class="eyebrow reveal">当前状态</p>
         <h2 class="section-title reveal">现在的 Nafx，几个关键数字。</h2>
-        <p class="section-sub reveal">四核 i3、8 GB 内存、没有显卡的老机器，本地 Gemma-4-E2B-it 模型。</p>
+        <p class="section-sub reveal">四核 i3、8 GB 内存、没有显卡的老机器，本地 Nafx-1.7B-Q8_0 模型。</p>
       </header>
 
       <div class="stats__grid">
@@ -2180,11 +2180,11 @@
           <span>内置工具 schema</span>
         </div>
         <div class="stat reveal">
-          <strong>29</strong>
+          <strong>30</strong>
           <span>预设技能</span>
         </div>
         <div class="stat reveal">
-          <strong>14</strong>
+          <strong>15</strong>
           <span>流程模板</span>
         </div>
       </div>
@@ -2199,17 +2199,17 @@
             <tr><th>项</th><th>当前值</th><th>说明</th></tr>
           </thead>
           <tbody>
-            <tr><td>默认本地模型</td><td><b>Gemma-4-E2B-it-Q4_K_M</b></td><td>本地 llama.cpp，纯 CPU 推理</td></tr>
-            <tr><td>上下文 / 步数</td><td>6144 token · 单步 1200 · 最多 25 步</td><td>单步超时 240 秒</td></tr>
-            <tr><td>工具系统</td><td>68 个 schema / 66 个分发</td><td>含 subagent 子智能体</td></tr>
-            <tr><td>技能与流程</td><td>29 个技能 · 14 条流程模板</td><td>含 3 个场景包</td></tr>
+            <tr><td>默认本地模型</td><td><b>Nafx-1.7B-Q8_0</b></td><td>本地 llama.cpp，纯 CPU 推理</td></tr>
+            <tr><td>上下文 / 步数</td><td>9216 token · 单步 2000 · 最多 25 步</td><td>单步超时 240 秒</td></tr>
+            <tr><td>工具系统</td><td>68 个 schema / 67 个分发</td><td>含 subagent 子智能体</td></tr>
+            <tr><td>技能与流程</td><td>30 个技能 · 15 条流程模板</td><td>含 3 个场景包</td></tr>
             <tr><td>子智能体</td><td>每个最多 4096 token</td><td>独立上下文，数量按当前可用内存限制</td></tr>
             <tr><td>面板</td><td>5 套主题</td><td>子智能体抽屉、后台程序列表（可终止）、模型输出翻译与原始 JSON</td></tr>
           </tbody>
         </table>
         <div class="stats__meta">
-          <span>核心源码 <strong>agent.ps1 5568 行</strong> · <strong>tools.ps1 3759 行</strong> · <strong>monitor.ps1 2488 行</strong> · <strong>dashboard.html 9714 行</strong></span>
-          <span>2026-12-18 更新，旧版实测数据已移除。</span>
+          <span>核心源码 <strong>agent.ps1 5639 行</strong> · <strong>tools.ps1 3620 行</strong> · <strong>monitor.ps1 2352 行</strong> · <strong>dashboard.html 11325 行</strong></span>
+          <span>2026-12-31 更新，旧版实测数据已移除。</span>
         </div>
       </div>
     </div>
@@ -2365,7 +2365,7 @@
                   <div class="pv-dsh-ph">说点什么，让它去做…</div>
                   <div class="pv-dsh-tools">
                     <i>⚡</i><i>✦</i><i>⌀</i>
-                    <span class="pv-dsh-model"><b>N</b>Gemma-4-E2B-it</span>
+                    <span class="pv-dsh-model"><b>N</b>Nafx-1.7B-Q8_0</span>
                     <span class="pv-dsh-send">➤</span>
                   </div>
                 </div>
@@ -2387,7 +2387,7 @@
                 <span>历史</span>
                 <span>设置</span>
               </nav>
-              <div class="pv-status"><i></i>llama.cpp · Gemma</div>
+              <div class="pv-status"><i></i>llama.cpp · Nafx-1.7B</div>
             </aside>
             <div class="pv-main">
               <div class="pv-thread">

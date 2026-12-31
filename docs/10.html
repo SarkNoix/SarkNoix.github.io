@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：排障与安全</span>
-          <span>约 4,177 字</span>
+          <span>约 4,175 字</span>
           <span>预计阅读 10 分钟</span>
-          <span>最后整理：2026-12-18</span>
+          <span>最后整理：2026-12-31</span>
         </div>
 
         <article class="doc-card">
@@ -121,12 +121,12 @@
 </thead>
 <tbody><tr>
 <td><code>model</code></td>
-<td><code>models/gemma-4-E2B-it-Q4_K_M.gguf</code></td>
+<td><code>models/Nafx-1.7B-Q8_0.gguf</code></td>
 <td>模型路径（相对或绝对），换模型推荐用 <code>切换模型.bat</code></td>
 </tr>
 <tr>
 <td><code>modelLabel</code></td>
-<td><code>Gemma-4-E2B-it</code></td>
+<td><code>Nafx-1.7B-Q8_0</code></td>
 <td>面板顶部显示名，不影响功能</td>
 </tr>
 <tr>
@@ -171,7 +171,7 @@
 </thead>
 <tbody><tr>
 <td><code>modelMode</code></td>
-<td><code>api</code></td>
+<td><code>local</code></td>
 <td><code>local</code> = 本地 llama；<code>api</code> = 云端接口</td>
 </tr>
 <tr>
@@ -218,13 +218,13 @@
 </thead>
 <tbody><tr>
 <td><code>context</code></td>
-<td><code>6144</code></td>
+<td><code>9216</code></td>
 <td>上下文长度（token）</td>
 <td>≤ 32768</td>
 </tr>
 <tr>
 <td><code>maxTokens</code></td>
-<td><code>1200</code></td>
+<td><code>2000</code></td>
 <td>单步最多生成</td>
 <td>600–800 比较稳</td>
 </tr>
@@ -777,7 +777,7 @@ $b = [IO.File]::ReadAllBytes($f); ($b[0] -eq 239)
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-31</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

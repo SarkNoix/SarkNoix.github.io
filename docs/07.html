@@ -60,7 +60,7 @@
           <span>分区：结构与原理</span>
           <span>约 4,257 字</span>
           <span>预计阅读 10 分钟</span>
-          <span>最后整理：2026-12-18</span>
+          <span>最后整理：2026-12-31</span>
         </div>
 
         <article class="doc-card">
@@ -143,8 +143,8 @@ powershell -ExecutionPolicy Bypass -File &quot;monitor.ps1&quot;
 </ul>
 <p><strong>压低优先级这一手很关键</strong>：<code>llama-server</code> 吃满 4 核时，如果还是 Normal 优先级，面板和系统会一起卡。设成 BelowNormal，用户还能正常点鼠标。</p>
 <hr>
-<h3 id="h-角色二-66-个工具的实现语言">角色二：66 个工具的实现语言</h3>
-<p><code>agent/tools.ps1</code>（3759 行）里，每个工具就是一个 <code>switch</code> 分支：</p>
+<h3 id="h-角色二-67-个工具的实现语言">角色二：67 个工具的实现语言</h3>
+<p><code>agent/tools.ps1</code>（3620 行）里，每个工具就是一个 <code>switch</code> 分支：</p>
 <pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell">switch ($Name) {
   &#39;write_file&#39;  { ... [IO.File]::WriteAllText(...) ... }
   &#39;read_file&#39;   { ... Get-Content -Raw ... }
@@ -169,8 +169,8 @@ powershell -ExecutionPolicy Bypass -File &quot;monitor.ps1&quot;
 <p><strong>② <code>run_js</code> 不用装 Node</strong>——直接调系统自带的 <code>cscript.exe</code> + JScript 引擎。</p>
 <p><strong>③ <code>zip_list</code> 不用装 7-Zip</strong>——<code>System.IO.Compression.ZipFile</code> 读条目列表。</p>
 <hr>
-<h3 id="h-角色三-29-个技能的实现语言">角色三：29 个技能的实现语言</h3>
-<p><code>skills/</code> 下 29 个 <code>.ps1</code>，每个是一个&quot;验证过的做法&quot;：</p>
+<h3 id="h-角色三-30-个技能的实现语言">角色三：30 个技能的实现语言</h3>
+<p><code>skills/</code> 下 30 个 <code>.ps1</code>，每个是一个&quot;验证过的做法&quot;：</p>
 <pre><div class="code-head"><span>powershell</span><button class="code-copy" type="button">复制</button></div><code class="language-powershell"># skills/find_duplicates.ps1（示意）
 param([string]$Path = &#39;.&#39;)
 
@@ -533,8 +533,8 @@ for ($i=0; $i -lt $lines.Count; $i++) { $lines.Insert($i, $new); $i++ }
           <a href="#h-一-为什么是-powershell-不是偏好-是约束" class="lv2">一、为什么是 PowerShell：不是偏好，是约束</a>
           <a href="#h-二-六个角色-逐个说" class="lv2">二、六个角色，逐个说</a>
           <a href="#h-角色一-系统的运行时-进程管理" class="lv3">角色一：系统的运行时（进程管理）</a>
-          <a href="#h-角色二-66-个工具的实现语言" class="lv3">角色二：66 个工具的实现语言</a>
-          <a href="#h-角色三-29-个技能的实现语言" class="lv3">角色三：29 个技能的实现语言</a>
+          <a href="#h-角色二-67-个工具的实现语言" class="lv3">角色二：67 个工具的实现语言</a>
+          <a href="#h-角色三-30-个技能的实现语言" class="lv3">角色三：30 个技能的实现语言</a>
           <a href="#h-角色四-编排与调度" class="lv3">角色四：编排与调度</a>
           <a href="#h-角色五-web-后端-面板-api" class="lv3">角色五：Web 后端（面板 API）</a>
           <a href="#h-角色六-安全防线-这是-powershell-最不可替代的地方" class="lv3">角色六：安全防线（这是 PowerShell 最不可替代的地方）</a>
@@ -558,7 +558,7 @@ for ($i=0; $i -lt $lines.Count; $i++) { $lines.Insert($i, $new); $i++ }
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-31</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>

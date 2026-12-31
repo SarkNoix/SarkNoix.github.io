@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>技能库与流程模板 · Nafx 知识库</title>
-  <meta name="description" content="29 个技能 + 14 条流程，小模型也能干活的底气 — Nafx 知识库 · 工具与技能" />
+  <meta name="description" content="30 个技能 + 15 条流程，小模型也能干活的底气 — Nafx 知识库 · 工具与技能" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="stylesheet" href="../assets/docs.css" />
   <link rel="stylesheet" href="../assets/docs-static.css" />
@@ -58,9 +58,9 @@
 
         <div class="doc-info">
           <span>分区：工具与技能</span>
-          <span>约 3,752 字</span>
+          <span>约 3,892 字</span>
           <span>预计阅读 9 分钟</span>
-          <span>最后整理：2026-12-18</span>
+          <span>最后整理：2026-12-31</span>
         </div>
 
         <article class="doc-card">
@@ -68,7 +68,7 @@
 <h1 id="h-08-技能库与流程模板">08 · 技能库与流程模板</h1>
 <blockquote>
 <p>这是 Nafx 能做到&quot;小模型也能干像样的活&quot;的两块压舱石：
-<strong>技能库</strong>（29 个写死的脚本）+ <strong>流程模板</strong>（14 条写死的路线）。
+<strong>技能库</strong>（30 个写死的脚本）+ <strong>流程模板</strong>（15 条写死的路线）。
 模型不&quot;想流程&quot;，只&quot;填参数&quot;。</p>
 </blockquote>
 <hr>
@@ -97,9 +97,9 @@
 <p><strong>这不是提示词能修的，是模型规模的问题。</strong></p>
 <p>换个思路：把&quot;怎么干&quot;提前写成验证过的脚本，模型只负责<strong>挑</strong>。挑是它擅长的，写代码不是。</p>
 <hr>
-<h2 id="h-二-29-个技能全表">二、29 个技能全表</h2>
+<h2 id="h-二-30-个技能全表">二、30 个技能全表</h2>
 <p>位置：<code>skills/xxx.ps1</code>，索引：<code>skills/skill.json</code></p>
-<h3 id="h-文件类-12">文件类（12）</h3>
+<h3 id="h-文件类-13">文件类（13）</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -180,6 +180,12 @@
 <td>批量解压</td>
 <td>每个压缩包解到同名子目录</td>
 <td><code>-Path</code></td>
+</tr>
+<tr>
+<td><code>sort_by_ext</code></td>
+<td>按扩展名分到子目录</td>
+<td>按扩展名把文件分到对应子目录，重名自动改名不覆盖（默认只预览）</td>
+<td><code>-Path -Apply</code>，<code>-Recurse</code> 连子目录</td>
 </tr>
 </tbody></table></div>
 <h3 id="h-文本类-4">文本类（4）</h3>
@@ -328,7 +334,7 @@
 </tr>
 </tbody></table></div>
 <blockquote>
-<p>合计 29 个。<code>skill(command=&quot;list&quot;)</code> 能看到全部；<code>skill(command=&quot;info 技能名&quot;)</code> 看参数。</p>
+<p>合计 30 个。<code>skill(command=&quot;list&quot;)</code> 能看到全部；<code>skill(command=&quot;info 技能名&quot;)</code> 看参数。</p>
 </blockquote>
 <hr>
 <h2 id="h-三-技能怎么写才-能被模型用起来">三、技能怎么写才&quot;能被模型用起来&quot;</h2>
@@ -374,7 +380,7 @@ if (-not $Apply) {
 <li>已经有技能的活 → 别重复造轮子</li>
 </ul>
 <hr>
-<h2 id="h-四-14-条流程模板-flows-json">四、14 条流程模板（flows.json）</h2>
+<h2 id="h-四-15-条流程模板-flows-json">四、15 条流程模板（flows.json）</h2>
 <p>流程模板解决的是另一个问题：<strong>模型不该每次都从零规划&quot;这个任务该走哪几步&quot;</strong>。</p>
 <p>每条 flow 的结构：</p>
 <pre><div class="code-head"><span>json</span><button class="code-copy" type="button">复制</button></div><code class="language-json">{
@@ -389,7 +395,7 @@ if (-not $Apply) {
   &quot;example&quot;: &quot;任务：... → 调用序列 ...&quot;            ← 示范
 }
 </code></pre>
-<h3 id="h-4-1-全部-14-条">4.1 全部 14 条</h3>
+<h3 id="h-4-1-全部-15-条">4.1 全部 15 条</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -446,6 +452,12 @@ if (-not $Apply) {
 <td>写脚本 / 做工具</td>
 <td>写个脚本 / 做个 / 实现一个 / 开发</td>
 <td><code>write_file</code> → <code>run_ps1</code> 真跑</td>
+</tr>
+<tr>
+<td><code>sort_by_ext</code></td>
+<td>按扩展名分到子目录 / 重名不覆盖</td>
+<td>按扩展名 / 分到子目录 / 重名 / 不要覆盖</td>
+<td><code>skill sort_by_ext</code> 先预览，再加 <code>-Apply</code> 真移动</td>
 </tr>
 <tr>
 <td><code>organize</code></td>
@@ -655,8 +667,8 @@ mod/brief-mode.mod.json   极简模式：回答一句话，200 token 封顶
         <div class="toc__title">本页目录</div>
         <div id="tocList">
           <a href="#h-一-为什么要有技能库" class="lv2">一、为什么要有技能库</a>
-          <a href="#h-二-29-个技能全表" class="lv2">二、29 个技能全表</a>
-          <a href="#h-文件类-12" class="lv3">文件类（12）</a>
+          <a href="#h-二-30-个技能全表" class="lv2">二、30 个技能全表</a>
+          <a href="#h-文件类-13" class="lv3">文件类（13）</a>
           <a href="#h-文本类-4" class="lv3">文本类（4）</a>
           <a href="#h-表格类-6" class="lv3">表格类（6）</a>
           <a href="#h-数据类-1" class="lv3">数据类（1）</a>
@@ -667,8 +679,8 @@ mod/brief-mode.mod.json   极简模式：回答一句话，200 token 封顶
           <a href="#h-3-2-为什么第-4-条最重要" class="lv3">3.2 为什么第 4 条最重要</a>
           <a href="#h-3-3-注册到-skill-json" class="lv3">3.3 注册到 skill.json</a>
           <a href="#h-3-4-什么时候不要写技能" class="lv3">3.4 什么时候不要写技能</a>
-          <a href="#h-四-14-条流程模板-flows-json" class="lv2">四、14 条流程模板（flows.json）</a>
-          <a href="#h-4-1-全部-14-条" class="lv3">4.1 全部 14 条</a>
+          <a href="#h-四-15-条流程模板-flows-json" class="lv2">四、15 条流程模板（flows.json）</a>
+          <a href="#h-4-1-全部-15-条" class="lv3">4.1 全部 15 条</a>
           <a href="#h-4-2-为什么-reject_tools-这么重要" class="lv3">4.2 为什么 reject_tools 这么重要</a>
           <a href="#h-4-3-优先级原则" class="lv3">4.3 优先级原则</a>
           <a href="#h-五-三个场景包-预写好的完整流程" class="lv2">五、三个场景包（预写好的完整流程）</a>
@@ -685,7 +697,7 @@ mod/brief-mode.mod.json   极简模式：回答一句话，200 token 封顶
 
   <footer class="footer">
     <div class="wrap footer__row">
-      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-18</span>
+      <span>© 2026 Nafx · 星诺 SarkNoix · 知识库整理于 2026-12-31</span>
       <nav aria-label="页脚导航">
         <a href="../index.html">官网首页</a>
         <a href="../about.html">关于作者</a>
