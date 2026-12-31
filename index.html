@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Nafx：纯 PowerShell 的本地 AI 助手。不用显卡、不用装 Python，四核 CPU + 8 GB 内存就能跑；默认本地运行、数据不出门，接云端接口是可选项。" />
+  <meta name="description" content="Nafx 是一个用纯 PowerShell 写的本地 AI 助手：不用显卡，不用装 Python、Node，8 GB 内存的 Windows 电脑就能跑；默认在本机运行，也可以自己接云端接口。" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <title>Nafx — 跑在自己电脑上的 AI 助手</title>
   <style>
@@ -1900,6 +1900,386 @@
         animation-duration: .001ms !important;
       }
     }
+
+    /* ============================================================
+       液态玻璃改版：彩色底 + 玻璃材质
+       ============================================================ */
+    :root {
+      --glass-blur: blur(22px) saturate(180%);
+      --glass-bd: rgba(255, 255, 255, .72);
+      --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .32);
+      --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .32));
+      --glass-sh: 0 20px 46px -22px rgba(42, 62, 122, .34), 0 3px 10px rgba(42, 62, 122, .08);
+      --glass-sheen: linear-gradient(118deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, .14) 100%);
+    }
+
+    /* 页面底色：淡淡的蓝、粉、绿、紫 */
+    body {
+      background-color: #f2f5fc;
+      background-image:
+        radial-gradient(58% 44% at 4% -4%, rgba(158, 194, 255, .80) 0%, rgba(158, 194, 255, 0) 70%),
+        radial-gradient(50% 40% at 100% 2%, rgba(255, 184, 218, .72) 0%, rgba(255, 184, 218, 0) 70%),
+        radial-gradient(46% 36% at 82% 46%, rgba(172, 236, 204, .50) 0%, rgba(172, 236, 204, 0) 70%),
+        radial-gradient(50% 40% at 8% 64%, rgba(204, 188, 255, .52) 0%, rgba(204, 188, 255, 0) 70%),
+        radial-gradient(56% 44% at 48% 104%, rgba(160, 212, 255, .62) 0%, rgba(160, 212, 255, 0) 72%),
+        linear-gradient(180deg, #fbfcff 0%, #f4f6fd 48%, #f9f5fd 100%);
+      background-attachment: fixed;
+    }
+
+    /* 导航：滚动后是玻璃条 */
+    .nav.is-scrolled {
+      background: rgba(255, 255, 255, .52);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid rgba(255, 255, 255, .70);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 14px 34px -22px rgba(40, 60, 120, .40);
+    }
+
+    /* 按钮：蓝色玻璃胶囊 */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #58a2ff 0%, #0a6ce0 100%);
+      border: 1px solid rgba(255, 255, 255, .42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 -1px 0 rgba(0, 40, 110, .25), 0 12px 26px -12px rgba(0, 105, 225, .70), 0 2px 6px rgba(0, 90, 200, .22);
+      text-shadow: 0 1px 1px rgba(0, 52, 130, .30);
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      left: 8%; right: 8%; top: 1px;
+      height: 44%;
+      border-radius: 980px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .btn:hover { background: linear-gradient(180deg, #64abff 0%, #1277ea 100%); }
+
+    /* ===== Hero 窗口：玻璃 ===== */
+    .hero { background: transparent; }
+    .hero__stage {
+      background:
+        radial-gradient(120% 120% at 10% 6%, rgba(150, 190, 255, .85) 0%, rgba(150, 190, 255, 0) 56%),
+        radial-gradient(100% 100% at 90% 14%, rgba(255, 172, 214, .72) 0%, rgba(255, 172, 214, 0) 54%),
+        radial-gradient(110% 90% at 50% 112%, rgba(158, 234, 198, .62) 0%, rgba(158, 234, 198, 0) 56%),
+        linear-gradient(160deg, #f4f8ff 0%, #e8edfc 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .65), inset 0 1px 0 rgba(255, 255, 255, .95), 0 30px 70px -32px rgba(40, 60, 120, .48);
+    }
+    .hero-window {
+      position: relative;
+      background: linear-gradient(150deg, rgba(255, 255, 255, .60), rgba(255, 255, 255, .30));
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, .78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35), 0 26px 54px -22px rgba(30, 50, 110, .38), 0 4px 12px rgba(30, 50, 110, .08);
+    }
+    .hero-window::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--glass-sheen);
+      pointer-events: none;
+    }
+    .hero-window__bar { background: rgba(255, 255, 255, .34); border-bottom: 1px solid rgba(255, 255, 255, .55); }
+    .hero-window__badge { background: rgba(255, 255, 255, .50); border: 1px solid rgba(255, 255, 255, .80); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
+    .hd-side { background: rgba(255, 255, 255, .36); border-right: 1px solid rgba(255, 255, 255, .55); }
+    .hd-main { background: transparent; }
+    .hd-new {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .52));
+      border: 1px solid rgba(255, 255, 255, .90);
+      box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(40, 60, 120, .30);
+    }
+    .hd-themes { background: rgba(255, 255, 255, .38); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+    .hd-themes .on { background: linear-gradient(160deg, #fff, rgba(255, 255, 255, .78)); box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(40, 60, 120, .16); }
+    .hd-head, .hd-foot { border-color: rgba(120, 140, 190, .18); }
+    .hd-u p {
+      background: linear-gradient(155deg, rgba(122, 164, 255, .40), rgba(122, 164, 255, .22));
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 8px 18px -10px rgba(60, 90, 180, .40);
+    }
+    .hd-tag--read { background: rgba(96, 148, 255, .22); border-color: rgba(255, 255, 255, .55); color: #2757c4; }
+    .hd-tag--run { background: rgba(140, 116, 255, .22); border-color: rgba(255, 255, 255, .55); color: #5638bf; }
+    .hd-input {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .80), rgba(255, 255, 255, .46));
+      border: 1px solid rgba(92, 132, 255, .62);
+      box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(96, 140, 255, .16), 0 14px 28px -14px rgba(46, 78, 180, .45);
+    }
+    .hd-tools i { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .85); box-shadow: inset 0 1px 0 #fff; }
+    .hd-model b { background: rgba(96, 132, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+    .hd-send {
+      background: linear-gradient(180deg, #6aa8ff 0%, #3f6ef6 100%);
+      border: 1px solid rgba(255, 255, 255, .45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 6px 14px -6px rgba(70, 102, 246, .65);
+    }
+
+    /* ===== 双卡片：玻璃卡片 ===== */
+    .promo__card--light {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-bd);
+      box-shadow: var(--glass-hi), var(--glass-sh);
+    }
+    .promo__card--dark {
+      background-color: rgba(10, 14, 32, .72);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(255, 255, 255, .20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), inset 0 -1px 0 rgba(255, 255, 255, .06), 0 26px 54px -24px rgba(10, 18, 50, .70);
+    }
+
+    /* 演示卡片里的小玻璃块 */
+    .mock-pill, .mock-prompt, .mock-step, .mock-diff, .mock-flow span, .mock-result, .mock-panel {
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      backdrop-filter: blur(14px) saturate(170%);
+    }
+    .mock-pill { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .82); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 10px -6px rgba(40, 60, 120, .22); }
+    .mock-prompt { background: linear-gradient(155deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .46)); border: 1px solid rgba(255, 255, 255, .85); box-shadow: inset 0 1px 0 #fff, 0 10px 22px -12px rgba(40, 60, 120, .35); }
+    .mock-step { background: rgba(255, 255, 255, .50); border: 1px solid rgba(255, 255, 255, .78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 14px -10px rgba(40, 60, 120, .28); }
+    .mock-diff { background: rgba(255, 255, 255, .52); border: 1px solid rgba(255, 255, 255, .78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
+    .mock-flow span { background: rgba(255, 255, 255, .52); border: 1px solid rgba(255, 255, 255, .80); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
+    .mock-result { background: linear-gradient(155deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .44)); border: 1px solid rgba(255, 255, 255, .84); box-shadow: inset 0 1px 0 #fff, 0 10px 22px -12px rgba(40, 60, 120, .32); }
+    .promo__art--b .mock-pill, .promo__art--b .mock-prompt, .promo__art--b .mock-step {
+      background: rgba(255, 255, 255, .11);
+      border-color: rgba(255, 255, 255, .22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+    }
+    .mock-panel {
+      background: linear-gradient(155deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34));
+      border: 1px solid rgba(255, 255, 255, .80);
+      box-shadow: inset 0 1px 0 #fff, 0 22px 44px -20px rgba(40, 60, 120, .38);
+    }
+
+    /* 左右图文的底图：颜色再透一点 */
+    .feature__art--a {
+      background:
+        radial-gradient(110% 120% at 18% 8%, rgba(150, 190, 255, .78) 0%, rgba(150, 190, 255, 0) 58%),
+        radial-gradient(90% 100% at 86% 18%, rgba(255, 178, 216, .70) 0%, rgba(255, 178, 216, 0) 54%),
+        linear-gradient(160deg, #f6f9ff 0%, #e9eefb 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .70), inset 0 1px 0 rgba(255, 255, 255, .95), 0 26px 56px -28px rgba(40, 60, 120, .40);
+    }
+    .feature__art--b {
+      background:
+        radial-gradient(110% 120% at 18% 8%, rgba(170, 226, 255, .75) 0%, rgba(170, 226, 255, 0) 58%),
+        radial-gradient(90% 100% at 86% 18%, rgba(190, 236, 205, .70) 0%, rgba(190, 236, 205, 0) 54%),
+        linear-gradient(160deg, #f4faff 0%, #e8f0fa 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .70), inset 0 1px 0 rgba(255, 255, 255, .95), 0 26px 56px -28px rgba(40, 60, 120, .40);
+    }
+
+    /* ===== 数据区：暗底上加光，表格板变玻璃 ===== */
+    .stats::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(46% 60% at 10% 0%, rgba(90, 150, 255, .35), transparent 65%),
+        radial-gradient(40% 55% at 92% 100%, rgba(180, 130, 255, .30), transparent 65%),
+        radial-gradient(36% 46% at 60% 30%, rgba(80, 220, 200, .16), transparent 65%);
+    }
+    .stats__board {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .035));
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, .18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 26px 54px -26px rgba(0, 0, 0, .70);
+    }
+    .stat strong {
+      background: linear-gradient(180deg, #ffffff 20%, #a8c6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== 卡片区、知识库、主题舞台：玻璃 ===== */
+    .cards { background: transparent; }
+    .card {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-bd);
+      box-shadow: var(--glass-hi), var(--glass-sh);
+    }
+    .doc-tile {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid var(--glass-bd);
+      box-shadow: var(--glass-hi), 0 16px 38px -20px rgba(40, 60, 120, .30);
+    }
+    .doc-tile:hover {
+      background: linear-gradient(150deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .58));
+      border-color: rgba(255, 255, 255, .95);
+      box-shadow: inset 0 1px 0 #fff, 0 24px 46px -22px rgba(40, 60, 120, .40);
+    }
+    .theme-stage {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-bd);
+      box-shadow: var(--glass-hi), var(--glass-sh);
+    }
+    .theme-chip {
+      background: rgba(255, 255, 255, .42);
+      border: 1px solid rgba(255, 255, 255, .70);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 4px 10px -6px rgba(40, 60, 120, .18);
+    }
+    .theme-chip:hover { background: rgba(255, 255, 255, .66); }
+    .theme-chip.is-active {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .70));
+      border-color: rgba(255, 255, 255, .98);
+      box-shadow: inset 0 1px 0 #fff, 0 8px 18px -8px rgba(40, 60, 120, .35);
+    }
+
+    /* ===== 主题预览：五套都做成玻璃面板 ===== */
+    .nfx-preview {
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 24px 54px -26px rgba(30, 50, 110, .42);
+    }
+    .nfx-preview[data-pv="su"] {
+      --dpv-side: rgba(255, 255, 255, .44);
+      --dpv-main: rgba(255, 255, 255, .30);
+      --dpv-card: rgba(255, 255, 255, .62);
+      --dpv-line: rgba(120, 140, 190, .20);
+      --dpv-hover: rgba(255, 255, 255, .42);
+      --dpv-text: #1b1f27;
+      --dpv-dim: #565d6b;
+      --dpv-faint: #868e9c;
+      --dpv-accent: #4666f6;
+      --dpv-soft: rgba(96, 132, 255, .16);
+      --dpv-user: rgba(122, 164, 255, .28);
+      background:
+        radial-gradient(95% 85% at 8% 0%, #cddcff 0%, rgba(205, 220, 255, 0) 62%),
+        radial-gradient(80% 75% at 96% 4%, #ffd8ea 0%, rgba(255, 216, 234, 0) 58%),
+        radial-gradient(85% 70% at 50% 108%, #cdf3e0 0%, rgba(205, 243, 224, 0) 60%),
+        linear-gradient(150deg, #f7f9ff 0%, #eef2fb 100%);
+      border-color: rgba(255, 255, 255, .72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 24px 54px -26px rgba(30, 50, 110, .42);
+    }
+    .nfx-preview[data-pv="mo"] {
+      --dpv-side: rgba(20, 24, 38, .55);
+      --dpv-main: rgba(20, 24, 40, .40);
+      --dpv-card: rgba(32, 38, 60, .62);
+      --dpv-line: rgba(255, 255, 255, .12);
+      --dpv-hover: rgba(255, 255, 255, .10);
+      --dpv-text: #eef0f6;
+      --dpv-dim: #a6adbe;
+      --dpv-faint: #757d90;
+      --dpv-accent: #6f8cff;
+      --dpv-soft: rgba(110, 140, 255, .22);
+      --dpv-user: rgba(96, 132, 255, .24);
+      background:
+        radial-gradient(90% 80% at 8% 0%, rgba(84, 116, 255, .42) 0%, rgba(84, 116, 255, 0) 60%),
+        radial-gradient(80% 70% at 96% 6%, rgba(255, 110, 190, .28) 0%, rgba(255, 110, 190, 0) 58%),
+        radial-gradient(85% 70% at 50% 106%, rgba(50, 190, 180, .22) 0%, rgba(50, 190, 180, 0) 60%),
+        linear-gradient(150deg, #0e1220 0%, #151a2e 100%);
+      border-color: rgba(255, 255, 255, .16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 24px 54px -24px rgba(0, 0, 0, .70);
+    }
+    .pv-dsh { background: transparent; }
+    .pv-dsh-side, .pv-dsh-main {
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+    }
+    .pv-dsh-side { border-right-color: transparent; }
+    .nfx-preview[data-pv="su"] .pv-dsh-side { border-right: 1px solid rgba(255, 255, 255, .55); }
+    .nfx-preview[data-pv="mo"] .pv-dsh-side { border-right: 1px solid rgba(255, 255, 255, .10); }
+    .nfx-preview[data-pv="su"] .pv-dsh-head { border-bottom-color: rgba(120, 140, 190, .20); }
+    .nfx-preview[data-pv="mo"] .pv-dsh-head { border-bottom-color: rgba(255, 255, 255, .10); }
+    .nfx-preview[data-pv="su"] .pv-dsh-u p { border: 1px solid rgba(255, 255, 255, .68); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8); }
+    .nfx-preview[data-pv="mo"] .pv-dsh-u p { border: 1px solid rgba(255, 255, 255, .14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+    .pv-dsh-new {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .46));
+      border: 1px solid rgba(255, 255, 255, .85);
+      box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(40, 60, 120, .28);
+    }
+    .nfx-preview[data-pv="mo"] .pv-dsh-new {
+      background: rgba(255, 255, 255, .09);
+      border-color: rgba(255, 255, 255, .16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+    .pv-dsh-compose {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .80), rgba(255, 255, 255, .50));
+      border: 1px solid rgba(92, 132, 255, .62);
+      box-shadow: inset 0 1px 0 #fff, 0 0 0 2px rgba(96, 140, 255, .14), 0 12px 26px -14px rgba(46, 78, 180, .40);
+    }
+    .nfx-preview[data-pv="mo"] .pv-dsh-compose {
+      background: linear-gradient(160deg, rgba(40, 48, 76, .66), rgba(28, 34, 56, .50));
+      border-color: rgba(120, 146, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 2px rgba(96, 140, 255, .16), 0 12px 26px -14px rgba(0, 0, 0, .50);
+    }
+    .pv-dsh-tools i { background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .75); }
+    .nfx-preview[data-pv="mo"] .pv-dsh-tools i { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); }
+    .pv-dsh-send {
+      background: linear-gradient(180deg, #6fa3ff, #4666f6);
+      border: 1px solid rgba(255, 255, 255, .45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 6px 12px -6px rgba(70, 102, 246, .70);
+    }
+
+    /* 浅色 / 深色主题预览也换成玻璃 */
+    .pv-top, .pv-side, .pv-composer, .pv-tool, .pv-msg p {
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+    }
+    .nfx-preview[data-pv="light"] {
+      --pv-bg: transparent;
+      --pv-panel: rgba(255, 255, 255, .56);
+      --pv-panel2: rgba(255, 255, 255, .36);
+      --pv-panel3: rgba(255, 255, 255, .62);
+      --pv-fg: #12151a;
+      --pv-dim: #414a58;
+      --pv-faint: #687282;
+      --pv-line: rgba(120, 140, 190, .22);
+      --pv-accent: #2563eb;
+      --pv-accent-fg: #ffffff;
+      --pv-user-bg: rgba(96, 148, 255, .24);
+      --pv-user-bd: rgba(255, 255, 255, .72);
+      --pv-user-fg: #12304e;
+      --pv-ai-bg: rgba(255, 255, 255, .48);
+      --pv-ai-bd: rgba(255, 255, 255, .78);
+      --pv-code-bg: rgba(255, 255, 255, .55);
+      --pv-ok: #16a34a;
+      background:
+        radial-gradient(90% 80% at 8% 0%, #cfdfff 0%, rgba(207, 223, 255, 0) 62%),
+        radial-gradient(80% 70% at 96% 8%, #ffe0ec 0%, rgba(255, 224, 236, 0) 58%),
+        linear-gradient(150deg, #f7f9ff 0%, #eef1f9 100%);
+      border-color: rgba(255, 255, 255, .78);
+      box-shadow: inset 0 1px 0 #fff, 0 24px 54px -26px rgba(30, 50, 110, .40);
+    }
+    .nfx-preview[data-pv="dark"] {
+      --pv-bg: transparent;
+      --pv-panel: rgba(22, 28, 46, .62);
+      --pv-panel2: rgba(18, 22, 38, .48);
+      --pv-panel3: rgba(52, 62, 92, .55);
+      --pv-fg: #eef1f7;
+      --pv-dim: #a9b2c4;
+      --pv-faint: #7b8498;
+      --pv-line: rgba(255, 255, 255, .12);
+      --pv-accent: #6ea8fe;
+      --pv-accent-fg: #08101f;
+      --pv-user-bg: rgba(80, 120, 230, .32);
+      --pv-user-bd: rgba(255, 255, 255, .16);
+      --pv-user-fg: #e6efff;
+      --pv-ai-bg: rgba(30, 38, 60, .55);
+      --pv-ai-bd: rgba(255, 255, 255, .10);
+      --pv-code-bg: rgba(10, 14, 26, .55);
+      --pv-ok: #4ade80;
+      background:
+        radial-gradient(90% 80% at 6% 0%, rgba(80, 112, 255, .40) 0%, rgba(80, 112, 255, 0) 60%),
+        radial-gradient(80% 70% at 96% 8%, rgba(255, 105, 190, .24) 0%, rgba(255, 105, 190, 0) 58%),
+        linear-gradient(150deg, #0c1020 0%, #141a2c 100%);
+      border-color: rgba(255, 255, 255, .16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 24px 54px -24px rgba(0, 0, 0, .70);
+    }
+
+    /* ===== 页脚：半透明玻璃 ===== */
+    .footer {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .58));
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+    }
   </style>
 </head>
 <body>
@@ -1923,9 +2303,9 @@
   <section class="hero" id="top">
     <div class="wrap">
       <p class="eyebrow reveal">本地 AI 助手 · Windows 原生</p>
-      <h1 class="hero__title reveal">一台普通电脑，一个能自己干活的 AI。</h1>
+      <h1 class="hero__title reveal">普通电脑就能跑，还能自己动手干活。</h1>
       <p class="hero__sub reveal">
-        Nafx 是跑在你自己电脑上的 AI 助手：纯 PowerShell，不用装 Python、Node 或 Docker；不用显卡，8 GB 内存就能跑。默认本地运行、数据不出门，接云端接口是可选项。
+        Nafx 是一个跑在你自己电脑上的 AI 助手，整个程序用 PowerShell 写的。不用装 Python、Node 或 Docker，也不用显卡，四核 CPU 加 8 GB 内存就能跑起来。默认在本机运行，数据不出门，想接 DeepSeek、智谱这类云端接口也可以。
       </p>
       <div class="hero__actions reveal">
         <a class="btn" href="#promo">看看它能做什么</a>
@@ -1978,7 +2358,7 @@
                 <div class="hd-think"><i>❋</i>思考 · 先看一下 data 目录里都有什么文件。</div>
                 <div class="hd-step"><span class="hd-tag hd-tag--read">▤ 读取文件</span><code>data\files.log</code><span class="hd-ok">✓</span></div>
                 <div class="hd-step"><span class="hd-tag hd-tag--run">▶ 运行命令</span><code>find_duplicates.ps1</code><span class="hd-diff">+38</span></div>
-                <div class="hd-say">重复文件按组列出，结果直接返回；本地运行，不用写命令。</div>
+                <div class="hd-say">重复文件按组列好了，全程在本地跑，不用自己写命令。</div>
                 <div class="hd-meta">↯ 18.4 tok/s · 缓存 96% · 上下文 2467 / 4737</div>
               </div>
               <div class="hd-compose">
@@ -2005,7 +2385,7 @@
       <article class="promo__card promo__card--light reveal">
         <p class="eyebrow">本地模型</p>
         <h2 class="promo__title">Nafx Agent</h2>
-        <p class="promo__sub">纯 PowerShell 写成的本地 AI 助手，下载、解压、双击 Nafx.bat 就能用。</p>
+        <p class="promo__sub">下载解压，双击 Nafx.bat 就能用，不用装任何环境。</p>
         <div class="promo__links">
           <a class="link" href="#feature">了解更多</a>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub</a>
@@ -2037,8 +2417,8 @@
 
       <article class="promo__card promo__card--dark reveal">
         <p class="eyebrow">云端接口</p>
-        <h2 class="promo__title">想快，就切云端。</h2>
-        <p class="promo__sub">本地 llama.cpp 默认不花钱；想更快可以接 DeepSeek、智谱、百炼或自建中转，面板里能看到累计花费。</p>
+        <h2 class="promo__title">想快一点，就切云端。</h2>
+        <p class="promo__sub">本地 llama.cpp 不花钱。想快一点，可以在面板里接 DeepSeek、智谱、百炼或者自己搭的中转，花掉多少都会记下来。</p>
         <div class="promo__links">
           <a class="link" href="#data">看当前数据</a>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">看文档</a>
@@ -2075,19 +2455,19 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">核心能力</p>
-        <h2 class="section-title reveal">它凭什么在老机器上干活。</h2>
-        <p class="section-sub reveal">没有显卡，没有开发环境，内存只有 8 GB——剩下的靠架构补。</p>
+        <h2 class="section-title reveal">老机器为什么也干得动。</h2>
+        <p class="section-sub reveal">没有显卡，没有开发环境，内存只有 8 GB，靠的是架构设计。</p>
       </header>
 
       <article class="feature reveal">
         <div class="feature__text">
           <p class="eyebrow">架构</p>
-          <h3>模型只管判断，干活交给技能。</h3>
-          <p>把验证过的做法提前写成脚本，模型只负责挑。本地 Nafx 小模型，也能干出像样的活。</p>
+          <h3>模型负责挑，脚本负责干。</h3>
+          <p>常用的事都提前写成了脚本，模型只要认出该用哪一个。所以本地 Gemma 小模型也干得出像样的活。</p>
           <ul class="feature__list">
             <li>68 个工具 · 30 个预设技能 · 15 条流程模板</li>
-            <li>纯 PowerShell，不用装 Python / Node / Docker；8 GB 内存、没显卡也能跑</li>
-            <li>支持子智能体分工（每个 4K 上下文）与后台进程管理</li>
+            <li>纯 PowerShell 写的，不用装 Python、Node 或 Docker，没显卡的 8 GB 内存电脑也能跑</li>
+            <li>子智能体可以分工，每个给 4K 上下文；后台进程也能管</li>
           </ul>
           <a class="link" href="#data">看当前数据</a>
         </div>
@@ -2113,12 +2493,12 @@
       <article class="feature feature--reverse reveal">
         <div class="feature__text">
           <p class="eyebrow">透明</p>
-          <h3>每一步，都摊开给你看。</h3>
-          <p>中文面板里能看到每一步做了什么、返回什么、改动了哪几行，以及累计用了多少 token。</p>
+          <h3>每一步都看得见。</h3>
+          <p>面板是中文的。每一步读了什么、改了什么、返回了什么，还有一共花了多少 token，都摆在界面上。</p>
           <ul class="feature__list">
-            <li>改文件标出 +3 / -2 行数，点开就是逐行 diff</li>
-            <li>思考实时可见，答完即弃，不塞进下一轮上下文</li>
-            <li>素 / 墨两套主界面，另有浅色、深色、玻璃可选</li>
+            <li>改了文件会标出加了几行、减了几行，点开就是逐行 diff</li>
+            <li>模型的思考过程边想边显示，答完就丢掉，不占下一轮上下文</li>
+            <li>素、墨两套主界面，另外还有浅色、深色、玻璃三种可选</li>
           </ul>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 看看</a>
         </div>
@@ -2167,8 +2547,8 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">当前状态</p>
-        <h2 class="section-title reveal">现在的 Nafx，几个关键数字。</h2>
-        <p class="section-sub reveal">四核 i3、8 GB 内存、没有显卡的老机器，本地 Gemma-4-E2B-it 模型。</p>
+        <h2 class="section-title reveal">现在的 Nafx，几个数字。</h2>
+        <p class="section-sub reveal">下面这些数字来自一台四核 i3、8 GB 内存、没有显卡的老机器，跑的是本地 Gemma-4-E2B-it。</p>
       </header>
 
       <div class="stats__grid">
@@ -2216,15 +2596,15 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">知识库</p>
-        <h2 class="section-title reveal">把 Nafx 讲透的 15 份文档。</h2>
-        <p class="section-sub reveal">从启动链到源码地图，从工具调用到踩坑复盘——全部预渲染成静态页面，关掉 JS 也能读，能搜、能导出 PDF。</p>
+        <h2 class="section-title reveal">15 份文档，把 Nafx 讲清楚。</h2>
+        <p class="section-sub reveal">从启动链、源码地图，到工具调用和踩坑记录都在里面。都提前生成成了静态页，关掉 JS 也能看，能搜，也能导出 PDF。</p>
       </header>
 
       <div class="docs-grid">
         <article class="doc-tile reveal">
           <p class="no">01 · 结构与原理</p>
           <h3>架构与启动链</h3>
-          <p>双击 Nafx.bat 之后谁先起、谁后起，一个任务从点发送到出结果经历了什么。</p>
+          <p>双击 Nafx.bat 之后谁先起、谁后起，一条消息从点发送到出结果中间发生了什么。</p>
           <a class="link" href="docs/01.html">读 01 →</a>
         </article>
 
@@ -2238,14 +2618,14 @@
         <article class="doc-tile reveal">
           <p class="no">13 · 源码地图</p>
           <h3>哪里能改？</h3>
-          <p>按文件逐个说明作用：核心主干、工具链、可归档，想改功能先来这里定位。</p>
+          <p>每个文件干什么用都写着：核心主干、工具链、哪些能归档，想改功能先来这里找。</p>
           <a class="link" href="docs/13.html">读 13 →</a>
         </article>
 
         <article class="doc-tile reveal">
           <p class="no">11 · 踩坑复盘</p>
           <h3>踩坑与经验教训</h3>
-          <p>每一条都对应一次真实翻车：先看数据，再改代码，能直接迁移到别的项目。</p>
+          <p>每条都是真踩过的坑，先看数据再改代码，换到别的项目也用得上。</p>
           <a class="link" href="docs/11.html">读 11 →</a>
         </article>
       </div>
@@ -2262,29 +2642,29 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">上手场景</p>
-        <h2 class="section-title reveal">三件小事，它真的会干。</h2>
-        <p class="section-sub reveal">说一句话，它自己动手，过程都在面板上。</p>
+        <h2 class="section-title reveal">三件小事，它现在就会干。</h2>
+        <p class="section-sub reveal">一句话交代下去，过程在面板上看得到。</p>
       </header>
 
       <div class="cards__grid">
         <article class="card reveal">
           <p class="eyebrow">整理目录</p>
-          <h3>找重复、找大文件、按类型统计</h3>
-          <p>按哈希找出重复文件，按扩展名统计数量，清点特别大的文件——一句话出一份清单。</p>
+          <h3>找重复文件、大文件，按类型数一遍</h3>
+          <p>按哈希找出重复的文件，按扩展名统计数量，顺手把特别大的文件也挑出来，一句话出一份清单。</p>
           <a class="link" href="#feature">看能力</a>
         </article>
 
         <article class="card reveal">
           <p class="eyebrow">算表格</p>
-          <h3>求和、计数，一条命令给数</h3>
-          <p>订单金额加起来多少、JSONL 有多少行——不用打开 Excel，直接给结果。</p>
+          <h3>求和、数行数，直接给答案</h3>
+          <p>订单金额加起来多少、JSONL 有多少行，这种问题不用开 Excel，问一句就有结果。</p>
           <a class="link" href="#feature">看能力</a>
         </article>
 
         <article class="card reveal">
           <p class="eyebrow">改文本</p>
-          <h3>读文件、改内容、回读确认</h3>
-          <p>把 hello.txt 里的 hello 改成 HELLO，读→改→验证→收尾，每一步都能在面板看到。</p>
+          <h3>读文件、改字，再读一遍确认</h3>
+          <p>把 hello.txt 里的 hello 改成 HELLO。先读、再改、改完回读确认，这几步面板上都看得到。</p>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 看看</a>
         </article>
       </div>
@@ -2297,7 +2677,7 @@
       <header class="section-head">
         <p class="eyebrow reveal">素 / 墨 双主题</p>
         <h2 class="section-title reveal">浅色是素，深色是墨。</h2>
-        <p class="section-sub reveal">两套 DSH 主界面，外加浅色、深色、玻璃三种备选——面板里点一下就能换，不用重启。</p>
+        <p class="section-sub reveal">平时用的是素和墨这两套，另外还有浅色、深色、玻璃三种。面板里点一下就换，不用重启。</p>
       </header>
 
       <div class="theme-stage reveal">
@@ -2417,8 +2797,8 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">上手</p>
-        <h2 class="section-title reveal">现在就把它跑起来。</h2>
-        <p class="section-sub reveal">往 models 目录放一个 .gguf 模型，双击 Nafx.bat，浏览器打开 127.0.0.1:8090。MIT 许可，随便用，随便改。</p>
+        <h2 class="section-title reveal">自己跑一遍试试。</h2>
+        <p class="section-sub reveal">把 .gguf 模型放进 models 目录，双击 Nafx.bat，再用浏览器打开 127.0.0.1:8090 就行了。MIT 许可，随便用、随便改。</p>
       </header>
       <a class="btn reveal" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 下载</a>
     </div>
@@ -2428,7 +2808,7 @@
   <footer class="footer">
     <div class="wrap">
       <p class="footer__note">
-        Nafx —— 跑在自己电脑上的 AI 助手。纯 PowerShell，Windows 原生，不用显卡；默认本地运行、数据不出门，接云端接口是可选项。
+        Nafx 是一个跑在自己电脑上的 AI 助手，纯 PowerShell 写的，Windows 原生，不用显卡。默认在本机运行，数据不出门，接不接云端都行。
       </p>
 
       <div class="footer__cols">
