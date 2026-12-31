@@ -124,7 +124,7 @@ function sidebarHtml(currentId) {
 
 function navHtml(prefix, current) {
   return `<header class="nav" id="nav">
-    <a class="brand" href="${prefix}index.html">Nafx</a>
+    <a class="brand" href="${prefix}index.html"><img class="brand__logo" src="${prefix}assets/nafx-logo.png" alt="" width="20" height="20">Nafx</a>
     <nav class="nav__links" aria-label="主导航">
       <a href="${prefix}index.html#promo">产品</a>
       <a href="${prefix}index.html#feature">特性</a>
@@ -158,6 +158,7 @@ const pageHead = (title, desc, prefix, extraCss = '') => `<!DOCTYPE html>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}" />
   <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/png" href="${prefix}assets/favicon.png" />
   <link rel="stylesheet" href="${prefix}assets/docs.css" />
   <link rel="stylesheet" href="${prefix}assets/docs-static.css" />${extraCss}
 </head>`;

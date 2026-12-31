@@ -76,7 +76,8 @@
       backdrop-filter: saturate(180%) blur(18px);
       border-bottom-color: rgba(0, 0, 0, .08);
     }
-    .brand { font-size: .95rem; font-weight: 600; letter-spacing: .02em; }
+    .brand { display: inline-flex; align-items: center; gap: 6px; font-size: .95rem; font-weight: 600; letter-spacing: .02em; }
+.brand__logo { width: 20px; height: 20px; display: block; }
     .nav__links {
       display: flex;
       gap: clamp(16px, 2.4vw, 32px);
