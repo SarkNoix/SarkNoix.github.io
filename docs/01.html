@@ -59,7 +59,7 @@
 
         <div class="doc-info">
           <span>分区：结构与原理</span>
-          <span>约 2,512 字</span>
+          <span>约 2,487 字</span>
           <span>预计阅读 6 分钟</span>
           <span>最后整理：2026-12-31</span>
         </div>
@@ -223,7 +223,7 @@ agent/logs/run_*.txt   每个任务的完整运行日志（保留最近 200 份�
 <td>同左</td>
 </tr>
 </tbody></table></div>
-<p>当前配置：<code>modelMode = &quot;api&quot;</code>，<code>apiBase = https://open.bigmodel.cn/api/paas/v4</code>，<code>apiModel = glm-5.3-flash</code>，<code>apiContext = 128000</code>。</p>
+<p>配置示例：<code>modelMode = &quot;api&quot;</code>，<code>apiBase</code> 填云端接口地址，<code>apiModel</code> 填模型名，<code>apiContext</code> 按模型的上下文长度填写（如 128000）。</p>
 <p><strong>接口模式的两个注意点</strong>：</p>
 <ol>
 <li><code>cache_prompt: true</code> 只在本地模式加，API 模式不加（避免网关拒收未知字段）。</li>

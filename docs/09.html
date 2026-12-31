@@ -59,8 +59,8 @@
 
         <div class="doc-info">
           <span>分区：排障与安全</span>
-          <span>约 4,513 字</span>
-          <span>预计阅读 11 分钟</span>
+          <span>约 4,370 字</span>
+          <span>预计阅读 10 分钟</span>
           <span>最后整理：2026-12-31</span>
         </div>
 
@@ -106,7 +106,7 @@
 <h2 id="h-二-第一层-路径沙箱怎么工作">二、第一层：路径沙箱怎么工作</h2>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>输入相对路径 &quot;data/x.txt&quot;
   ↓
-拼到 workspace 根目录 → E:\Nafx\workspace\data\x.txt
+拼到工程目录 → &lt;工程目录&gt;\workspace\data\x.txt
   ↓
 Resolve-Path 规范化（处理 .. / 符号链接 / 8.3 短名）
   ↓
@@ -268,7 +268,7 @@ D 绕过技巧   7/7 拦住
 <p><strong>建议</strong>：要么接线（工具层读配置并在 RunAs / GUI 操作前检查），要么从 config 和 README 里删掉，别留&quot;看起来安全&quot;的假开关。</p>
 <hr>
 <h3 id="h-f6-磁盘-中高-已经真实触发过">F6 · 磁盘（中高 · 已经真实触发过）</h3>
-<p><code>logs/jobs.log</code> 记录 11-28 22:31–22:35 探针连续报 &quot;E: 可用 2 GB → 0.1 GB → 0 GB&quot;，<code>disk-low</code> 任务被真实触发并跑完。</p>
+<p><code>logs/jobs.log</code> 里能看到磁盘探针连续报「可用 2 GB → 0.1 GB → 0 GB」，<code>disk-low</code> 任务被真实触发并跑完。</p>
 <p>可回收清单：</p>
 <div class="table-wrap"><table>
 <thead>
@@ -280,51 +280,51 @@ D 绕过技巧   7/7 拦住
 </thead>
 <tbody><tr>
 <td><code>models/</code> 未使用 gguf</td>
-<td><strong>7.98 GB</strong></td>
-<td>6 个模型；当前只用 <code>gemma-4-E2B-it-Q4_K_M.gguf</code></td>
+<td>大</td>
+<td>用不到的模型权重</td>
 </tr>
 <tr>
 <td><code>cache/slots/warmup.bin</code></td>
-<td>504.8 MB</td>
+<td>中</td>
 <td>预热缓存，删了只是首任务变慢，会重建</td>
 </tr>
 <tr>
 <td><code>_build/</code></td>
-<td>93.9 MB</td>
+<td>中</td>
 <td>安装包构建中间产物</td>
 </tr>
 <tr>
 <td><code>dist/</code></td>
-<td>27.4 MB</td>
+<td>小</td>
 <td><code>Nafx-Setup.exe</code>，已 gitignore</td>
 </tr>
 <tr>
 <td><code>logs/</code></td>
-<td>35.0 MB</td>
-<td>含 172 KB <code>server.err.log</code></td>
+<td>小</td>
+<td>含 <code>server.err.log</code></td>
 </tr>
 <tr>
 <td><code>outputs/</code></td>
-<td>22.8 MB</td>
-<td>9 个 <code>_smoke_*</code> 测试目录</td>
+<td>小</td>
+<td>若干 <code>_smoke_*</code> 测试目录</td>
 </tr>
 <tr>
 <td><code>workspace/</code></td>
-<td>83.7 MB</td>
+<td>中</td>
 <td>任务产物，含 <code>.backup</code></td>
 </tr>
 <tr>
-<td><code>_archive_20261127/</code></td>
-<td>9.6 MB</td>
-<td>134 个旧文件</td>
+<td><code>_archive_&lt;日期&gt;/</code></td>
+<td>小</td>
+<td>旧文件归档</td>
 </tr>
 </tbody></table></div>
-<p>合计可腾约 <strong>8.7 GB</strong>。建议先清未使用模型 + <code>_build</code> + <code>dist</code>（约 8.1 GB）。</p>
+<p>建议先清未使用的模型权重，再清 <code>_build</code> 和 <code>dist</code> 这些构建产物。</p>
 <hr>
 <h3 id="h-f7-密钥备份留在工程目录-中">F7 · 密钥备份留在工程目录（中）</h3>
-<p><code>_archive_20261127\00_root_bak\api-key.json.bak-20261126-213932</code> 是带密钥的备份。<code>.gitignore</code> 只忽略 <code>api-key.json</code>，这个 <code>.bak</code> 不匹配；<code>_archive_*</code> 也没进忽略。</p>
-<p>当前没入库（196 个 tracked 文件里没有），但&quot;整目录拷到 <code>_nafx_push</code> 再 <code>git add -A</code>&quot;就会漏。</p>
-<p><strong>建议</strong>：把带 key 的备份移出 <code>E:\Nafx</code>；<code>.gitignore</code> 加 <code>api-key*.bak*</code>。</p>
+<p><code>_archive_&lt;日期&gt;\...\api-key.json.bak-&lt;时间戳&gt;</code> 这类文件是带密钥的备份。<code>.gitignore</code> 只忽略 <code>api-key.json</code>，这个 <code>.bak</code> 不匹配；<code>_archive_*</code> 也没进忽略。</p>
+<p>当前没入库，但&quot;整目录拷到推送用的克隆目录再 <code>git add -A</code>&quot;就会漏。</p>
+<p><strong>建议</strong>：把带 key 的备份移出工程目录；<code>.gitignore</code> 加 <code>api-key*.bak*</code>。</p>
 <hr>
 <h3 id="h-f8-稳定性-同一道题-3-6-90-9-分-中高">F8 · 稳定性：同一道题 3.6–90.9 分（中高）</h3>
 <p>11/26 四次 <code>proj-ledger-messy</code>：90.9（状态 failed，缺 <code>SELFTEST PASS 9/9</code>）、10.9、3.6、3.6。</p>
@@ -338,8 +338,8 @@ D 绕过技巧   7/7 拦住
 <p><strong>建议</strong>：至少给关键路径的空 catch 加一行 <code>Write-Log</code>；后续按&quot;模型调用 / 工具分发 / 状态落盘&quot;拆文件。</p>
 <hr>
 <h3 id="h-f10-根目录遗留物-低">F10 · 根目录遗留物（低）</h3>
-<p><code>dashboard-preview.html</code>（362 KB）、<code>tier-panel.html</code>、<code>tier-panel-shot.png</code>、<code>probe-*.ps1</code>、<code>verify-scroll.ps1</code>、<code>gen-*.ps1</code>、<code>config.json.bak</code>、<code>Document.zip</code>、<code>firewall-backup-*.wfw</code>、<code>_hosts_backup_*.txt</code>、空目录 <code>新建文件夹</code> / <code>stress-tmp</code>、无人引用的 <code>panel.ps1</code>。</p>
-<p><strong>建议</strong>：一次性归档到 <code>_archive_20261129/</code>，根目录只留启动入口和配置。</p>
+<p><code>dashboard-preview.html</code>、<code>tier-panel.html</code>、<code>tier-panel-shot.png</code>、<code>probe-*.ps1</code>、<code>verify-scroll.ps1</code>、<code>gen-*.ps1</code>、<code>config.json.bak</code>、<code>Document.zip</code>、<code>firewall-backup-*.wfw</code>、<code>_hosts_backup_*.txt</code>、空目录 <code>新建文件夹</code> / <code>stress-tmp</code>、无人引用的 <code>panel.ps1</code>。</p>
+<p><strong>建议</strong>：一次性归档到 <code>_archive_&lt;日期&gt;/</code>，根目录只留启动入口和配置。</p>
 <hr>
 <h2 id="h-六-修复优先级">六、修复优先级</h2>
 <h3 id="h-p0-今天就能做">P0（今天就能做）</h3>
@@ -365,7 +365,7 @@ D 绕过技巧   7/7 拦住
 <ol>
 <li>面板 CSRF 没起面板实测，结论来自代码路径与浏览器简单请求规则</li>
 <li>网关 LAN 暴露没实测（要起网关 + 另一台设备验证）</li>
-<li>面板花费单价没有和智谱现价核对，显示金额可能偏高或偏低</li>
+<li>面板花费单价没有和服务商现价核对，显示金额可能偏高或偏低</li>
 <li>训练方差只看了 4 次同题记录，不能代表全部题型</li>
 <li>全面调查报告未修改任何业务代码，只新增文件</li>
 </ol>

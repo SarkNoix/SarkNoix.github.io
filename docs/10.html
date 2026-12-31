@@ -59,7 +59,7 @@
 
         <div class="doc-info">
           <span>分区：排障与安全</span>
-          <span>约 4,179 字</span>
+          <span>约 4,136 字</span>
           <span>预计阅读 10 分钟</span>
           <span>最后整理：2026-12-31</span>
         </div>
@@ -116,7 +116,7 @@
 <thead>
 <tr>
 <th>字段</th>
-<th>当前值</th>
+<th>示例值</th>
 <th>说明</th>
 </tr>
 </thead>
@@ -166,7 +166,7 @@
 <thead>
 <tr>
 <th>字段</th>
-<th>当前值</th>
+<th>示例值</th>
 <th>说明</th>
 </tr>
 </thead>
@@ -177,13 +177,13 @@
 </tr>
 <tr>
 <td><code>apiBase</code></td>
-<td><code>https://open.bigmodel.cn/api/paas/v4</code></td>
-<td>接口根地址（DeepSeek 是 <code>https://api.deepseek.com/v1</code>）</td>
+<td><code>https://api.deepseek.com/v1</code></td>
+<td>接口根地址，填任意 OpenAI 兼容接口的地址</td>
 </tr>
 <tr>
 <td><code>apiModel</code></td>
-<td><code>glm-5.3-flash</code></td>
-<td>接口模型名</td>
+<td><code>&lt;模型名&gt;</code></td>
+<td>接口模型名，按服务商文档填写</td>
 </tr>
 <tr>
 <td><code>apiContext</code></td>
@@ -212,7 +212,7 @@
 <thead>
 <tr>
 <th>字段</th>
-<th>当前值</th>
+<th>示例值</th>
 <th>说明</th>
 <th>范围校验</th>
 </tr>
@@ -289,7 +289,7 @@
 <thead>
 <tr>
 <th>字段</th>
-<th>当前值</th>
+<th>示例值</th>
 <th>说明</th>
 <th>注意</th>
 </tr>
@@ -324,7 +324,7 @@
 <thead>
 <tr>
 <th>字段</th>
-<th>当前值</th>
+<th>示例值</th>
 <th>说明</th>
 </tr>
 </thead>
@@ -360,10 +360,10 @@
 <h3 id="h-3-1-自动调参">3.1 自动调参</h3>
 <p><strong>双击 <code>自动调参.bat</code></strong>，它读 CPU 核数、内存、显卡、llama 是否 CUDA 版，算出推荐值并和当前对比。</p>
 <p>输出示例：</p>
-<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>CPU     Intel Core i3-10105F
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>CPU     四核 CPU
         4 物理核 / 8 逻辑核
-内存    7.85 GB（当前可用 1.13 GB）
-显卡    NVIDIA GeForce GT 730（2 GB）
+内存    8 GB（当前可用约 1.1 GB）
+显卡    无 CUDA 独显
 推理版  CPU 版（显卡用不上）
 
 推荐值 vs 当前值
@@ -641,12 +641,12 @@ $KV_PER_TOKEN = @{
 ④ 看 lessons.jsonl 有没有相关教训
 </code></pre>
 <h3 id="h-7-5-磁盘告急">7.5 磁盘告急</h3>
-<p>先清这三个（约 8.1 GB）：</p>
-<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>models\ 里未使用的 .gguf（7.98 GB）
-_build\（93.9 MB）
-dist\（27.4 MB）
+<p>先清这三类：</p>
+<pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>models\ 里未使用的 .gguf
+_build\
+dist\
 </code></pre>
-<p><code>cache/slots/warmup.bin</code>（504 MB）删了只是首个任务变慢，会重建。</p>
+<p><code>cache/slots/warmup.bin</code> 删了只是首个任务变慢，会重建。</p>
 <h3 id="h-7-6-中文乱码">7.6 中文乱码</h3>
 <div class="table-wrap"><table>
 <thead>

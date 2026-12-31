@@ -59,7 +59,7 @@
 
         <div class="doc-info">
           <span>分区：结构与原理</span>
-          <span>约 2,648 字</span>
+          <span>约 2,646 字</span>
           <span>预计阅读 6 分钟</span>
           <span>最后整理：2026-12-31</span>
         </div>
@@ -169,7 +169,7 @@ $floor    = 900                                             # system 下限
 <hr>
 <h2 id="h-四-预热-把第一步的钱提前付掉">四、预热：把第一步的钱提前付掉</h2>
 <h3 id="h-4-1-问题">4.1 问题</h3>
-<p>冷启动时，system + 工具前缀约 4900 token，prefill 在 i3-10105F 上约 130 秒。用户点发送后干等两分钟，体验像卡死。</p>
+<p>冷启动时，system + 工具前缀约 4900 token，prefill 在四核 CPU 上约 130 秒。用户点发送后干等两分钟，体验像卡死。</p>
 <h3 id="h-4-2-做法">4.2 做法</h3>
 <ul>
 <li>第一步真正发出去的请求体存在 <code>agent/logs/last-request.json</code>；</li>
@@ -202,7 +202,7 @@ $floor    = 900                                             # system 下限
 </code></pre>
 <p>面板顶栏第三格自动从 <code>tok</code> 变成 <code>¥花费</code>。</p>
 <blockquote>
-<p>注意：当前这三个数是按某个服务商估的，<strong>没有和智谱现价逐项核对</strong>，显示金额可能偏高或偏低。改价只改这三个数，不用动代码。</p>
+<p>注意：当前这三个数是按某个服务商估的，<strong>没有和服务商现价逐项核对</strong>，显示金额可能偏高或偏低。改价只改这三个数，不用动代码。</p>
 </blockquote>
 <h3 id="h-5-3-面板上的胶囊">5.3 面板上的胶囊</h3>
 <pre><div class="code-head"><span>text</span><button class="code-copy" type="button">复制</button></div><code>Σ 总用量 132.9k tok · 缓存 79% · ↗ 输出 49.5k

@@ -1,6 +1,6 @@
 # Nafx 知识库
 
-> 一套把 `E:\Nafx` 工程讲透的 Markdown 资料，14 份文档。
+> 一套把 Nafx 工程讲透的 Markdown 资料，14 份文档。
 > 整理时间：2026-12-31 ｜ 只做知识梳理，未改动任何业务代码。
 
 ---
@@ -99,7 +99,7 @@ Nafx 是一个跑在普通 Windows 电脑上的本地 AI Agent：纯 PowerShell�
 这套资料里的性能数字全部来自开发机：
 
 ```
-i3-10105F / 7.85 GB / GT 730（无 CUDA）/ Windows 10.0.19044 / PowerShell 5.1
+四核 CPU / 8 GB 内存 / 无 CUDA 独显 / Windows 10 / PowerShell 5.1
 ```
 
 换机器要重新测。`自动调参.bat` 会按本机硬件重算参数。
