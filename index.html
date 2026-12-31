@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Nafx 是一个用纯 PowerShell 写的本地 AI 助手：不用显卡，不用装 Python、Node，8 GB 内存的 Windows 电脑就能跑；默认在本机运行，也可以自己接云端接口。" />
+  <meta name="description" content="Nafx：纯 PowerShell 的本地 AI 助手。不用显卡、不用装 Python，四核 CPU + 8 GB 内存就能跑；默认本地运行、数据不出门，接云端接口是可选项。" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <title>Nafx — 跑在自己电脑上的 AI 助手</title>
   <style>
@@ -2447,6 +2447,220 @@
       .btn::before { display: none; }
       .scroll-progress { display: none; }
     }
+
+    /* ============================================================
+       第三层：按钮重做（照图例）+ 面板预览还原真实面板界面
+       ============================================================ */
+    /* 按钮：深靛蓝胶囊，淡紫蓝字，内发光高光 */
+    .btn {
+      padding: .84em 2.05em;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #393e66 0%, #2d3157 46%, #24284a 100%);
+      color: #a6adff;
+      border: 1px solid rgba(160, 170, 255, .26);
+      font-weight: 500;
+      letter-spacing: .02em;
+      text-shadow: 0 0 18px rgba(142, 152, 255, .68), 0 1px 1px rgba(10, 12, 36, .6);
+      box-shadow:
+        inset 0 1px 0 rgba(208, 214, 255, .36),
+        inset 0 -12px 20px -12px rgba(12, 14, 40, .55),
+        inset 0 16px 32px -18px rgba(164, 172, 255, .55),
+        0 0 0 1px rgba(14, 16, 42, .55),
+        0 16px 34px -14px rgba(22, 26, 68, .62),
+        0 0 30px -6px rgba(112, 120, 255, .32);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+    }
+    .btn::after { display: none; }
+    .btn::before {
+      background: linear-gradient(100deg, rgba(170, 176, 255, 0), rgba(196, 200, 255, .26), rgba(170, 176, 255, 0));
+    }
+    .btn:hover {
+      background: linear-gradient(180deg, #41477a 0%, #343962 46%, #2b3057 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(220, 224, 255, .44),
+        inset 0 16px 32px -18px rgba(178, 184, 255, .62),
+        0 0 0 1px rgba(14, 16, 42, .55),
+        0 20px 40px -14px rgba(22, 26, 68, .66),
+        0 0 40px -4px rgba(118, 126, 255, .48);
+    }
+
+    /* ===== Hero 面板预览：去掉彩色舞台底，按真实辞主题面板还原 ===== */
+    .hero__stage {
+      background: none;
+      box-shadow: none;
+      padding: 0;
+    }
+    .hero-window {
+      background: #ffffff;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: 1px solid #e6e6e8;
+      border-radius: 12px;
+      box-shadow: 0 22px 46px -24px rgba(17, 20, 26, .22), 0 1px 2px rgba(17, 20, 26, .05);
+    }
+    .hero-window::after { display: none; }
+    .hero-window__bar { background: #fafafa; border-bottom: 1px solid #e6e6e8; }
+    .hero-window__badge {
+      background: #eef1fb;
+      border: 1px solid #dfe4f7;
+      box-shadow: none;
+      color: #2f6feb;
+    }
+    .hd-side { background: #f7f7f8; border-right: 1px solid #e6e6e8; }
+    .hd-main { background: #ffffff; }
+    .hd-new {
+      background: #ffffff;
+      border: 1px solid #e6e6e8;
+      box-shadow: 0 1px 2px rgba(17, 20, 26, .05);
+    }
+    .hd-themes { background: #f0f0f1; box-shadow: none; }
+    .hd-themes .on {
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(17, 20, 26, .08), inset 0 0 0 1px #e6e6e8;
+    }
+    .hd-head, .hd-foot { border-color: #e6e6e8; }
+    .hd-u p {
+      background: #f0f1f3;
+      border: 1px solid #f0f1f3;
+      box-shadow: none;
+    }
+    .hd-tag--read { background: #eef4ff; border-color: #dbe7ff; color: #2f63d6; }
+    .hd-tag--run { background: #f1edff; border-color: #e0d7ff; color: #6246c9; }
+    .hd-input {
+      background: #ffffff;
+      border: 1px solid #2f6feb;
+      box-shadow: 0 0 0 3px rgba(47, 111, 235, .12);
+    }
+    .hd-tools i { background: transparent; border: 1px solid #e6e6e8; box-shadow: none; }
+    .hd-model b { background: #eef1fb; box-shadow: none; color: #2f6feb; }
+    .hd-send {
+      background: #2f6feb;
+      border: 1px solid transparent;
+      box-shadow: none;
+    }
+
+    /* ===== 主题预览：五套都回到真实面板配色，彩色渐变底与毛玻璃都去掉 ===== */
+    .nfx-preview { border: 1px solid var(--pv-line); }
+    .nfx-preview[data-pv="su"] {
+      --dpv-side: #f7f7f8;
+      --dpv-main: #ffffff;
+      --dpv-card: #ffffff;
+      --dpv-line: #e6e6e8;
+      --dpv-hover: #f0f1f4;
+      --dpv-text: #1a1a1a;
+      --dpv-dim: #6b7280;
+      --dpv-faint: #9ca3af;
+      --dpv-accent: #2f6feb;
+      --dpv-soft: #eef2ff;
+      --dpv-user: #f0f1f3;
+      background: #fafafa;
+      border-color: #e6e6e8;
+      box-shadow: 0 18px 40px -26px rgba(17, 20, 26, .20);
+    }
+    .nfx-preview[data-pv="mo"] {
+      --dpv-side: #101012;
+      --dpv-main: #141416;
+      --dpv-card: #18181b;
+      --dpv-line: #2b2b30;
+      --dpv-hover: #1e1e22;
+      --dpv-text: #e8e8ea;
+      --dpv-dim: #9a9aa2;
+      --dpv-faint: #6f6f78;
+      --dpv-accent: #5b8def;
+      --dpv-soft: #1b2130;
+      --dpv-user: #1b1b1f;
+      background: #0b0b0d;
+      border-color: #26262b;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .60);
+    }
+    .pv-dsh, .pv-dsh-side, .pv-dsh-main {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .pv-dsh { background: var(--dpv-main); }
+    .nfx-preview[data-pv="su"] .pv-dsh-side { background: #f7f7f8; border-right: 1px solid #e6e6e8; }
+    .nfx-preview[data-pv="mo"] .pv-dsh-side { background: #101012; border-right: 1px solid #2b2b30; }
+    .nfx-preview[data-pv="su"] .pv-dsh-head { border-bottom-color: #e6e6e8; }
+    .nfx-preview[data-pv="mo"] .pv-dsh-head { border-bottom-color: #2b2b30; }
+    .nfx-preview[data-pv="su"] .pv-dsh-u p { background: #f0f1f3; border: 1px solid #f0f1f3; box-shadow: none; }
+    .nfx-preview[data-pv="mo"] .pv-dsh-u p { background: #1b1b1f; border: 1px solid #1b1b1f; box-shadow: none; }
+    .pv-dsh-new {
+      background: #ffffff;
+      border: 1px solid #e6e6e8;
+      box-shadow: 0 1px 2px rgba(17, 20, 26, .05);
+    }
+    .nfx-preview[data-pv="mo"] .pv-dsh-new {
+      background: #1e1e22;
+      border: 1px solid #2b2b30;
+      box-shadow: none;
+    }
+    .pv-dsh-compose {
+      background: #ffffff;
+      border: 1px solid #2f6feb;
+      box-shadow: 0 0 0 2px rgba(47, 111, 235, .12);
+    }
+    .nfx-preview[data-pv="mo"] .pv-dsh-compose {
+      background: #18181b;
+      border: 1px solid #3a56c4;
+      box-shadow: 0 0 0 2px rgba(91, 141, 239, .14);
+    }
+    .pv-dsh-tools i { background: transparent; border: 1px solid #e6e6e8; }
+    .nfx-preview[data-pv="mo"] .pv-dsh-tools i { background: transparent; border-color: #2b2b30; }
+    .pv-dsh-send { background: #2f6feb; border: 1px solid transparent; box-shadow: none; }
+    .nfx-preview[data-pv="mo"] .pv-dsh-send { background: #5b8def; }
+
+    .pv-top, .pv-side, .pv-composer, .pv-tool, .pv-msg p {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .nfx-preview[data-pv="light"] {
+      --pv-bg: #fafafa;
+      --pv-panel: #ffffff;
+      --pv-panel2: #f7f7f8;
+      --pv-panel3: #efeff1;
+      --pv-fg: #161618;
+      --pv-dim: #5c5c66;
+      --pv-faint: #8a8a93;
+      --pv-line: #e6e6e8;
+      --pv-accent: #2f6feb;
+      --pv-accent-fg: #ffffff;
+      --pv-user-bg: #f2f2f4;
+      --pv-user-bd: #e2e2e5;
+      --pv-user-fg: #161618;
+      --pv-ai-bg: #ffffff;
+      --pv-ai-bd: #e6e6e8;
+      --pv-code-bg: #f7f7f8;
+      --pv-ok: #1a7f37;
+      background: #fafafa;
+      border-color: #e6e6e8;
+      box-shadow: 0 18px 40px -26px rgba(17, 20, 26, .18);
+    }
+    .nfx-preview[data-pv="dark"] {
+      --pv-bg: #0b0b0d;
+      --pv-panel: #141416;
+      --pv-panel2: #0f0f11;
+      --pv-panel3: #1e1e22;
+      --pv-fg: #e8e8ea;
+      --pv-dim: #9a9aa2;
+      --pv-faint: #6f6f78;
+      --pv-line: #26262b;
+      --pv-accent: #5b8def;
+      --pv-accent-fg: #0b0b0d;
+      --pv-user-bg: #1b1b1f;
+      --pv-user-bd: #2f3a4b;
+      --pv-user-fg: #e4e8ef;
+      --pv-ai-bg: #141416;
+      --pv-ai-bd: #26262b;
+      --pv-code-bg: #0f0f11;
+      --pv-ok: #3fb950;
+      background: #0b0b0d;
+      border-color: #26262b;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .60);
+    }
+    @media (max-width: 720px) {
+      .nfx-preview[data-pv="su"] .pv-dsh-side,
+      .nfx-preview[data-pv="mo"] .pv-dsh-side { border-right: none; border-bottom: 1px solid var(--dpv-line); }
+    }
   </style>
 </head>
 <body>
@@ -2473,9 +2687,9 @@
   <section class="hero" id="top">
     <div class="wrap">
       <p class="eyebrow reveal">本地 AI 助手 · Windows 原生</p>
-      <h1 class="hero__title reveal">普通电脑就能跑，还能自己动手干活。</h1>
+      <h1 class="hero__title reveal">让所有电脑都能跑上Agent</h1>
       <p class="hero__sub reveal">
-        Nafx 是一个跑在你自己电脑上的 AI 助手，整个程序用 PowerShell 写的。不用装 Python、Node 或 Docker，也不用显卡，四核 CPU 加 8 GB 内存就能跑起来。默认在本机运行，数据不出门，想接 DeepSeek、智谱这类云端接口也可以。
+        Nafx 是跑在你自己电脑上的 AI 助手：纯 PowerShell，不用装 Python、Node 或 Docker；不用显卡，8 GB 内存就能跑。默认本地运行、数据不出门，接云端接口是可选项。
       </p>
       <div class="hero__actions reveal">
         <a class="btn" href="#promo">看看它能做什么</a>
@@ -2528,7 +2742,7 @@
                 <div class="hd-think"><i>❋</i>思考 · 先看一下 data 目录里都有什么文件。</div>
                 <div class="hd-step"><span class="hd-tag hd-tag--read">▤ 读取文件</span><code>data\files.log</code><span class="hd-ok">✓</span></div>
                 <div class="hd-step"><span class="hd-tag hd-tag--run">▶ 运行命令</span><code>find_duplicates.ps1</code><span class="hd-diff">+38</span></div>
-                <div class="hd-say">重复文件按组列好了，全程在本地跑，不用自己写命令。</div>
+                <div class="hd-say">重复文件按组列出，结果直接返回；本地运行，不用写命令。</div>
                 <div class="hd-meta">↯ 18.4 tok/s · 缓存 96% · 上下文 2467 / 4737</div>
               </div>
               <div class="hd-compose">
@@ -2555,7 +2769,7 @@
       <article class="promo__card promo__card--light reveal">
         <p class="eyebrow">本地模型</p>
         <h2 class="promo__title">Nafx Agent</h2>
-        <p class="promo__sub">下载解压，双击 Nafx.bat 就能用，不用装任何环境。</p>
+        <p class="promo__sub">纯 PowerShell 写成的本地 AI 助手，下载、解压、双击 Nafx.bat 就能用。</p>
         <div class="promo__links">
           <a class="link" href="#feature">了解更多</a>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub</a>
@@ -2587,8 +2801,8 @@
 
       <article class="promo__card promo__card--dark reveal">
         <p class="eyebrow">云端接口</p>
-        <h2 class="promo__title">想快一点，就切云端。</h2>
-        <p class="promo__sub">本地 llama.cpp 不花钱。想快一点，可以在面板里接 DeepSeek、智谱、百炼或者自己搭的中转，花掉多少都会记下来。</p>
+        <h2 class="promo__title">想快，就切云端。</h2>
+        <p class="promo__sub">本地 llama.cpp 默认不花钱；想更快可以接 DeepSeek、智谱、百炼或自建中转，面板里能看到累计花费。</p>
         <div class="promo__links">
           <a class="link" href="#data">看当前数据</a>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">看文档</a>
@@ -2625,19 +2839,19 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">核心能力</p>
-        <h2 class="section-title reveal">老机器为什么也干得动。</h2>
-        <p class="section-sub reveal">没有显卡，没有开发环境，内存只有 8 GB，靠的是架构设计。</p>
+        <h2 class="section-title reveal">它凭什么在老机器上干活。</h2>
+        <p class="section-sub reveal">没有显卡，没有开发环境，内存只有 8 GB——剩下的靠架构补。</p>
       </header>
 
       <article class="feature reveal">
         <div class="feature__text">
           <p class="eyebrow">架构</p>
-          <h3>模型负责挑，脚本负责干。</h3>
-          <p>常用的事都提前写成了脚本，模型只要认出该用哪一个。所以本地 Gemma 小模型也干得出像样的活。</p>
+          <h3>模型只管判断，干活交给技能。</h3>
+          <p>把验证过的做法提前写成脚本，模型只负责挑。本地 Nafx 小模型，也能干出像样的活。</p>
           <ul class="feature__list">
             <li>68 个工具 · 30 个预设技能 · 15 条流程模板</li>
-            <li>纯 PowerShell 写的，不用装 Python、Node 或 Docker，没显卡的 8 GB 内存电脑也能跑</li>
-            <li>子智能体可以分工，每个给 4K 上下文；后台进程也能管</li>
+            <li>纯 PowerShell，不用装 Python / Node / Docker；8 GB 内存、没显卡也能跑</li>
+            <li>支持子智能体分工（每个 4K 上下文）与后台进程管理</li>
           </ul>
           <a class="link" href="#data">看当前数据</a>
         </div>
@@ -2663,12 +2877,12 @@
       <article class="feature feature--reverse reveal">
         <div class="feature__text">
           <p class="eyebrow">透明</p>
-          <h3>每一步都看得见。</h3>
-          <p>面板是中文的。每一步读了什么、改了什么、返回了什么，还有一共花了多少 token，都摆在界面上。</p>
+          <h3>每一步，都摊开给你看。</h3>
+          <p>中文面板里能看到每一步做了什么、返回什么、改动了哪几行，以及累计用了多少 token。</p>
           <ul class="feature__list">
-            <li>改了文件会标出加了几行、减了几行，点开就是逐行 diff</li>
-            <li>模型的思考过程边想边显示，答完就丢掉，不占下一轮上下文</li>
-            <li>素、墨两套主界面，另外还有浅色、深色、玻璃三种可选</li>
+            <li>改文件标出 +3 / -2 行数，点开就是逐行 diff</li>
+            <li>思考实时可见，答完即弃，不塞进下一轮上下文</li>
+            <li>素 / 墨两套主界面，另有浅色、深色、玻璃可选</li>
           </ul>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 看看</a>
         </div>
@@ -2717,8 +2931,8 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">当前状态</p>
-        <h2 class="section-title reveal">现在的 Nafx，几个数字。</h2>
-        <p class="section-sub reveal">下面这些数字来自一台四核 i3、8 GB 内存、没有显卡的老机器，跑的是本地 Gemma-4-E2B-it。</p>
+        <h2 class="section-title reveal">现在的 Nafx，几个关键数字。</h2>
+        <p class="section-sub reveal">四核 i3、8 GB 内存、没有显卡的老机器，本地 Gemma-4-E2B-it 模型。</p>
       </header>
 
       <div class="stats__grid">
@@ -2766,15 +2980,15 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">知识库</p>
-        <h2 class="section-title reveal">15 份文档，把 Nafx 讲清楚。</h2>
-        <p class="section-sub reveal">从启动链、源码地图，到工具调用和踩坑记录都在里面。都提前生成成了静态页，关掉 JS 也能看，能搜，也能导出 PDF。</p>
+        <h2 class="section-title reveal">把 Nafx 讲透的 15 份文档。</h2>
+        <p class="section-sub reveal">从启动链到源码地图，从工具调用到踩坑复盘——全部预渲染成静态页面，关掉 JS 也能读，能搜、能导出 PDF。</p>
       </header>
 
       <div class="docs-grid">
         <article class="doc-tile reveal">
           <p class="no">01 · 结构与原理</p>
           <h3>架构与启动链</h3>
-          <p>双击 Nafx.bat 之后谁先起、谁后起，一条消息从点发送到出结果中间发生了什么。</p>
+          <p>双击 Nafx.bat 之后谁先起、谁后起，一个任务从点发送到出结果经历了什么。</p>
           <a class="link" href="docs/01.html">读 01 →</a>
         </article>
 
@@ -2788,14 +3002,14 @@
         <article class="doc-tile reveal">
           <p class="no">13 · 源码地图</p>
           <h3>哪里能改？</h3>
-          <p>每个文件干什么用都写着：核心主干、工具链、哪些能归档，想改功能先来这里找。</p>
+          <p>按文件逐个说明作用：核心主干、工具链、可归档，想改功能先来这里定位。</p>
           <a class="link" href="docs/13.html">读 13 →</a>
         </article>
 
         <article class="doc-tile reveal">
           <p class="no">11 · 踩坑复盘</p>
           <h3>踩坑与经验教训</h3>
-          <p>每条都是真踩过的坑，先看数据再改代码，换到别的项目也用得上。</p>
+          <p>每一条都对应一次真实翻车：先看数据，再改代码，能直接迁移到别的项目。</p>
           <a class="link" href="docs/11.html">读 11 →</a>
         </article>
       </div>
@@ -2812,29 +3026,29 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">上手场景</p>
-        <h2 class="section-title reveal">三件小事，它现在就会干。</h2>
-        <p class="section-sub reveal">一句话交代下去，过程在面板上看得到。</p>
+        <h2 class="section-title reveal">三件小事，它真的会干。</h2>
+        <p class="section-sub reveal">说一句话，它自己动手，过程都在面板上。</p>
       </header>
 
       <div class="cards__grid">
         <article class="card reveal">
           <p class="eyebrow">整理目录</p>
-          <h3>找重复文件、大文件，按类型数一遍</h3>
-          <p>按哈希找出重复的文件，按扩展名统计数量，顺手把特别大的文件也挑出来，一句话出一份清单。</p>
+          <h3>找重复、找大文件、按类型统计</h3>
+          <p>按哈希找出重复文件，按扩展名统计数量，清点特别大的文件——一句话出一份清单。</p>
           <a class="link" href="#feature">看能力</a>
         </article>
 
         <article class="card reveal">
           <p class="eyebrow">算表格</p>
-          <h3>求和、数行数，直接给答案</h3>
-          <p>订单金额加起来多少、JSONL 有多少行，这种问题不用开 Excel，问一句就有结果。</p>
+          <h3>求和、计数，一条命令给数</h3>
+          <p>订单金额加起来多少、JSONL 有多少行——不用打开 Excel，直接给结果。</p>
           <a class="link" href="#feature">看能力</a>
         </article>
 
         <article class="card reveal">
           <p class="eyebrow">改文本</p>
-          <h3>读文件、改字，再读一遍确认</h3>
-          <p>把 hello.txt 里的 hello 改成 HELLO。先读、再改、改完回读确认，这几步面板上都看得到。</p>
+          <h3>读文件、改内容、回读确认</h3>
+          <p>把 hello.txt 里的 hello 改成 HELLO，读→改→验证→收尾，每一步都能在面板看到。</p>
           <a class="link" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 看看</a>
         </article>
       </div>
@@ -2847,7 +3061,7 @@
       <header class="section-head">
         <p class="eyebrow reveal">素 / 墨 双主题</p>
         <h2 class="section-title reveal">浅色是素，深色是墨。</h2>
-        <p class="section-sub reveal">平时用的是素和墨这两套，另外还有浅色、深色、玻璃三种。面板里点一下就换，不用重启。</p>
+        <p class="section-sub reveal">两套 DSH 主界面，外加浅色、深色、玻璃三种备选——面板里点一下就能换，不用重启。</p>
       </header>
 
       <div class="theme-stage reveal">
@@ -2967,8 +3181,8 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow reveal">上手</p>
-        <h2 class="section-title reveal">自己跑一遍试试。</h2>
-        <p class="section-sub reveal">把 .gguf 模型放进 models 目录，双击 Nafx.bat，再用浏览器打开 127.0.0.1:8090 就行了。MIT 许可，随便用、随便改。</p>
+        <h2 class="section-title reveal">现在就把它跑起来。</h2>
+        <p class="section-sub reveal">往 models 目录放一个 .gguf 模型，双击 Nafx.bat，浏览器打开 127.0.0.1:8090。MIT 许可，随便用，随便改。</p>
       </header>
       <a class="btn reveal" href="https://github.com/SarkNoix/Nafx-agent" target="_blank" rel="noopener">去 GitHub 下载</a>
     </div>
@@ -2978,7 +3192,7 @@
   <footer class="footer">
     <div class="wrap">
       <p class="footer__note">
-        Nafx 是一个跑在自己电脑上的 AI 助手，纯 PowerShell 写的，Windows 原生，不用显卡。默认在本机运行，数据不出门，接不接云端都行。
+        Nafx —— 跑在自己电脑上的 AI 助手。纯 PowerShell，Windows 原生，不用显卡；默认本地运行、数据不出门，接云端接口是可选项。
       </p>
 
       <div class="footer__cols">
